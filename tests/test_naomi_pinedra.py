@@ -186,6 +186,23 @@ class NativeNaomiTests(unittest.TestCase):
         self.assertTrue(helper.run_cleanup(relative=path,allow_delete='none')[0])
         helper.test_nonempty_folder_is_never_removed(relative='games/mvc2')
 
+    def test_versioned_installer_records_preserve_authoritative_sources_and_checksums(self):
+        for name in GAMES:
+            d,m=self.modules[name];snapshot=m['source_snapshot']
+            asset=snapshot['asset'];checks=snapshot['checksum_asset'];text=snapshot['checksum_text'].encode('ascii')
+            self.assertEqual(d['files']['Scripts/'+asset['name']],
+                {'hash':snapshot['archive_md5'],'size':asset['size'],'tags':[],'url':asset['browser_download_url']})
+            self.assertEqual(d['files']['Scripts/'+checks['name']],
+                {'hash':hashlib.md5(text).hexdigest(),'size':len(text),'tags':[],'url':checks['browser_download_url']})
+            self.assertFalse(any(p.startswith('Scripts/.config/downloaderplus/') for p in expanded_inventory(d)['files']))
+            self.assertEqual(hashlib.sha256(text).hexdigest(),checks['digest'][7:])
+        from test_cps1_migration import DownloaderCleanupTests
+        helper=DownloaderCleanupTests();path='Scripts/cvs2-mister-0.3.1.tar.gz'
+        self.assertFalse(helper.run_cleanup(relative=path)[0])
+        self.assertTrue(helper.run_cleanup(relative=path,shared=True)[0])
+        self.assertTrue(helper.run_cleanup(relative=path,allow_delete='none')[0])
+        helper.test_nonempty_folder_is_never_removed(relative='Scripts')
+
     def test_documented_subscription_and_user_config_contract(self):
         guide=(ROOT/'docs/naomi-pinedra.md').read_text(encoding='utf-8')
         for n in NAMES:self.assertIn('['+load_module(n)[0]['derived_db_id']+']',guide)
@@ -207,23 +224,58 @@ class NativeSetupTests(unittest.TestCase):
         else:self.assertNotEqual(r.returncode,0,r.stdout)
         return r
 
-    def stage_game(self,name='naomi-mvc2'):
+    def stage_game(self,name='naomi-mvc2',source_zip=None):
         from tools.common.native_runtime import GAMES
         game,upper,_=GAMES[name];m=json.loads((ROOT/'dist'/name/'manifest.json').read_bytes());s=m['source_snapshot']
-        with zipfile.ZipFile(runtime_file(name)) as z:
+        with zipfile.ZipFile(source_zip or runtime_file(name)) as z:
             files={p:z.read(p) for p in z.namelist()}
+            modes={p:(z.getinfo(p).external_attr>>16)&0o777 for p in z.namelist()}
+        version=files[f'games/{game}/VERSION'].decode().strip()
+        asset_name=f'{game}-mister-{version}.tar.gz'
         # Construct an isolated package with the original payload bytes and modes.
         # No ARM program is executed. The unchanged upstream installer validates its manifest.
-        cache=self.root/'Scripts/.config/downloaderplus'/game;cache.mkdir(parents=True,exist_ok=True)
-        pkg=cache/'package.tar.gz'
+        cache=self.root/'Scripts';cache.mkdir(parents=True,exist_ok=True)
+        pkg=cache/asset_name
         with tarfile.open(pkg,'w:gz') as t:
             for path,data in files.items():
-                info=tarfile.TarInfo(path);info.mode=s['entries'][path]['mode'];info.size=len(data);t.addfile(info,io.BytesIO(data))
-        (cache/'package.sha256').write_bytes((hashlib.sha256(pkg.read_bytes()).hexdigest()+'  package.tar.gz\n').encode('ascii'))
+                info=tarfile.TarInfo(path);info.mode=modes[path];info.size=len(data);t.addfile(info,io.BytesIO(data))
+        (cache/asset_name.replace('.tar.gz','.sha256')).write_bytes((hashlib.sha256(pkg.read_bytes()).hexdigest()+'  '+pkg.name+'\n').encode('ascii'))
         setup=self.root/'Scripts'/f'{game}_setup.sh';setup.write_bytes(files[f'Scripts/{game}_setup.sh'])
         for path in ('pinedra/lib/libGL.so.1','pinedra/config/Pinedra Collection.rbf','pinedra/VERSION'):
             q=self.root/path;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b'20261129b\n' if path.endswith('VERSION') else b'synthetic dependency sentinel')
         return cache
+
+    def run_original(self,name):
+        game=name[6:];script=self.root/'Scripts'/f'{game}_setup.sh'
+        env=dict(os.environ,**{game.upper()+'_FAT':self.shellroot})
+        result=subprocess.run([BASH,self.shellroot+f'/Scripts/{game}_setup.sh'],cwd=self.root,env=env,
+                              stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        self.assertEqual(result.returncode,0,result.stdout)
+        self.assertIn('Package:',result.stdout)
+        return result
+
+    def test_original_scripts_discover_packages_without_arguments(self):
+        for name in ('naomi-mvc2','naomi-cvs2'):
+            self.stage_game(name);self.run_original(name)
+            snapshot=json.loads((ROOT/'dist'/name/'manifest.json').read_bytes())['source_snapshot']
+            version=self.root/'games'/name[6:]/'VERSION'
+            self.assertEqual(version.read_text().strip(),snapshot['release']['tag_name'])
+        cfg=self.root/'games/mvc2/mvc2.cfg'
+        self.assertFalse(cfg.exists())
+        self.run_helper('naomi-mvc2');self.assertEqual(cfg.read_bytes(),b'unlock = all\n')
+
+    def test_original_cvs2_upgrade_and_repeat_preserve_user_files(self):
+        old=ROOT/'dist/naomi-cvs2/runtime-f515ba5375bed3c5fb72f6a9c2dfca2276b0fb0e1e7265a281a0fa4f67612b35.zip'
+        scripts=self.stage_game('naomi-cvs2',old);self.run_original('naomi-cvs2')
+        self.assertEqual((self.root/'games/cvs2/VERSION').read_text().strip(),'0.3.1')
+        user=self.root/'games/cvs2/cvs2.cfg';user.write_bytes(b'custom = keep\n')
+        unrelated=scripts/'user-provided.tar.gz';unrelated.write_bytes(b'user archive')
+        old_archive=scripts/'cvs2-mister-0.3.1.tar.gz';os.utime(old_archive,(1,1))
+        self.stage_game('naomi-cvs2');self.run_original('naomi-cvs2');self.run_original('naomi-cvs2')
+        latest=json.loads((ROOT/'dist/naomi-cvs2/manifest.json').read_bytes())['source_snapshot']['release']['tag_name']
+        self.assertEqual((self.root/'games/cvs2/VERSION').read_text().strip(),latest)
+        self.assertEqual(user.read_bytes(),b'custom = keep\n');self.assertEqual(unrelated.read_bytes(),b'user archive')
+        self.assertTrue(old_archive.exists())  # The unchanged installer does not delete arbitrary archives.
 
     def test_fresh_default_and_repeat_setup_preserve_user_data(self):
         self.stage_game();self.run_helper('naomi-mvc2')
@@ -251,7 +303,7 @@ class NativeSetupTests(unittest.TestCase):
     def test_missing_outdated_dependency_and_interrupted_package_refuse_setup(self):
         cache=self.stage_game();version=self.root/'pinedra/VERSION';version.write_text('20261115\n')
         self.run_helper('naomi-mvc2',False);self.assertFalse((self.root/'games/mvc2/mvc2.cfg').exists());self.assertFalse((self.root/'MiSTer.ini').exists())
-        version.write_text('20261129b\n');(cache/'package.tar.gz').write_bytes(b'interrupted transfer')
+        version.write_text('20261129b\n');next(cache.glob('mvc2-mister-*.tar.gz')).write_bytes(b'interrupted transfer')
         self.run_helper('naomi-mvc2',False);self.assertFalse((self.root/'MiSTer.ini').exists())
         (self.root/'pinedra/lib/libGL.so.1').unlink();self.run_helper('naomi-mvc2',False)
 

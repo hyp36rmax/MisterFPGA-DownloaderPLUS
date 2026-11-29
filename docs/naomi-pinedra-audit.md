@@ -1,11 +1,11 @@
 # SEGA NAOMI / Pinedra source and lifecycle audit
 
-Inspection: 2026-11-28, Windows checkout. Baseline main: `9ff29628889c9f77df1e8c9436baad207c3589ab`.
+Initial inspection: 2026-11-28, Windows checkout. First-run installer correction and stable releases rechecked 2026-11-29 against main `a946257`. Baseline main: `9ff29628889c9f77df1e8c9436baad207c3589ab`.
 
 ## VERIFIED sources
 
 - **naomi-mvc2**: stable release `0.7.4`, source revision `d00c43d0504498748339563ac42b4e72cba611dc`. Original asset: [mvc2-mister-0.7.4.tar.gz](https://github.com/gibletto/mvc2-naomi-dc/releases/download/0.7.4/mvc2-mister-0.7.4.tar.gz). SHA-256: `176f2f11be81817b4dbaa8823d11ea0955e836cdab8ef03184e67ca2635991a5`. The asset size, GitHub asset digest, published checksum asset and every original MANIFEST SHA-256 were verified. Tested Pinedra release declared by its original installer: `20261123`.
-- **naomi-cvs2**: stable release `0.3.1`, source revision `eb29da1f8f1be7bdd7bee56b5ec0551e4a383cd8`. Original asset: [cvs2-mister-0.3.1.tar.gz](https://github.com/gibletto/cvs2-naomi-dc/releases/download/0.3.1/cvs2-mister-0.3.1.tar.gz). SHA-256: `f515ba5375bed3c5fb72f6a9c2dfca2276b0fb0e1e7265a281a0fa4f67612b35`. The asset size, GitHub asset digest, published checksum asset and every original MANIFEST SHA-256 were verified. Tested Pinedra release declared by its original installer: `20261123`.
+- **naomi-cvs2**: stable release `0.3.2`, source revision `8715dee597c552b9858b915c02e828fb03301c70`. Original asset: [cvs2-mister-0.3.2.tar.gz](https://github.com/gibletto/cvs2-naomi-dc/releases/download/0.3.2/cvs2-mister-0.3.2.tar.gz). SHA-256: `cad2e6f07218cd1d098fd499d8661ec4dbabc4eb24f4142f8057eec1b9b6828d`. The asset size, GitHub asset digest, published checksum asset and every original MANIFEST SHA-256 were verified. Tested Pinedra release declared by its original installer: `20261123`.
 
 Pinedra: [official database](https://pinedra.ai/install/pinedra_gpu.json.zip), original database ID `pinedra_gpu`. Inspected ZIP SHA-256: `e74025b286be24b63639ac8f65b89c3f109eff112bb7bc031d51e6fd216b920b`. Its GPU and driver files are not duplicated or re-owned. The dependency component only installs a helper that registers this original subscription once.
 
@@ -44,3 +44,9 @@ MVC2's original config parser reads `unlock = all` and enables its host unlock f
 **NEEDS VALIDATION on physical MiSTer:** official Pinedra first install/startup, both native first installs, upgrades, repeated Update All, permission/mount behavior, original setup after updates, interrupted-update repair, uninstall/reinstall, input mappings, display/audio, missing/outdated dependency messages, and fresh MVC2 all-fighters character selection. No physical gameplay or installation acceptance is claimed.
 
 The [installation guide](naomi-pinedra.md) covers data locations, supported ownership, upgrades, recovery and uninstall behavior. Original game ports and custom MiSTer programs retain their upstream AGPL/GPL notices, source patches and references. No GPU binaries, commercial game data, BIOS, keys or proprietary SDK files are rehosted.
+
+## Direct Scripts-menu first run
+
+Both unchanged gibletto scripts search for `<game>-mister-*.tar.gz` beside themselves, then in their other supported locations, selecting the most recently modified match. DownloaderPLUS now installs the original versioned tar assets and their exact published SHA-256 files into `Scripts/`. The companions verify those same named archives. Original tar bytes and URLs are preserved; the runtime ZIP remains a separate deterministic repackaging for ordinary Update All runtime maintenance. No setup script is executed by Downloader.
+
+The original installers were exercised without arguments in isolated test roots, including a CVS2 0.3.1 upgrade, repeated setup and user-file preservation. The original MVC2 installer does not add `unlock = all`; the companion alone adds that default when absent. Old tracked versioned assets and former hidden cache records retire through normal Downloader cleanup and deletion preferences. Untracked archives remain untouched. Real Scripts-menu execution on MiSTer still needs UAT.
