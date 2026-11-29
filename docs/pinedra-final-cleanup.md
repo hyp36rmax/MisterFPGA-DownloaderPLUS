@@ -1,5 +1,7 @@
 # SEGA NAOMI and Pinedra final ownership cleanup
 
+Historical report: subscription enrollment now uses the root drop-in. See the [current enrollment guide](pinedra-subscription-registration.md). Earlier zero-file and manual-enrollment findings below describe the inspected baseline.
+
 ## Current installation
 
 DownloaderPLUS manages the MVC2/CVS2 game distributions. The official Pinedra database manages the entire Pinedra installation.

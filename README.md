@@ -707,20 +707,20 @@ Refer to the original developer for compatibility notes and known issues.
 
 Marvel vs. Capcom 2 and Capcom vs. SNK 2 run on the ARM processor with the shared Pinedra GPU. Complete includes the same approved files as the individual `naomi-mvc2` and `naomi-cvs2` modules. You supply the game data.
 
-Enable the official Pinedra database through your normal Downloader configuration. Keep an existing subscription and its settings; do not add it twice:
+Complete installs `downloader_pinedra_gpu.ini` in the FAT root. Run Update All again to discover the official Pinedra subscription and download its installation files. Existing drop-ins are preserved during normal updates. Downloader handles duplicate subscriptions using its normal precedence rules. For individual game subscriptions, add the DownloaderPLUS `pinedra-gpu` module or enable the official database yourself:
 
 ```ini
 [pinedra_gpu]
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
 ```
 
-Run Update All, then the original `pinedra_setup` from Scripts. Run `cvs2_setup` and/or `mvc2_setup` next; both find their release archives directly in Scripts. DownloaderPLUS distributes and updates files. Users run the official installers.
+After the official Pinedra database has downloaded its files, run the original `pinedra_setup` from Scripts. Run `cvs2_setup` and/or `mvc2_setup` next; both find their release archives directly in Scripts. DownloaderPLUS distributes and updates files. Users run the official installers.
 
 Optionally run `downloaderplus_mvc2_setup_unlock_all` for **MVC2 Setup + Unlock All — DownloaderPLUS**. It runs the original MVC2 installer and adds `unlock = all` only when no active unlock preference exists. Existing settings and explicit choices remain intact. CVS2 needs no DownloaderPLUS setup script.
 
 `_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only the direct MVC2 and CVS2 Arcade MGL launchers. The original `_Other` entries remain available. Pinedra keeps ownership of its GPU, driver, libraries and updates. No setup script runs automatically.
 
-The old `pinedra-gpu` artifact is retained only to retire its tracked helper safely. It does not enable Pinedra or install scripts. See the [final ownership and cleanup audit](docs/pinedra-final-cleanup.md), [installation, updates and cleanup](docs/naomi-pinedra.md), [official Pinedra configuration](docs/pinedra-subscription-registration.md) and the [source audit](docs/naomi-pinedra-audit.md). Physical MiSTer UAT remains outstanding.
+The `pinedra-gpu` module supplies only the subscription drop-in and retains its existing ID and URL. It installs no Pinedra scripts or binaries. See the [final ownership and cleanup audit](docs/pinedra-final-cleanup.md), [installation, updates and cleanup](docs/naomi-pinedra.md), [official Pinedra configuration](docs/pinedra-subscription-registration.md) and the [source audit](docs/naomi-pinedra-audit.md). Physical MiSTer UAT remains outstanding.
 
 ## How Updates Work
 
