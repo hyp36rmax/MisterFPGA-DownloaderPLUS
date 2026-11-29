@@ -1,0 +1,286 @@
+"""Native release provenance, isolated setup lifecycle and user-owned configuration."""
+import ast
+import copy
+import hashlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import tarfile
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from tools.build import build
+from tools.common.database import ValidationError, canonical_json, unpack
+from tools.common.engine import ROOT, load_module, validate_module_collisions
+from tools.common.native_runtime import (GAMES,NAV,PINEDRA_URL,generate,read_package,runtime_zip,
+                                         verify_runtime_zip,validate_snapshot,latest_snapshot)
+from tools.common.archives import expanded_inventory,validate_archives
+from tools.common.arcade_systems import registry,eligible_modules
+from tools.common.stg_sources import approvals
+from tools.verify_dist import verify_one
+
+FIXTURE=ROOT/'tests/fixtures/naomi-pinedra-2026-11-28'
+NAMES=('pinedra-gpu','naomi-mvc2','naomi-cvs2')
+BASH=shutil.which('bash') if os.name!='nt' else next((str(p) for p in [Path('C:/Program Files/Git/bin/bash.exe')] if p.exists()),None)
+
+def runtime_file(name):
+    snapshot=json.loads((ROOT/'dist'/name/'manifest.json').read_bytes())['source_snapshot']
+    return ROOT/'dist'/name/('runtime-'+snapshot['archive_sha256']+'.zip')
+
+
+class NativeNaomiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.modules={n:verify_one(n,verbose=False) for n in NAMES}
+
+    def test_source_release_integrity_and_original_manifest(self):
+        for name in GAMES:
+            c,_=load_module(name);d,m=self.modules[name];snapshot=m['source_snapshot']
+            validate_snapshot(c,snapshot)
+            raw=runtime_file(name).read_bytes();verify_runtime_zip(raw,snapshot,c)
+            self.assertFalse(snapshot['release']['prerelease']);self.assertFalse(snapshot['release']['draft'])
+            self.assertEqual(snapshot['asset']['digest'],'sha256:'+snapshot['archive_sha256'])
+            self.assertTrue(all(p.startswith(('_Other/','games/','Scripts/','MiSTer_')) for p in snapshot['entries']))
+            self.assertEqual(d['archives']['runtime']['extract'],'selective')
+            self.assertNotIn('target_folder',d['archives']['runtime'])
+
+    def test_gpu_remains_only_in_original_subscription(self):
+        official=self.modules['pinedra-gpu'][1]['source_snapshot']['database']
+        self.assertEqual(official['db_id'],'pinedra_gpu')
+        for d,m in self.modules.values():
+            paths=expanded_inventory(d)['files']
+            self.assertFalse(set(paths)&set(official['files']))
+            self.assertFalse(any(p.startswith('pinedra/') or p.endswith('.rbf') for p in paths))
+            self.assertEqual(m['validation']['gpu_records_owned'],0)
+
+    def test_protected_paths_never_enter_managed_inventory(self):
+        for d,m in self.modules.values():
+            for path in expanded_inventory(d)['files']:
+                self.assertNotIn(path,{'MiSTer.ini','games/mvc2/mvc2.cfg','games/cvs2/cvs2.cfg'})
+                self.assertFalse(path.endswith(('.cfg','.ini','.chd','.iso','.gdi','.map','.vmu')))
+                self.assertNotIn('/roms/',path);self.assertNotIn('/saves/',path)
+            self.assertEqual(m['validation']['user_configuration_records'],0)
+
+    def test_original_other_launchers_and_setup_bytes_are_preserved(self):
+        import xml.etree.ElementTree as ET
+        for name,(game,upper,repo) in GAMES.items():
+            d,m=self.modules[name];s=m['source_snapshot']
+            with zipfile.ZipFile(runtime_file(name)) as z:
+                for path,r in s['entries'].items():
+                    raw=z.read(path);self.assertEqual(hashlib.sha256(raw).hexdigest(),r['sha256'])
+                    self.assertEqual((z.getinfo(path).external_attr>>16)&0o777,r['mode'])
+                    if path.endswith('.mgl'):
+                        self.assertTrue(path.startswith('_Other/'))
+                        tree=ET.fromstring(raw);self.assertEqual(tree.findtext('rbf'),'pinedra/config/Pinedra Collection')
+                        self.assertEqual(tree.find('setname').get('same_dir'),'1')
+            self.assertFalse(any(p.endswith('.mgl') and p.startswith('_Arcade/') for p in expanded_inventory(d)['files']))
+
+    def test_native_scope_is_excluded_from_complete_and_stg(self):
+        before=json.loads((FIXTURE/'registry-before.json').read_bytes());current=copy.deepcopy(registry())
+        for n in NAMES:
+            self.assertEqual(current['modules'][n]['management_state'],'managed')
+            self.assertFalse(current['modules'][n]['include_in_arcade_systems_complete'])
+            self.assertNotIn(n,eligible_modules());current['modules'].pop(n)
+        self.assertEqual(before,current)
+        self.assertFalse(set(NAMES)&{n for entry in approvals().values() for n in entry['configs']})
+
+    def test_native_build_does_not_modify_existing_published_files_or_data(self):
+        # Compare around this build, rather than freezing unrelated future upstream updates.
+        paths=[p for directory in ('dist','data') for p in (ROOT/directory).rglob('*')
+               if p.is_file() and not any(p.is_relative_to(ROOT/'dist'/n) for n in NAMES)]
+        before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+        for name in NAMES:
+            snapshot=self.modules[name][1]['source_snapshot']
+            raw=runtime_file(name).read_bytes() if name in GAMES else None
+            build(name,source_cache={('native-runtime',name):(snapshot,raw)})
+        self.assertEqual(before,{p:hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
+
+    def test_collisions_and_tampered_archives_fail(self):
+        databases=[d for d,m in self.modules.values()]
+        validate_module_collisions(databases)
+        c,_=load_module('naomi-mvc2');s=self.modules['naomi-mvc2'][1]['source_snapshot'];raw=runtime_file('naomi-mvc2').read_bytes()
+        for mutation in ('byte','extra','case'):
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:files={p:z.read(p) for p in z.namelist()};modes={p:r['mode'] for p,r in s['entries'].items()}
+            path=next(iter(files))
+            if mutation=='byte':files[path]+=b'changed'
+            else:files[path.swapcase() if mutation=='case' else 'games/mvc2/mvc2.cfg']=b'bad';modes[next(reversed(files))]=0o644
+            with self.assertRaises((ValidationError,ValueError,KeyError)):verify_runtime_zip(runtime_zip(files,modes),s,c)
+
+    def test_unsafe_source_members_configs_and_links_fail_closed(self):
+        for name,kind in [('../escape','file'),('games/mvc2/mvc2.cfg','file'),('MiSTer_MVC2','link')]:
+            buf=io.BytesIO()
+            with tarfile.open(fileobj=buf,mode='w:gz') as t:
+                info=tarfile.TarInfo(name);info.mode=0o644
+                if kind=='link':info.type=tarfile.SYMTYPE;info.linkname='../../outside';t.addfile(info)
+                else:info.size=1;t.addfile(info,io.BytesIO(b'x'))
+            with self.assertRaises((ValidationError,ValueError)):read_package(buf.getvalue(),'mvc2','MVC2')
+
+    def test_failed_source_update_keeps_last_good_outputs(self):
+        for n in NAMES:
+            c,_=load_module(n);m=self.modules[n][1];z=runtime_file(n).read_bytes() if n in GAMES else None
+            cache={('native-runtime',n):(m['source_snapshot'],z)}
+            with tempfile.TemporaryDirectory(dir=ROOT.parent) as tmp:
+                output=Path(tmp);self.assertTrue(output.resolve().is_relative_to(ROOT.parent.resolve()))
+                build(n,output_root=output,source_cache=cache);before={p.name:p.read_bytes() for p in output.iterdir()}
+                self.assertFalse(build(n,output_root=output,source_cache=cache)['changed'])
+                self.assertEqual(before,{p.name:p.read_bytes() for p in output.iterdir()})
+                if n in GAMES:
+                    bad=copy.deepcopy(m['source_snapshot']);bad['archive_sha256']='0'*64
+                    cache[('native-runtime',n)]=(bad,z)
+                    with self.assertRaises(ValidationError):build(n,output_root=output,source_cache=cache)
+                    self.assertEqual(before,{p.name:p.read_bytes() for p in output.iterdir()})
+
+    def test_release_download_counters_do_not_change_generated_source_identity(self):
+        name='naomi-mvc2';c,_=load_module(name);saved=self.modules[name][1]['source_snapshot']
+        with zipfile.ZipFile(runtime_file(name)) as z:files={p:z.read(p) for p in z.namelist()}
+        buffer=io.BytesIO()
+        with tarfile.open(fileobj=buffer,mode='w:gz') as t:
+            for path,data in files.items():
+                info=tarfile.TarInfo(path);info.mode=saved['entries'][path]['mode'];info.size=len(data);t.addfile(info,io.BytesIO(data))
+        raw=buffer.getvalue();asset=copy.deepcopy(saved['asset']);asset.update(size=len(raw),digest='sha256:'+hashlib.sha256(raw).hexdigest())
+        checksum=(hashlib.sha256(raw).hexdigest()+'  '+asset['name']+'\n').encode()
+        check_asset=copy.deepcopy(saved['checksum_asset']);check_asset.update(size=len(checksum),digest='sha256:'+hashlib.sha256(checksum).hexdigest())
+        release=copy.deepcopy(saved['release']);release['assets']=[asset,check_asset]
+        def fetcher(url):
+            if url.endswith('/releases?per_page=20'):return json.dumps([release]).encode()
+            if '/commits/' in url:return json.dumps({'sha':saved['source_revision']}).encode()
+            if url==asset['browser_download_url']:return raw
+            if url==check_asset['browser_download_url']:return checksum
+            self.fail(url)
+        first,first_zip=latest_snapshot(c,fetcher)
+        release['download_count']=900;asset['download_count']=899;check_asset['download_count']=888
+        second,second_zip=latest_snapshot(c,fetcher)
+        self.assertEqual(first,second);self.assertEqual(first_zip,second_zip)
+
+    def test_original_downloader_uses_selective_archive_without_fallback_or_empty_root(self):
+        evidence=json.loads((FIXTURE/'downloader.json').read_bytes())
+        key='jobs__process_zip_index_worker.py';raw=(FIXTURE/(key+'.source')).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),evidence['source_sha256'][key])
+        tree=ast.parse(raw.decode());node=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_create_target_package')
+        # Execute the original function: selective archives require no target package.
+        node.decorator_list=[]
+        import types
+        env={'ZipKind':types.SimpleNamespace(EXTRACT_ALL_CONTENTS='all',EXTRACT_SINGLE_FILES='selective')}
+        module=ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),node],type_ignores=[])
+        exec(compile(ast.fix_missing_locations(module),'original_downloader','exec'),env)
+        self.assertEqual(env['_create_target_package'](None,'selective',{}),(None,None))
+        for n in GAMES:
+            desc=self.modules[n][0]['archives']['runtime']
+            self.assertNotIn('target_folder',desc)
+            validate_archives(self.modules[n][0],{'derived_db_id':self.modules[n][0]['db_id'],'selection_archives':['runtime'],'selection_tags':[]},rootless_selective=True)
+            with self.assertRaises(ValidationError):validate_archives(self.modules[n][0],{'derived_db_id':self.modules[n][0]['db_id'],'selection_archives':['runtime'],'selection_tags':[]})
+        self.assertIn("if not needs_extracting_single_files and less_file_count and less_accumulated_mbs:",raw.decode())
+
+    def test_normal_tracked_runtime_retirement_preserves_untracked_and_shared_files(self):
+        from test_cps1_migration import DownloaderCleanupTests
+        helper=DownloaderCleanupTests();path='games/mvc2/bin/retired-runtime'
+        self.assertFalse(helper.run_cleanup(relative=path)[0])
+        self.assertTrue(helper.run_cleanup(relative=path,shared=True)[0])
+        self.assertTrue(helper.run_cleanup(relative=path,allow_delete='none')[0])
+        helper.test_nonempty_folder_is_never_removed(relative='games/mvc2')
+
+    def test_documented_subscription_and_user_config_contract(self):
+        guide=(ROOT/'docs/naomi-pinedra.md').read_text(encoding='utf-8')
+        for n in NAMES:self.assertIn('['+load_module(n)[0]['derived_db_id']+']',guide)
+        self.assertIn('unlock = all',guide);self.assertIn('not a Downloader record',guide)
+
+@unittest.skipUnless(BASH,'A Bash shell is required for isolated setup lifecycle tests')
+class NativeSetupTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory(prefix='naomi-test-',dir=ROOT.parent);self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name);self.assertTrue(self.root.resolve().is_relative_to(ROOT.parent.resolve()))
+        if os.name=='nt':self.shellroot=subprocess.check_output([BASH,'-c','cygpath -u "$1"','bash',str(self.root)],text=True).strip()
+        else:self.shellroot=str(self.root)
+
+    def run_helper(self,name,success=True):
+        env=dict(os.environ,DOWNLOADERPLUS_NAOMI_FAT=self.shellroot)
+        script=ROOT/'dist'/name/'setup.sh'
+        r=subprocess.run([BASH,str(script).replace('\\','/')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        if success:self.assertEqual(r.returncode,0,r.stdout)
+        else:self.assertNotEqual(r.returncode,0,r.stdout)
+        return r
+
+    def stage_game(self,name='naomi-mvc2'):
+        from tools.common.native_runtime import GAMES
+        game,upper,_=GAMES[name];m=json.loads((ROOT/'dist'/name/'manifest.json').read_bytes());s=m['source_snapshot']
+        with zipfile.ZipFile(runtime_file(name)) as z:
+            files={p:z.read(p) for p in z.namelist()}
+        # Construct an isolated package with the original payload bytes and modes.
+        # No ARM program is executed. The unchanged upstream installer validates its manifest.
+        cache=self.root/'Scripts/.config/downloaderplus'/game;cache.mkdir(parents=True,exist_ok=True)
+        pkg=cache/'package.tar.gz'
+        with tarfile.open(pkg,'w:gz') as t:
+            for path,data in files.items():
+                info=tarfile.TarInfo(path);info.mode=s['entries'][path]['mode'];info.size=len(data);t.addfile(info,io.BytesIO(data))
+        (cache/'package.sha256').write_bytes((hashlib.sha256(pkg.read_bytes()).hexdigest()+'  package.tar.gz\n').encode('ascii'))
+        setup=self.root/'Scripts'/f'{game}_setup.sh';setup.write_bytes(files[f'Scripts/{game}_setup.sh'])
+        for path in ('pinedra/lib/libGL.so.1','pinedra/config/Pinedra Collection.rbf','pinedra/VERSION'):
+            q=self.root/path;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b'20261129b\n' if path.endswith('VERSION') else b'synthetic dependency sentinel')
+        return cache
+
+    def test_fresh_default_and_repeat_setup_preserve_user_data(self):
+        self.stage_game();self.run_helper('naomi-mvc2')
+        cfg=self.root/'games/mvc2/mvc2.cfg';self.assertEqual(cfg.read_bytes(),b'unlock = all\n')
+        sentinels={'games/mvc2/env.txt':b'MVC2_ROM=/custom\n','games/mvc2/saves/user.vmu':b'synthetic save',
+                   'games/mvc2/roms/mvsc2/user.zip':b'synthetic game-data sentinel','config/inputs/user.map':b'custom map'}
+        for path,data in sentinels.items():q=self.root/path;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(data)
+        ini=self.root/'MiSTer.ini';original=ini.read_bytes();cfg.write_bytes(b'# user choice\nunlock = none\nrate = arcade15\n')
+        self.run_helper('naomi-mvc2');self.assertEqual(cfg.read_bytes(),b'# user choice\nunlock = none\nrate = arcade15\n')
+        self.assertEqual(ini.read_bytes(),original)
+        for path,data in sentinels.items():self.assertEqual((self.root/path).read_bytes(),data)
+
+    def test_missing_option_append_only_and_explicit_preferences_unchanged(self):
+        self.stage_game();cfg=self.root/'games/mvc2/mvc2.cfg';cfg.parent.mkdir(parents=True)
+        for initial,expected in [(b'rate = arcade\n# unlock = none\n',b'rate = arcade\n# unlock = none\nunlock = all\n'),
+                                 (b'custom = value',b'custom = value\nunlock = all\n'),
+                                 (b'unlock = none\ncustom = value\n',b'unlock = none\ncustom = value\n'),
+                                 (b'  unlock\t= custom\r\n',b'  unlock\t= custom\r\n')]:
+            cfg.write_bytes(initial);self.run_helper('naomi-mvc2');self.assertEqual(cfg.read_bytes(),expected)
+
+    def test_existing_ini_sections_are_not_rewritten(self):
+        self.stage_game();ini=self.root/'MiSTer.ini';before=b'[MiSTer]\nvideo_mode=custom\n[MVC2 Pinedra]\nmain=UserCustomMain\n';ini.write_bytes(before)
+        self.run_helper('naomi-mvc2');self.assertEqual(ini.read_bytes(),before)
+
+    def test_missing_outdated_dependency_and_interrupted_package_refuse_setup(self):
+        cache=self.stage_game();version=self.root/'pinedra/VERSION';version.write_text('20261115\n')
+        self.run_helper('naomi-mvc2',False);self.assertFalse((self.root/'games/mvc2/mvc2.cfg').exists());self.assertFalse((self.root/'MiSTer.ini').exists())
+        version.write_text('20261129b\n');(cache/'package.tar.gz').write_bytes(b'interrupted transfer')
+        self.run_helper('naomi-mvc2',False);self.assertFalse((self.root/'MiSTer.ini').exists())
+        (self.root/'pinedra/lib/libGL.so.1').unlink();self.run_helper('naomi-mvc2',False)
+
+    def test_cvs2_original_initial_setup_preserves_existing_cfg(self):
+        self.stage_game('naomi-cvs2');cfg=self.root/'games/cvs2/cvs2.cfg';cfg.parent.mkdir(parents=True);cfg.write_bytes(b'unlock = none\ncustom = yes\n')
+        self.run_helper('naomi-cvs2');self.assertEqual(cfg.read_bytes(),b'unlock = none\ncustom = yes\n');self.assertIn(b'[CVS2 Pinedra]',(self.root/'MiSTer.ini').read_bytes())
+
+    def test_update_and_reinstall_do_not_reset_cfg_or_game_data(self):
+        self.stage_game();self.run_helper('naomi-mvc2')
+        cfg=self.root/'games/mvc2/mvc2.cfg';choice=b'unlock = none\nrate = arcade15\n';cfg.write_bytes(choice)
+        sentinel=self.root/'games/mvc2/disc/user.chd';sentinel.write_bytes(b'synthetic data')
+        with zipfile.ZipFile(runtime_file('naomi-mvc2')) as z:
+            for path in z.namelist():
+                target=self.root/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(z.read(path))
+        self.assertEqual(cfg.read_bytes(),choice);self.assertEqual(sentinel.read_bytes(),b'synthetic data')
+        (self.root/'MiSTer_MVC2').unlink();self.run_helper('naomi-mvc2')
+        self.assertTrue((self.root/'MiSTer_MVC2').is_file());self.assertEqual(cfg.read_bytes(),choice)
+
+    def test_noncanonical_existing_game_section_requires_review_without_changes(self):
+        self.stage_game();ini=self.root/'MiSTer.ini';before=b'[MiSTer]\n  [mvc2 pinedra]\nmain=UserChoice\n';ini.write_bytes(before)
+        self.run_helper('naomi-mvc2',False);self.assertEqual(ini.read_bytes(),before)
+
+    def test_official_subscription_created_once_and_existing_options_preserved(self):
+        self.run_helper('pinedra-gpu');ini=self.root/'downloader_pinedra_gpu.ini';before=ini.read_bytes();self.run_helper('pinedra-gpu');self.assertEqual(ini.read_bytes(),before)
+        ini.unlink();main=self.root/'downloader.ini';content=b'[pinedra_gpu]\ndb_url = https://pinedra.ai/install/pinedra_gpu.json.zip\nfilter = custom\n';main.write_bytes(content)
+        self.run_helper('pinedra-gpu');self.assertEqual(main.read_bytes(),content);self.assertFalse(ini.exists())
+
+    def test_duplicate_and_wrong_authority_subscriptions_are_not_modified(self):
+        content=b'[pinedra_gpu]\ndb_url = https://pinedra.ai/install/pinedra_gpu.json.zip\n'
+        (self.root/'downloader.ini').write_bytes(content);other=self.root/'downloader_pinedra_gpu.ini';other.write_bytes(content)
+        self.run_helper('pinedra-gpu',False);self.assertEqual(other.read_bytes(),content)
+        other.unlink();bad=b'[pinedra_gpu]\ndb_url = https://example.org/not-official.zip\n';(self.root/'downloader.ini').write_bytes(bad)
+        self.run_helper('pinedra-gpu',False);self.assertEqual((self.root/'downloader.ini').read_bytes(),bad)
+
+if __name__=='__main__':unittest.main()

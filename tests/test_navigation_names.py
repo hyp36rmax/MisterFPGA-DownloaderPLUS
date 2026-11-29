@@ -52,6 +52,8 @@ class NavigationNamesTests(unittest.TestCase):
     def test_relocation_preserves_urls_metadata_and_obsoletes_old_tracked_mras(self):
         for name in discover_modules():
             config,policy=load_module(name)
+            # Native packages keep original paths and use their own deterministic build checks.
+            if config.get('source_mode') == 'native-runtime':continue
             if not config.get('target_folder','').startswith('_Arcade Systems/'):continue
             database=unpack((ROOT/'dist'/name/(name+'.json.zip')).read_bytes())
             inventory=expanded_inventory(database)

@@ -702,6 +702,16 @@ No. Game compatibility depends on the original FPGA implementation, required har
 
 Refer to the original developer for compatibility notes and known issues.
 
+## SEGA NAOMI on ARM and Pinedra
+
+Marvel vs. Capcom 2 and Capcom vs. SNK 2 run on the ARM processor with the shared Pinedra GPU. These are separate native experiences, not conventional hardware-core modules or part of Arcade Systems Complete.
+
+The three components are `pinedra-gpu`, `naomi-mvc2` and `naomi-cvs2`. Pinedra keeps its original subscription and owns its GPU/driver files. Initial setup is required; you supply the game data. Later Update All runs maintain the approved game runtime files on the supported FAT/exFAT profile.
+
+`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains setup guidance. Use the original `_Other` launchers. The MVC2 setup adds `unlock = all` only when no unlock preference exists; subsequent updates leave user configuration alone. All-fighters availability still needs MiSTer UAT.
+
+See [installation, subscriptions, data locations and limitations](docs/naomi-pinedra.md) and the [source audit](docs/naomi-pinedra-audit.md).
+
 ## How Updates Work
 
 DownloaderPLUS uses maintained upstream distributions to organize arcade navigation.

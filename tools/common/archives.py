@@ -36,17 +36,18 @@ def hydrate_archives(database, config, cache=None, offline_directory=None, fetch
     return result
 
 
-def validate_archives(database, config):
+def validate_archives(database, config, *, rootless_selective=False):
     from tools.common.selection import safe_url
     archives = database['archives']
     require(type(archives) is dict, 'Invalid archives map')
     for name, desc in archives.items():
         require(isinstance(name,str) and re.fullmatch('[a-z0-9_-]+',name) and type(desc) is dict, 'Invalid archive identity')
         required = {'archive_file','base_files_url','description','extract','format','raw_files_size','target_folder'}
-        allowed = required | {'summary_file','summary_inline','path'}
+        if rootless_selective and desc.get('extract')=='selective':required.remove('target_folder')
+        allowed = required | {'summary_file','summary_inline','path','target_folder'}
         require(required <= set(desc) <= allowed and ('summary_file' in desc or 'summary_inline' in desc), 'Unknown archive schema')
         require(desc['format']=='zip' and desc['extract'] in {'all','selective'} and isinstance(desc['description'],str), 'Unsupported archive semantics')
-        require(type(desc['raw_files_size']) is int and desc['raw_files_size']>0 and isinstance(desc['target_folder'],str), 'Invalid archive size/target')
+        require(type(desc['raw_files_size']) is int and desc['raw_files_size']>0 and ('target_folder' not in desc or isinstance(desc['target_folder'],str)), 'Invalid archive size/target')
         safe_url(desc['base_files_url']);require(desc['base_files_url'].endswith('/'), 'Invalid archive base URL')
         if 'path' in desc:require(desc['path']=='pext','Unknown archive storage')
         for field in ('archive_file','summary_file'):

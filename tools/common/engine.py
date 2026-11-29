@@ -38,6 +38,11 @@ def load_module(name, root=ROOT):
         raise ValidationError("Invalid module name")
     directory = Path(root) / "modules" / name
     config = parse_json((directory / "module.json").read_bytes())
+    if config.get('source_mode') == 'native-runtime':
+        from tools.common.native_runtime import validate_config, NativePolicy
+        validate_config(config)
+        if config['name'] != name:raise ValidationError('Native component identity mismatch')
+        return config, NativePolicy()
     if config.get('source_mode') == 'public-distribution':
         from tools.common.public_distribution import validate_config
         from tools.common.arcade_systems import AssemblyPolicy
