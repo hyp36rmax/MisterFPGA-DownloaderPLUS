@@ -52,6 +52,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | NICHIBUTSU TERRA CRESTA | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA CRESTA/` | `coinop-nichibutsu-terra-cresta.json.zip` |
 | NICHIBUTSU TERRA FORCE | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA FORCE/` | `coinop-nichibutsu-terra-force.json.zip` |
 | NMK16 | Coin-Op database selection | `_Arcade/_Arcade Systems/_NMK16/` | `coinop-nmk16.json.zip` |
+| Pinedra GPU prerequisite | Official Pinedra prerequisite | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `pinedra-gpu.json.zip` |
 | PSIKYO | Official MiSTer database selection | `_Arcade/_Arcade Systems/_PSIKYO/` | `psikyo.json.zip` |
 | PSIKYO SH2 | Official MiSTer database selection | `_Arcade/_Arcade Systems/_PSIKYO SH2/` | `psikyo-sh2.json.zip` |
 | RAIZING ZN | XelaNotPu database selection | `_Arcade/_Arcade Systems/_RAIZING ZN/` | `raizing-zn.json.zip` |
@@ -60,6 +61,8 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | SEGA MODEL 2A | alphanu1 release distribution | `_Arcade/_Arcade Systems/_SEGA MODEL 2A/` | `sega-model2a.json.zip` |
 | SEGA MODEL 2B | alphanu1 release distribution | `_Arcade/_Arcade Systems/_SEGA MODEL 2B/` | `sega-model2b.json.zip` |
 | SEGA MODEL 2C | alphanu1 release distribution | `_Arcade/_Arcade Systems/_SEGA MODEL 2C/` | `sega-model2c.json.zip` |
+| SEGA NAOMI — Capcom vs. SNK 2 | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `naomi-cvs2.json.zip` |
+| SEGA NAOMI — Marvel vs. Capcom 2 | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `naomi-mvc2.json.zip` |
 | SEGA ST-V | Official MiSTer database selection | `_Arcade/_Arcade Systems/_SEGA ST-V/` | `sega-stv.json.zip` |
 | SEGA SYSTEM 1 | Official MiSTer database selection | `_Arcade/_Arcade Systems/_SEGA SYSTEM 1/` | `sega-system1.json.zip` |
 | SEGA SYSTEM 16 | JTCORES database selection | `_Arcade/_Arcade Systems/_SEGA SYSTEM 16/` | `sega-system16.json.zip` |

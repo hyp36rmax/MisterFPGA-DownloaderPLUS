@@ -81,6 +81,8 @@ def individual_inventory(root=ROOT):
     inventory = []
     for item in published_inventory(root):
         entry = entries.get(item['name'])
+        if load_module(item['name'],root)[0].get('source_mode')=='native-runtime':
+            continue  # Separate native setup subscriptions are documented outside hardware-only choices.
         if not entry or (entry['management_state'] == 'reserve' and load_module(item['name'],root)[0].get('source_mode')!='coinop-family') or not item['destination'].startswith(NAMESPACE):
             continue
         name = item['destination'].rstrip('/').rsplit('/', 1)[1][1:]

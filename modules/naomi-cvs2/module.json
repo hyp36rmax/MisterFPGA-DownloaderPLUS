@@ -1,0 +1,11 @@
+{
+  "name": "naomi-cvs2",
+  "display_name": "SEGA NAOMI — Capcom vs. SNK 2",
+  "source_mode": "native-runtime",
+  "authority": "gibletto/cvs2-naomi-dc",
+  "derived_db_id": "hyp36rmax/MisterFPGA-DownloaderPLUS/naomi-cvs2",
+  "policy_version": 1,
+  "target_folder": "_Arcade Systems/_SEGA NAOMI",
+  "collection_scope": "excluded",
+  "include_required_cores": false
+}

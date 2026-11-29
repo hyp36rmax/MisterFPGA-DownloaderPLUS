@@ -14,6 +14,9 @@ from tools.common.selection import select_database, verify_payloads
 
 def build(name, upstream_file=None, output_root=None, source_cache=None):
     config, policy = load_module(name)
+    if config.get('source_mode') == 'native-runtime':
+        from tools.common.native_runtime import build as build_native
+        return build_native(config,upstream_file,output_root,source_cache)
     if config.get('source_mode') == 'public-distribution':
         from tools.common.public_distribution import build as build_public
         if upstream_file:

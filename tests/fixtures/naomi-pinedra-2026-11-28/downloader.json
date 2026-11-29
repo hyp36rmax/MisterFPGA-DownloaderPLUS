@@ -1,0 +1,11 @@
+{
+  "revision": "5d0771359ae396aaea64453e6791ac87781d78f4",
+  "source_sha256": {
+    "db_entity.py": "19faac0e3a642d1131aede9d3f272af44d98d2f131d541cd61f4c37b6a8e4859",
+    "path_package.py": "e10896a5d0b85042189c31dfcce00375eabc7d63db7c6e4921c18fffea637827",
+    "target_path_calculator.py": "d0181342bfd3a5f62bfb530a7e1786b911c57377e9bd15a8f5f757e1e4316d76",
+    "jobs__process_zip_index_worker.py": "7aae77cf536d25ceddf645c0b3c92750a58c5373d6a5924020fca550bfcfb7e7",
+    "jobs__open_zip_contents_worker.py": "148d9d337eb931ce6785659056931897ae2ddcb5afcd78e0f275b0ecd70d81e7",
+    "file_system.py": "d133953e64751033fab97827079f6101a43f3b023301987a635abe9588ee17a2"
+  }
+}

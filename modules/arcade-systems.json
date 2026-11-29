@@ -715,6 +715,33 @@
         "_Arcade/_Arcade Systems/_SEGA MODEL 2B"
       ],
       "include_required_cores": true
+    },
+    "pinedra-gpu": {
+      "authority": "https://pinedra.ai/install/pinedra_gpu.json.zip",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": false,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_SEGA NAOMI"
+      ],
+      "include_required_cores": false
+    },
+    "naomi-mvc2": {
+      "authority": "gibletto/mvc2-naomi-dc",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": false,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_SEGA NAOMI"
+      ],
+      "include_required_cores": false
+    },
+    "naomi-cvs2": {
+      "authority": "gibletto/cvs2-naomi-dc",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": false,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_SEGA NAOMI"
+      ],
+      "include_required_cores": false
     }
   },
   "reserved_authorities": {
