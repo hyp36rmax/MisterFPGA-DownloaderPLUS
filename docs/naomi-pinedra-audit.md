@@ -1,5 +1,7 @@
 # SEGA NAOMI / Pinedra source and lifecycle audit
 
+Historical report: subscription enrollment now uses the root drop-in. See the [current enrollment guide](pinedra-subscription-registration.md). Earlier zero-file and manual-enrollment findings below describe the inspected baseline.
+
 Current ownership and installation: [PND-R02 final cleanup](pinedra-final-cleanup.md). Earlier inspection dates, source snapshots and inventory deltas below are historical evidence, not alternative installation instructions.
 
 Initial inspection: 2026-11-28, Windows checkout. First-run installer correction and stable releases rechecked 2026-11-29 against main `a946257`. Baseline main: `9ff29628889c9f77df1e8c9436baad207c3589ab`.

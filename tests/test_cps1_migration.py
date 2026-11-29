@@ -110,7 +110,7 @@ class DownloaderCleanupTests(unittest.TestCase):
         log=SimpleNamespace(bench=lambda *a:None,debug=lambda *a:None)
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);old=root/(relative or ('_Arcade/_Coin-Op Collection/cores/old.rbf' if core else '_Arcade/_Arcade Systems/_CAPCOM CPS1/Old Game.mra'))
-            user=old.parent/'User Game.mra';old.parent.mkdir(parents=True);old.write_bytes(b'old managed file');user.write_bytes(b'user data')
+            user=old.parent/'User Game.mra';old.parent.mkdir(parents=True,exist_ok=True);old.write_bytes(b'old managed file');user.write_bytes(b'user data')
             sentinels=[old.parent/n for n in ('User.dip','User.nvm','User.cfg','User.rom')]
             for sentinel in sentinels:sentinel.write_bytes(b'synthetic user data')
             rel=old.relative_to(root).as_posix();pkg=SimpleNamespace(rel_path=rel,full_path=str(old),description={'hash':'old','size':16},drive=None,is_pext_external=lambda:False)

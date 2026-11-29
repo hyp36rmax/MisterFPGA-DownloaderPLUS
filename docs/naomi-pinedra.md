@@ -8,9 +8,12 @@ MVC2 and CVS2 run as native ARM programs on the DE10-Nano and use the shared Pin
 
 ## Subscriptions
 
-Choose Arcade Systems Complete or add the individual components below to your normal Downloader configuration. Complete includes both games; overlapping individual subscriptions are unnecessary. Neither choice automatically enables the official Pinedra subscription or executes setup.
+Choose Arcade Systems Complete or add the individual components below to your normal Downloader configuration. Complete includes both games; overlapping individual subscriptions are unnecessary. Complete delivers the official subscription drop-in; individual game subscribers can add `pinedra-gpu` below. Neither path executes setup.
 
 ```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/pinedra-gpu]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/pinedra-gpu/pinedra-gpu.json.zip
+
 [hyp36rmax/MisterFPGA-DownloaderPLUS/naomi-mvc2]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/naomi-mvc2/naomi-mvc2.json.zip
 
@@ -18,19 +21,19 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/naomi-cvs2/naomi-cvs2.json.zip
 ```
 
-Enable the official Pinedra database through normal MiSTer Downloader configuration. Keep an existing subscription and all its options; do not add another copy:
+The drop-in enables the official database on the next Update All. Existing subscription options retain Downloader's normal precedence. Manual configuration remains supported:
 
 ```ini
 [pinedra_gpu]
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
 ```
 
-DownloaderPLUS does not create or distribute `downloader_pinedra_gpu.ini`. Pinedra owns its GPU core, driver, libraries, Collection and configuration. The [official subscription guide](pinedra-subscription-registration.md) explains the supported configuration locations and legacy cleanup artifact.
+DownloaderPLUS delivers only `downloader_pinedra_gpu.ini`, using `overwrite: false` to preserve an existing file during normal updates. Pinedra owns its GPU core, driver, libraries, Collection and setup scripts. The [official subscription guide](pinedra-subscription-registration.md) explains the supported configuration locations and legacy cleanup artifact.
 
 ## First installation
 
-1. Enable the official `[pinedra_gpu]` database above, keeping existing user options.
-2. Run Update All with Complete or the individual game modules. Original runtime files, versioned release archives, published checksums and original setup scripts are installed.
+1. Enable Complete, or the individual game modules plus `pinedra-gpu`. Keep existing official subscription options.
+2. Run Update All to install the drop-in and game files, then run Update All again so the official Pinedra database supplies its installation files. Original game runtime files, versioned release archives, published checksums and original setup scripts are retained.
 3. Run the original `pinedra_setup` from Scripts to initialize Pinedra startup and its menu.
 4. Run `cvs2_setup` and/or `mvc2_setup` from Scripts. Each finds its release archive without arguments and follows gibletto's original procedure, including initial MiSTer.ini registration.
 5. Optionally run `downloaderplus_mvc2_setup_unlock_all` for MVC2's unlock default. It verifies the original package/checksum and Pinedra dependency, runs the unchanged MVC2 installer, then adds `unlock = all` only when no active option exists. Existing settings, comments and explicit unlock choices are preserved. The original MVC2 installer remains independently usable. CVS2 has no separate DownloaderPLUS setup.
@@ -84,7 +87,7 @@ Previously tracked `_READ ME - <module>.txt` files in `_SEGA NAOMI` retire throu
 
 Versioned installer archives and checksums from older DownloaderPLUS releases, including the former hidden cache records, retire through normal Downloader reconciliation. Shared ownership and deletion preferences still apply. With deletion disabled, obsolete tracked packages can remain and require manual review; no broad archive or directory deletion is used.
 
-Pinedra is enabled through its normal official Downloader subscription; there is no DownloaderPLUS registration helper. The `pinedra-gpu` artifact remains a zero-file cleanup database for old subscribers. Keep an existing legacy subscription enabled for one Update All to retire its tracked helper, then it can be removed. Its ID and URL remain available for compatibility; new installs use the official subscription instead.
+Pinedra is enabled through its official Downloader subscription; there is no DownloaderPLUS registration helper. The existing `pinedra-gpu` ID and URL now supply only the root subscription drop-in. Complete supplies the identical record. Legacy helper records still retire through normal reconciliation.
 
 The removed Pinedra/CVS2 helpers and the old MVC2 helper filename retire through normal tracked-file reconciliation, subject to deletion preferences and other database owners. The renamed MVC2 helper is installed by standalone MVC2 and Complete with the same source identity. No recursive cleanup or removal of untracked scripts is performed. If deletion is disabled, review obsolete tracked scripts manually. Existing user-managed Pinedra INI files are never removed or rewritten by this cleanup.
 

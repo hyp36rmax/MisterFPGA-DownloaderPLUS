@@ -15,6 +15,8 @@ from tools.common.archives import expanded_inventory, validate_archives
 from tools.common.selection import safe_url
 
 PINEDRA_URL='https://pinedra.ai/install/pinedra_gpu.json.zip'
+PINEDRA_DROP_IN='downloader_pinedra_gpu.ini'
+PINEDRA_CONFIG=('[pinedra_gpu]\ndb_url = '+PINEDRA_URL+'\n').encode('ascii')
 NAV='_Arcade/_Arcade Systems/_SEGA NAOMI'
 GAMES={'naomi-mvc2':('mvc2','MVC2','gibletto/mvc2-naomi-dc'),
        'naomi-cvs2':('cvs2','CVS2','gibletto/cvs2-naomi-dc')}
@@ -50,7 +52,7 @@ def installer_file(path,game):
 
 def managed_destination(path, category):
     """Only approved native runtime files and their structural parents may leave Arcade Systems."""
-    fixed={'Scripts/downloaderplus_mvc2_setup_unlock_all.sh'}
+    fixed={'Scripts/downloaderplus_mvc2_setup_unlock_all.sh',PINEDRA_DROP_IN}
     for game,upper,_ in GAMES.values():
         if category=='files' and (allowed_file(path,game,upper) or installer_file(path,game)):return True
         if category=='folders':
@@ -194,6 +196,10 @@ def generate(c,snapshot,zip_raw=None,root=ROOT):
     def own(path,data,resource):
         result['files'][path]={'hash':hashlib.md5(data).hexdigest(),'size':len(data),'tags':[],
             'url':PUBLIC_BASE+'dist/'+name+'/'+resource}
+    if name=='pinedra-gpu':
+        resources[PINEDRA_DROP_IN]=PINEDRA_CONFIG
+        own(PINEDRA_DROP_IN,PINEDRA_CONFIG,PINEDRA_DROP_IN)
+        result['files'][PINEDRA_DROP_IN]['overwrite']=False
     if name=='naomi-mvc2':
         resources['setup.sh']=helper(c,root,snapshot['tested_pinedra_release'],snapshot['asset']['name'])
         own('Scripts/downloaderplus_mvc2_setup_unlock_all.sh',resources['setup.sh'],'setup.sh')
@@ -242,12 +248,16 @@ class NativePolicy:
         for category in ('files','folders'):
             for path,record in inventory[category].items():
                 safe_path(path);require(path.casefold() not in seen,'Native destination collision');seen.add(path.casefold())
-                require(not path.startswith(('pinedra/','config/','linux/')) and not path.endswith(('.cfg','.ini','.chd','.gdi','.iso','.map','.vmu')),'User/GPU-owned path in native database: '+path)
+                require(not path.startswith(('pinedra/','config/','linux/')) and (not path.endswith(('.cfg','.ini','.chd','.gdi','.iso','.map','.vmu')) or (c['name']=='pinedra-gpu' and path==PINEDRA_DROP_IN)),'User/GPU-owned path in native database: '+path)
                 require(record.get('tags')==[],'Unexpected native filtering')
                 if category=='files':
                     game=GAMES.get(c['name'],('',))[0]
                     approved=(game and path==NAV+f'/{GAMES[c["name"]][1]} Arcade (Pinedra).mgl') or (c['name']=='naomi-mvc2' and path=='Scripts/downloaderplus_mvc2_setup_unlock_all.sh')
                     approved=approved or (game and (allowed_file(path,game,GAMES[c['name']][1]) or installer_file(path,game)))
+                    approved=approved or (c['name']=='pinedra-gpu' and path==PINEDRA_DROP_IN)
+                    if path==PINEDRA_DROP_IN:
+                        require(record.get('overwrite') is False and record=={'hash':hashlib.md5(PINEDRA_CONFIG).hexdigest(),'size':len(PINEDRA_CONFIG),'tags':[],
+                            'url':PUBLIC_BASE+'dist/pinedra-gpu/'+PINEDRA_DROP_IN,'overwrite':False},'Invalid Pinedra drop-in record')
                     require(approved,'Native path outside approved ownership: '+path)
                     require(re.fullmatch('[0-9a-f]{32}',record.get('hash','')) is not None and type(record.get('size')) is int and record['size']>0,'Invalid native payload')
                     if 'url' in record:safe_url(record['url'])

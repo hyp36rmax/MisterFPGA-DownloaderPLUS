@@ -61,7 +61,7 @@ class NativeNaomiTests(unittest.TestCase):
         for d,m in self.modules.values():
             for path in expanded_inventory(d)['files']:
                 self.assertNotIn(path,{'MiSTer.ini','games/mvc2/mvc2.cfg','games/cvs2/cvs2.cfg'})
-                self.assertFalse(path.endswith(('.cfg','.ini','.chd','.iso','.gdi','.map','.vmu')))
+                if path!='downloader_pinedra_gpu.ini':self.assertFalse(path.endswith(('.cfg','.ini','.chd','.iso','.gdi','.map','.vmu')))
                 self.assertNotIn('/roms/',path);self.assertNotIn('/saves/',path)
             self.assertEqual(m['validation']['user_configuration_records'],0)
 

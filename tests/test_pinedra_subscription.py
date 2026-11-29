@@ -80,16 +80,92 @@ class DownloaderDropInTests(unittest.TestCase):
             self.assertEqual(result['database_sources']['pinedra_gpu'],str(first))
 
 
-class PinedraCleanupTests(unittest.TestCase):
-    def test_legacy_database_is_empty_and_cannot_register_or_own_configuration(self):
+class PinedraEnrollmentTests(unittest.TestCase):
+    def test_exact_drop_in_and_complete_record_identity(self):
         source,_=verify_one('pinedra-gpu',verbose=False)
-        self.assertEqual(source['files'],{})
+        complete,_=verify_one('arcade-systems-complete',verbose=False)
+        path='downloader_pinedra_gpu.ini';record=source['files'][path]
+        self.assertEqual((ROOT/'dist/pinedra-gpu'/path).read_bytes(),EXPECTED)
+        self.assertEqual(record,complete['files'][path])
+        self.assertEqual(record,{'hash':hashlib.md5(EXPECTED).hexdigest(),'size':len(EXPECTED),
+            'tags':[],'overwrite':False,'url':'https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/pinedra-gpu/'+path})
+        config,policy=load_module('pinedra-gpu')
+        for field,value in [('overwrite',True),('url','https://example.org/other.ini'),('hash','0'*32)]:
+            bad={**source,'files':{path:{**record,field:value}}}
+            with self.subTest(field=field),self.assertRaises(ValidationError):policy.validate_schema(bad,config)
+
+    def test_normal_downloader_install_repeat_and_existing_file_preservation(self):
+        from types import SimpleNamespace
+        # Run the original file-check and overwrite branches, with real temporary files.
+        path=ROOT/'tests/fixtures/cps1-migration-2026-10-31/process_db_index_worker.py.source'
+        tree=ast.parse(path.read_text(encoding='utf-8'))
+        nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in
+               {'process_check_file_packages','process_validate_packages'}]
+        env={'ReadOnlyFileSystem':lambda fs:fs}
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),*nodes],type_ignores=[])),str(path),'exec'),env)
+        record=verify_one('pinedra-gpu',verbose=False)[0]['files']['downloader_pinedra_gpu.ini']
+        cases=(None,EXPECTED,EXPECTED+b'filter = custom\n',b'[pinedra_gpu]\ndb_url = https://example.org/custom.zip\n',b'[pinedra_gpu]\n')
+        for original in cases:
+            with self.subTest(original=original),tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);target=root/'downloader_pinedra_gpu.ini'
+                if original is not None:target.write_bytes(original)
+                pkg=SimpleNamespace(full_path=str(target),rel_path=target.name,description=record)
+                fs=SimpleNamespace(are_files=lambda pkgs:([p for p in pkgs if Path(p.full_path).is_file()],[p for p in pkgs if not Path(p.full_path).is_file()]),
+                    hash=lambda p:hashlib.md5(Path(p).read_bytes()).hexdigest())
+                ctx=SimpleNamespace(file_system=fs,logger=MagicMock(),file_download_session_logger=MagicMock())
+                store=SimpleNamespace(invalid_hashes=lambda pkgs:[True for p in pkgs])
+                for run in range(2):
+                    missing,check,installed=env['process_check_file_packages'](ctx,[pkg],'complete',store,'test')
+                    valid,skipped,updates=env['process_validate_packages'](ctx,check)
+                    self.assertEqual(updates,[])
+                    if original is None and run==0:
+                        self.assertEqual(missing,[pkg])
+                        # Simulate the requested download using the exact published resource bytes.
+                        target.write_bytes((ROOT/'dist/pinedra-gpu'/target.name).read_bytes())
+                    else:self.assertEqual(missing,[])
+                    self.assertEqual(target.read_bytes(),EXPECTED if original is None else original)
+                    if original not in (None,EXPECTED):self.assertEqual(skipped,[pkg])
+                result={'databases':{},'database_sources':{},'ignored_databases':[]}
+                reader=original_reader()
+                if original==b'[pinedra_gpu]\n':
+                    with self.assertRaises(ValueError):reader._load_drop_in_databases(str(root/'downloader.ini'),result,{'section':'distribution_mister','db_url':'https://example.org/main.zip'})
+                    continue
+                reader._load_drop_in_databases(str(root/'downloader.ini'),result,{'section':'distribution_mister','db_url':'https://example.org/main.zip'})
+                if original is None:
+                    self.assertEqual(result['databases']['pinedra_gpu']['db_url'],'https://pinedra.ai/install/pinedra_gpu.json.zip')
+
+    def test_existing_main_subscription_takes_precedence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'downloader_pinedra_gpu.ini').write_bytes(EXPECTED)
+            existing={'db_url':'https://example.org/user-selected.zip','options':{'filter':'custom'}}
+            result={'databases':{'pinedra_gpu':existing},'database_sources':{'pinedra_gpu':'downloader.ini'},'ignored_databases':[]}
+            main=root/'downloader.ini';main.write_bytes(b'[pinedra_gpu]\ndb_url = https://example.org/user-selected.zip\nfilter = custom\n')
+            reader=original_reader();reader._load_drop_in_ini(str(main))
+            result['database_sources']['pinedra_gpu']=str(main)
+            reader._load_drop_in_databases(str(main),result,{'section':'distribution_mister','db_url':'https://example.org/main.zip'})
+            self.assertEqual(result['databases']['pinedra_gpu'],existing)
+            self.assertEqual(len(result['ignored_databases']),1)
+
+    def test_tracked_drop_in_cleanup_uses_normal_ownership_and_deletion_rules(self):
+        from test_cps1_migration import DownloaderCleanupTests
+        helper=DownloaderCleanupTests();path='downloader_pinedra_gpu.ini'
+        self.assertFalse(helper.run_cleanup(relative=path)[0])
+        self.assertTrue(helper.run_cleanup(relative=path,other_owner='complete')[0])
+        self.assertTrue(helper.run_cleanup(relative=path,current_owner='complete')[0])
+        self.assertTrue(helper.run_cleanup(relative=path,allow_delete='none')[0])
+
+
+class PinedraCleanupTests(unittest.TestCase):
+    def test_compatibility_database_delivers_only_the_official_drop_in(self):
+        source,_=verify_one('pinedra-gpu',verbose=False)
+        self.assertEqual(set(source['files']),{'downloader_pinedra_gpu.ini'})
+        self.assertIs(source['files']['downloader_pinedra_gpu.ini']['overwrite'],False)
         self.assertNotIn('archives',source)
         self.assertEqual(source['db_id'],'hyp36rmax/MisterFPGA-DownloaderPLUS/pinedra-gpu')
         self.assertFalse((ROOT/'dist/pinedra-gpu/setup.sh').exists())
         self.assertFalse((ROOT/'tools/templates/pinedra_subscription_setup.sh').exists())
 
-    def test_original_downloader_accepts_the_cleanup_database(self):
+    def test_original_downloader_accepts_the_enrollment_database(self):
         source,_=verify_one('pinedra-gpu',verbose=False)
         tree=ast.parse((ROOT/'tests/fixtures/naomi-pinedra-2026-11-28/db_entity.py.source').read_text(encoding='utf-8'))
         nodes=[n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='DbEntity'
@@ -98,12 +174,12 @@ class PinedraCleanupTests(unittest.TestCase):
         module=ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),*nodes],type_ignores=[])
         exec(compile(ast.fix_missing_locations(module),'original_db_entity','exec'),env)
         entity=env['DbEntity'](source,source['db_id'])
-        self.assertEqual(entity.files,{})
+        self.assertEqual(entity.files,source['files'])
 
-    def test_no_retired_helpers_or_root_ini_are_published(self):
+    def test_no_retired_helpers_are_published(self):
         from tools.common.archives import expanded_inventory
         retired={'Scripts/downloaderplus_pinedra_setup.sh','Scripts/downloaderplus_cvs2_setup.sh',
-                 'Scripts/downloaderplus_mvc2_setup.sh','downloader_pinedra_gpu.ini'}
+                 'Scripts/downloaderplus_mvc2_setup.sh'}
         for name in ('pinedra-gpu','naomi-mvc2','naomi-cvs2','arcade-systems-complete'):
             database,_=verify_one(name,verbose=False)
             self.assertFalse(retired & set(expanded_inventory(database)['files']))
@@ -160,11 +236,11 @@ class PinedraCleanupTests(unittest.TestCase):
         after,_=merge_complete(load_module('arcade-systems-complete')[0],cohort['source_databases'],cohort['registry_snapshot'])
         a=expanded_inventory(before);b=expanded_inventory(after)
         self.assertEqual(set(a['files'])-set(b['files']),{'Scripts/pinedra_setup.sh'})
-        self.assertFalse(set(b['files'])-set(a['files']))
-        for p in b['files']:self.assertEqual(a['files'][p],b['files'][p],p)
+        self.assertEqual(set(b['files'])-set(a['files']),{'downloader_pinedra_gpu.ini'})
+        for p in set(b['files']) & set(a['files']):self.assertEqual(a['files'][p],b['files'][p],p)
         for p in b['folders']:self.assertEqual(a['folders'][p],b['folders'][p],p)
         self.assertEqual(len(a['files']),baseline['complete_files_before'])
-        self.assertEqual(len(b['files']),baseline['complete_files_after'])
+        self.assertEqual(len(b['files']),baseline['complete_files_after']+1)
 
     def test_clean_and_repeat_builds_preserve_all_other_distribution_files(self):
         from tools.build import build

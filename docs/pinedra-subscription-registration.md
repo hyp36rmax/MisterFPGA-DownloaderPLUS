@@ -1,35 +1,41 @@
 # Official Pinedra subscription
 
-Enable Pinedra through MiSTer's normal Downloader configuration. Keep an existing subscription and its custom options. Do not add the section twice:
+Arcade Systems Complete and the standalone DownloaderPLUS `pinedra-gpu` module deliver `/media/fat/downloader_pinedra_gpu.ini` with these exact contents:
 
 ```ini
 [pinedra_gpu]
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
 ```
 
-The standard Downloader reads `downloader.ini`, `downloader/*.ini` and root `downloader_*.ini` files on its next run. Existing user-managed `downloader_pinedra_gpu.ini` files remain valid. DownloaderPLUS does not create, distribute, overwrite or remove this configuration.
+The ordinary file record uses `overwrite: false`. Existing destination files remain unchanged during normal updates. No registration helper, conditional subscription logic or automatic setup execution is used. DownloaderPLUS supplies only enrollment metadata. The official `pinedra_gpu` database owns every Pinedra installation file and future update.
 
 ## Install
 
-1. Enable the official Pinedra subscription and Complete or the individual game modules.
-2. Run Update All.
-3. Run Pinedra's original `pinedra_setup` from Scripts once for startup and menu initialization.
-4. Run the original `cvs2_setup` and/or `mvc2_setup` from Scripts.
-5. Optionally run `downloaderplus_mvc2_setup_unlock_all` for MVC2's unlock default.
+1. Enable Arcade Systems Complete, or the individual game modules plus DownloaderPLUS `pinedra-gpu`.
+2. Run Update All to receive the drop-in and game files.
+3. Run Update All again. Downloader reads the root drop-in and downloads Pinedra from its official database.
+4. Run the original `pinedra_setup` from Scripts once.
+5. Run `cvs2_setup`, `mvc2_setup`, or the optional `downloaderplus_mvc2_setup_unlock_all`.
 6. Launch through `_SEGA NAOMI` or the original `_Other` entries.
 
-Pinedra maintains its own FPGA core, drivers, libraries, Collection and updates. DownloaderPLUS distributes approved gibletto files; users execute the original installers. No setup script executes during Update All.
+Configuration is read before downloads begin, so a file delivered during one run becomes active on the next run. An existing official subscription can download Pinedra on the first run. Nothing executes automatically.
 
-## Existing DownloaderPLUS subscriptions
+## Existing subscriptions and settings
 
-The old `pinedra-gpu` database ID and artifact URL are retained as an empty cleanup compatibility database. It installs no scripts or GPU binaries and does not enable the official subscription. Existing legacy subscribers can run Update All once to retire their tracked helper through normal reconciliation before removing that legacy subscription. Complete retires its previously owned helper through the same mechanism. User-owned Pinedra configuration remains untouched; deletion preferences, shared ownership and untracked-file protection remain effective.
+Downloader reads `downloader.ini`, `downloader/*.ini` and root `downloader_*.ini` files. It keeps the first database section according to its normal precedence rules. A main-file subscription takes precedence over a duplicate drop-in; earlier discovered drop-ins retain their options. The distributed section retains the official ID and URL.
 
-The earlier [Downloader source inspection](https://github.com/MiSTer-devel/Downloader_MiSTer/blob/5d0771359ae396aaea64453e6791ac87781d78f4/src/downloader/config_reader.py) and pinned regression evidence remain available for standard configuration discovery. Physical MiSTer startup and gameplay UAT are separate acceptance checks.
+An existing `downloader_pinedra_gpu.ini` is not repaired or replaced. Custom filters, alternate URLs and incomplete files remain unchanged. If that file is invalid, correct it yourself before the next run. This avoids overwriting user choices. MVC2/CVS2 game configuration and MiSTer.ini are not managed by this enrollment record.
 
-## Pinedra ownership handoff
+## Ownership and cleanup
 
-Enable the official `[pinedra_gpu]` subscription and run Update All before launching `pinedra_setup` from Scripts. The official database provides that script and every Pinedra core, driver and library. DownloaderPLUS no longer publishes any of those file records.
+Complete and the standalone enrollment module use the same drop-in destination, hash, size, URL and overwrite flag. Overlapping subscriptions do not supply competing contents. No official Pinedra payload is present in either database.
 
-The previously tracked `Scripts/pinedra_setup.sh` record retires from both DownloaderPLUS stores through normal reconciliation. Downloader checks other database stores before deleting a retired file: an existing official owner keeps the file in place. Without another owner, normal deletion preferences apply; the official subscription downloads its copy when enabled. Enable and update that subscription before relying on the script. User-managed Pinedra INI files and untracked files are unchanged. No custom deletion or automatic script execution is added.
+Old DownloaderPLUS helper and `Scripts/pinedra_setup.sh` claims continue to retire through normal reconciliation. An existing official owner or official delivery in the same run protects the original setup script. Deletion preferences and untracked-file protection remain effective.
 
-See the [PND-R02 cleanup inventory and ownership evidence](pinedra-final-cleanup.md) for retained compatibility artifacts and historical findings.
+The newly installed drop-in is a tracked file. If it is later retired or explicitly uninstalled, normal Downloader deletion preferences and other database claims apply. Removing a subscription alone does not uninstall it. `overwrite: false` prevents normal replacement; it is not a promise that an explicitly uninstalled tracked file will be retained. Preserve a separate user-managed subscription before uninstalling enrollment if Pinedra should remain enabled. Integrity-repair modes may restore an edited tracked file; keep custom subscription options in your main Downloader configuration or another user-managed drop-in.
+
+## Verification
+
+The current inspected Downloader revision is `5d0771359ae396aaea64453e6791ac87781d78f4`. Tests execute its existing configuration discovery, duplicate handling, file validation and retirement branches. Fresh delivery, next-run discovery, repeated updates, existing custom and incomplete files, main-file precedence, shared ownership and deletion-disabled cleanup are covered. No source behavior is replaced with custom registration logic.
+
+See the [historical cleanup audit](pinedra-final-cleanup.md) and [game installation guide](naomi-pinedra.md). Physical MiSTer Update All discovery, startup and gameplay remain UAT requirements.

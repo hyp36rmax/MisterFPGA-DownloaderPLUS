@@ -130,6 +130,11 @@ class AssemblyPolicy:
                 safe_path(path)
                 required={'tags'}|({'hash','size','url'} if cat=='files' else set())
                 allowed=required|({'tangle'} if cat=='files' else {'path'})
+                if config.get('source_mode')=='complete' and cat=='files' and path=='downloader_pinedra_gpu.ini':
+                    from tools.common.native_runtime import PINEDRA_CONFIG
+                    allowed.add('overwrite')
+                    require(r.get('overwrite') is False and r['hash']==hashlib.md5(PINEDRA_CONFIG).hexdigest()
+                            and r['size']==len(PINEDRA_CONFIG) and r['url']==PUBLIC_BASE+'dist/pinedra-gpu/'+path, 'Invalid Pinedra enrollment record')
                 require(required<=set(r)<=allowed and type(r['tags']) is list and all(type(t) is int and t in ids for t in r['tags']), 'Invalid assembly record')
                 if cat=='files':
                     require(re.fullmatch('[0-9a-f]{32}',r['hash']) and type(r['size']) is int and r['size']>0, 'Invalid assembly payload')

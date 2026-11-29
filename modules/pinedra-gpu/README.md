@@ -1,14 +1,14 @@
-# Pinedra GPU (legacy cleanup)
+# Pinedra GPU subscription
 
-This is a zero-file compatibility database for retiring the former DownloaderPLUS registration helper through normal tracked-file reconciliation. Its existing database ID and artifact URL are retained so old subscriptions keep working during cleanup. It installs no scripts, does not enable a subscription and owns no GPU binaries or user configuration.
-
-For a new installation, enable the official subscription through normal MiSTer Downloader configuration:
+This compatibility module keeps its existing database ID and URL and delivers one file: `/media/fat/downloader_pinedra_gpu.ini`. Arcade Systems Complete includes the identical record.
 
 ```ini
 [pinedra_gpu]
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
 ```
 
-Keep existing user settings and avoid duplicate sections. Run Update All, then the original `pinedra_setup`. Existing legacy subscribers can retain their old subscription for one Update All to retire its tracked helper before removing the legacy entry. The official Pinedra subscription remains independent and unchanged.
+The record uses `overwrite: false`. An existing file is preserved during normal updates, including custom options or an alternate URL. Downloader handles duplicate database sections using its normal precedence rules. No registration scripts or conditional subscription logic are added.
 
-See the [official subscription and cleanup guide](../../docs/pinedra-subscription-registration.md) and [game installation guide](../../docs/naomi-pinedra.md).
+Run Update All once to receive the drop-in, then again to download Pinedra through its official database. Run the original `pinedra_setup` from Scripts yourself. DownloaderPLUS distributes no Pinedra binaries, drivers, libraries or setup scripts.
+
+See the [enrollment and cleanup guide](../../docs/pinedra-subscription-registration.md) for existing subscriptions and tracked-file behavior, and the [game installation guide](../../docs/naomi-pinedra.md).

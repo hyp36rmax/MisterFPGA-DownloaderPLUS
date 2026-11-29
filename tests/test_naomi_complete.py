@@ -63,7 +63,7 @@ class NaomiCompleteTests(unittest.TestCase):
         self.assertFalse(any(p.startswith('pinedra/') or p.endswith('.rbf') for p in native))
         for path in native:
             self.assertNotEqual(path,'MiSTer.ini')
-            self.assertFalse(path.endswith(('.cfg','.ini','.chd','.iso','.gdi','.vmu','.map')))
+            if path!='downloader_pinedra_gpu.ini':self.assertFalse(path.endswith(('.cfg','.ini','.chd','.iso','.gdi','.vmu','.map')))
             self.assertNotIn('/roms/',path);self.assertNotIn('/saves/',path)
         for name in ('naomi-mvc2','naomi-cvs2'):
             launchers={p for p in expanded_inventory(self.sources[name])['files'] if p.endswith('.mgl')}
