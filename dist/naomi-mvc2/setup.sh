@@ -1,6 +1,10 @@
 #!/bin/bash
 # Explicit one-time setup. Downloader never executes this script automatically.
 set -eu
+echo "MVC2 Setup + Unlock All — DownloaderPLUS"
+echo "Runs gibletto's original MVC2 installer."
+echo "Sets unlock = all for all fighters, colors and stages when no active unlock option exists."
+echo "Preserves existing settings, comments and explicit unlock preferences."
 FAT=${DOWNLOADERPLUS_NAOMI_FAT:-/media/fat}
 GAME=mvc2
 UPPER=MVC2
@@ -43,35 +47,34 @@ if [ -f "$FAT/MiSTer.ini" ]; then
 fi
 export MVC2_FAT="$FAT"
 bash "$SETUP" "$PKG"
-if [ "$GAME" = mvc2 ]; then
-    CFG="$FAT/games/mvc2/mvc2.cfg"
-    [ ! -L "$CFG" ] || fail "mvc2.cfg is a symbolic link. Review its unlock setting manually."
-    [ ! -e "$CFG" ] || [ -f "$CFG" ] || fail "mvc2.cfg is not a regular file."
-    # Never rewrite settings. Any explicit unlock choice, including a different value,
-    # remains user-owned. Commented examples do not count as an active option.
-    has_unlock=0
-    if [ -f "$CFG" ]; then
-        [ -r "$CFG" ] || fail "mvc2.cfg cannot be read; it was not changed."
-        has_unlock=$(LC_ALL=C awk '
-            /^[[:space:]]*[#;]/ { next }
-            { line=tolower($0); if (line ~ /^[[:space:]]*unlock[[:space:]]*=/) found=1 }
-            END { print found+0 }
-        ' "$CFG") || fail "mvc2.cfg could not be inspected; it was not changed."
-        case "$has_unlock" in 0|1) ;; *) fail "Unexpected configuration scan result; mvc2.cfg was not changed." ;; esac
-    fi
-    if [ "$has_unlock" -eq 1 ]; then
-        echo "Existing MVC2 unlock setting preserved."
-    else
-        if [ ! -e "$CFG" ]; then
-            # noclobber prevents replacing a file that appears during setup.
-            (set -C; printf 'unlock = all\n' > "$CFG") || fail "mvc2.cfg appeared during setup; run setup again."
-        else
-            # Append only. Existing bytes, comments and all other settings stay intact.
-            [ ! -s "$CFG" ] || [ "$(tail -c 1 "$CFG")" = '' ] || printf '\n' >> "$CFG"
-            printf 'unlock = all\n' >> "$CFG"
-        fi
-        echo "MVC2 default added: unlock = all."
-    fi
+CFG="$FAT/games/mvc2/mvc2.cfg"
+[ ! -L "$CFG" ] || fail "mvc2.cfg is a symbolic link. Review its unlock setting manually."
+[ ! -e "$CFG" ] || [ -f "$CFG" ] || fail "mvc2.cfg is not a regular file."
+# Never rewrite settings. Any explicit unlock choice, including a different value,
+# remains user-owned. Commented examples do not count as an active option.
+has_unlock=0
+if [ -f "$CFG" ]; then
+    [ -r "$CFG" ] || fail "mvc2.cfg cannot be read; it was not changed."
+    has_unlock=$(LC_ALL=C awk '
+        /^[[:space:]]*[#;]/ { next }
+        { line=tolower($0); if (line ~ /^[[:space:]]*unlock[[:space:]]*=/) found=1 }
+        END { print found+0 }
+    ' "$CFG") || fail "mvc2.cfg could not be inspected; it was not changed."
+    case "$has_unlock" in 0|1) ;; *) fail "Unexpected configuration scan result; mvc2.cfg was not changed." ;; esac
 fi
+if [ "$has_unlock" -eq 1 ]; then
+    echo "Existing MVC2 unlock setting preserved."
+else
+    if [ ! -e "$CFG" ]; then
+        # noclobber prevents replacing a file that appears during setup.
+        (set -C; printf 'unlock = all\n' > "$CFG") || fail "mvc2.cfg appeared during setup; run setup again."
+    else
+        # Append only. Existing bytes, comments and all other settings stay intact.
+        [ ! -s "$CFG" ] || [ "$(tail -c 1 "$CFG")" = '' ] || printf '\n' >> "$CFG"
+        printf 'unlock = all\n' >> "$CFG"
+    fi
+    echo "MVC2 default added: unlock = all."
+fi
+
 echo "Initial setup finished. Update All now maintains this game's managed release files."
 echo "User settings and game data remain outside DownloaderPLUS ownership."

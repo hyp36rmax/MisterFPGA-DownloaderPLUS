@@ -29,7 +29,7 @@ class NaomiCompleteTests(unittest.TestCase):
             self.assertTrue(registry()['modules'][name]['include_in_arcade_systems_complete'])
             for path,record in source['files'].items():
                 self.assertEqual(self.inventory['files'][path],record)
-            self.assertIn('Scripts/downloaderplus_'+('pinedra' if name=='pinedra-gpu' else name[6:])+'_setup.sh',self.inventory['files'])
+            if name=='naomi-mvc2':self.assertIn('Scripts/downloaderplus_mvc2_setup_unlock_all.sh',self.inventory['files'])
 
     def test_archive_members_and_container_source_identity_are_unchanged(self):
         for name in ('naomi-mvc2','naomi-cvs2'):

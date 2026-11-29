@@ -10,3 +10,5 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 ```
 
 Original gibletto runtime files, licenses and manifests are preserved. User-supplied game data, settings and mappings are outside DownloaderPLUS ownership. Automatic runtime updates require the normal executable FAT/exFAT installation profile.
+
+Run the original `cvs2_setup` from Scripts; its original versioned archive and published checksum are installed beside it. No separate DownloaderPLUS CVS2 setup is required or distributed.
