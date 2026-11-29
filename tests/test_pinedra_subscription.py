@@ -13,7 +13,7 @@ import unittest
 from collections import namedtuple
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import MagicMock,patch
+from unittest.mock import MagicMock
 
 import test_naomi_pinedra as native_tests
 BASH=native_tests.BASH
@@ -133,7 +133,10 @@ class PinedraRegistrationTests(unittest.TestCase):
         self.run_helper(False);self.assertEqual(target.read_bytes(),partial)
 
     def test_custom_configuration_paths_require_review_without_writes(self):
-        with patch.dict(os.environ,{'EXTRA_DROP_IN_DATABASE_FILES':'/custom/gpu.ini'}):self.run_helper(False)
+        env=dict(os.environ,DOWNLOADERPLUS_NAOMI_FAT=self.harness.shellroot,EXTRA_DROP_IN_DATABASE_FILES='/custom/gpu.ini')
+        script=str(ROOT/'dist/pinedra-gpu/setup.sh').replace('\\','/')
+        result=subprocess.run([BASH,script],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        self.assertNotEqual(result.returncode,0,result.stdout)
         self.assertFalse((self.root/'downloader_pinedra_gpu.ini').exists())
 
     def test_root_configuration_remains_user_owned_in_complete_and_individual(self):
