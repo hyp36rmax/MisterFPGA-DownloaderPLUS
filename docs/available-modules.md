@@ -2,7 +2,7 @@
 
 Managed Arcade Systems and Complete include their required original RBF records at `_Arcade/cores/`. Separate upstream subscriptions are optional for these dependencies. STG collections keep their existing core policy. See the [dependency audit](managed-core-dependencies.md). SEGA NAOMI components are also included in Complete with the same managed files as their individual subscriptions. Pinedra stays on its official subscription; initial setup remains manual. See the [NAOMI installation guide](naomi-pinedra.md).
 
-The `pinedra-gpu` artifact is retained only for zero-file legacy cleanup; new installations use the official Pinedra subscription.
+The `pinedra-gpu` module and Complete install the original `pinedra_setup.sh` for manual execution. GPU binaries and updates still require the official Pinedra subscription.
 
 Every available DownloaderPLUS module, including its source, destination, and database artifact. See the [README installation commands](../README.md#installation-commands) to configure a subscription.
 
@@ -54,7 +54,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | NICHIBUTSU TERRA CRESTA | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA CRESTA/` | `coinop-nichibutsu-terra-cresta.json.zip` |
 | NICHIBUTSU TERRA FORCE | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA FORCE/` | `coinop-nichibutsu-terra-force.json.zip` |
 | NMK16 | Coin-Op database selection | `_Arcade/_Arcade Systems/_NMK16/` | `coinop-nmk16.json.zip` |
-| Pinedra GPU (legacy cleanup) | Legacy Pinedra cleanup | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `pinedra-gpu.json.zip` |
+| Pinedra GPU setup | Official Pinedra setup | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `pinedra-gpu.json.zip` |
 | PSIKYO | Official MiSTer database selection | `_Arcade/_Arcade Systems/_PSIKYO/` | `psikyo.json.zip` |
 | PSIKYO SH2 | Official MiSTer database selection | `_Arcade/_Arcade Systems/_PSIKYO SH2/` | `psikyo-sh2.json.zip` |
 | RAIZING ZN | XelaNotPu database selection | `_Arcade/_Arcade Systems/_RAIZING ZN/` | `raizing-zn.json.zip` |

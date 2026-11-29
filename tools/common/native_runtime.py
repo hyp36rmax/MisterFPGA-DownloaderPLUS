@@ -50,7 +50,7 @@ def installer_file(path,game):
 
 def managed_destination(path, category):
     """Only approved native runtime files and their structural parents may leave Arcade Systems."""
-    fixed={'Scripts/downloaderplus_mvc2_setup_unlock_all.sh'}
+    fixed={'Scripts/downloaderplus_mvc2_setup_unlock_all.sh','Scripts/pinedra_setup.sh'}
     for game,upper,_ in GAMES.values():
         if category=='files' and (allowed_file(path,game,upper) or installer_file(path,game)):return True
         if category=='folders':
@@ -125,7 +125,11 @@ def latest_snapshot(c,fetcher=fetch):
         require(set(database)=={'v','db_id','timestamp','default_options','files','folders'} and database['db_id']=='pinedra_gpu','Unknown official Pinedra database')
         required={'pinedra/lib/libGL.so.1','pinedra/config/Pinedra Collection.rbf','Scripts/pinedra_setup.sh'}
         require(required<=set(database['files']),'Pinedra dependency disappeared')
-        return {'kind':'official-subscription','database':database,'zip_sha256':digest(raw)},None
+        record=database['files']['Scripts/pinedra_setup.sh'];safe_url(record['url'])
+        setup=fetcher(record['url'])
+        require(len(setup)==record['size'] and hashlib.md5(setup).hexdigest()==record['hash'],'Official Pinedra setup checksum/size mismatch')
+        return {'kind':'official-subscription','database':database,'zip_sha256':digest(raw),
+                'setup_script':setup.decode('utf-8'),'setup_sha256':digest(setup)},None
     game,upper,repo=GAMES[c['name']]
     releases=parse_json(fetcher('https://api.github.com/repos/'+repo+'/releases?per_page=20'))
     stable=[r for r in releases if not r['draft'] and not r['prerelease']]
@@ -164,6 +168,10 @@ def validate_snapshot(c,snapshot):
     if c['name']=='pinedra-gpu':
         require(snapshot['kind']=='official-subscription' and snapshot['database']['db_id']=='pinedra_gpu','Pinedra source identity mismatch')
         require(re.fullmatch('[0-9a-f]{64}',snapshot['zip_sha256']) is not None,'Invalid Pinedra provenance')
+        setup=snapshot['setup_script'].encode('utf-8');record=snapshot['database']['files']['Scripts/pinedra_setup.sh']
+        require(len(setup)==record['size'] and hashlib.md5(setup).hexdigest()==record['hash']
+                and digest(setup)==snapshot['setup_sha256'],'Official Pinedra setup source integrity failure')
+        safe_url(record['url'])
         return
     game,upper,repo=GAMES[c['name']]
     release=snapshot['release'];tag=release['tag_name']
@@ -201,7 +209,11 @@ def generate(c,snapshot,zip_raw=None,root=ROOT):
         'Pinedra is maintained by its original pinedra_gpu database. Game data is user-supplied.\n'
         'Use the individual Arcade MGL launchers in SEGA NAOMI after setup; original _Other launchers remain available.\n'
         'See https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/blob/main/docs/naomi-pinedra.md\n').encode()
-    if name=='pinedra-gpu':guidance=b'Legacy cleanup only. No scripts, subscriptions or GPU binaries are installed. Enable the official pinedra_gpu database through normal Downloader configuration.\n'
+    if name=='pinedra-gpu':
+        original=snapshot['database']['files']['Scripts/pinedra_setup.sh']
+        result['files']['Scripts/pinedra_setup.sh']={k:original[k] for k in ('hash','size','url')}
+        result['files']['Scripts/pinedra_setup.sh']['tags']=[]
+        guidance=b'Installs only the unchanged official pinedra_setup.sh from its upstream URL. Enable the official pinedra_gpu database and run the script manually after Update All. No subscriptions or GPU binaries are installed by DownloaderPLUS.\n'
     resources['readme.txt']=guidance
     if name in GAMES:
         game,upper,_=GAMES[name]
@@ -231,7 +243,7 @@ def generate(c,snapshot,zip_raw=None,root=ROOT):
         for i in range(1,len(path.split('/'))):result['folders']['/'.join(path.split('/')[:i])]={'tags':[]}
     NativePolicy().validate_schema(result,c)
     report={'generated_files':len(expanded_inventory(result)['files']),'generated_folders':len(expanded_inventory(result)['folders']),
-            'automatic_runtime_updates':name in GAMES,'initial_setup_required':name in GAMES,'gpu_records_owned':0,'user_configuration_records':0,
+            'automatic_runtime_updates':name in GAMES,'initial_setup_required':True,'gpu_records_owned':0,'user_configuration_records':0,
             'arcade_launchers_enabled':name in GAMES,'include_in_complete':True,'primary_mras':0,'alternative_mras':0,'current_cores':0}
     return result,resources,report
 
@@ -253,6 +265,7 @@ class NativePolicy:
                 if category=='files':
                     game=GAMES.get(c['name'],('',))[0]
                     approved=(game and path==NAV+f'/{GAMES[c["name"]][1]} Arcade (Pinedra).mgl') or (c['name']=='naomi-mvc2' and path=='Scripts/downloaderplus_mvc2_setup_unlock_all.sh')
+                    approved=approved or (c['name']=='pinedra-gpu' and path=='Scripts/pinedra_setup.sh')
                     approved=approved or (game and (allowed_file(path,game,GAMES[c['name']][1]) or installer_file(path,game)))
                     require(approved,'Native path outside approved ownership: '+path)
                     require(re.fullmatch('[0-9a-f]{32}',record.get('hash','')) is not None and type(record.get('size')) is int and record['size']>0,'Invalid native payload')

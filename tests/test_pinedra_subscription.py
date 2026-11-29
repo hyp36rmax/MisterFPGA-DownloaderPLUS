@@ -81,15 +81,15 @@ class DownloaderDropInTests(unittest.TestCase):
 
 
 class PinedraCleanupTests(unittest.TestCase):
-    def test_legacy_database_is_empty_and_cannot_register_or_own_configuration(self):
+    def test_only_original_setup_is_delivered_without_registration_or_gpu_ownership(self):
         source,_=verify_one('pinedra-gpu',verbose=False)
-        self.assertEqual(source['files'],{})
+        self.assertEqual(set(source['files']),{'Scripts/pinedra_setup.sh'})
         self.assertNotIn('archives',source)
         self.assertEqual(source['db_id'],'hyp36rmax/MisterFPGA-DownloaderPLUS/pinedra-gpu')
         self.assertFalse((ROOT/'dist/pinedra-gpu/setup.sh').exists())
         self.assertFalse((ROOT/'tools/templates/pinedra_subscription_setup.sh').exists())
 
-    def test_original_downloader_accepts_the_cleanup_database(self):
+    def test_original_downloader_accepts_the_setup_database(self):
         source,_=verify_one('pinedra-gpu',verbose=False)
         tree=ast.parse((ROOT/'tests/fixtures/naomi-pinedra-2026-11-28/db_entity.py.source').read_text(encoding='utf-8'))
         nodes=[n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='DbEntity'
@@ -98,7 +98,21 @@ class PinedraCleanupTests(unittest.TestCase):
         module=ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),*nodes],type_ignores=[])
         exec(compile(ast.fix_missing_locations(module),'original_db_entity','exec'),env)
         entity=env['DbEntity'](source,source['db_id'])
-        self.assertEqual(entity.files,{})
+        self.assertEqual(set(entity.files),{'Scripts/pinedra_setup.sh'})
+
+    def test_setup_payload_and_source_identity_match_official_database(self):
+        from tools.common.native_runtime import validate_snapshot
+        source,manifest=verify_one('pinedra-gpu',verbose=False)
+        complete,_=verify_one('arcade-systems-complete',verbose=False)
+        snapshot=manifest['source_snapshot'];original=snapshot['database']['files']['Scripts/pinedra_setup.sh']
+        record=source['files']['Scripts/pinedra_setup.sh'];payload=snapshot['setup_script'].encode('utf-8')
+        for key in ('hash','size','url'):self.assertEqual(record[key],original[key])
+        self.assertEqual(record,complete['files']['Scripts/pinedra_setup.sh'])
+        self.assertEqual(len(payload),record['size']);self.assertEqual(hashlib.md5(payload).hexdigest(),record['hash'])
+        self.assertEqual(hashlib.sha256(payload).hexdigest(),snapshot['setup_sha256'])
+        broken={**snapshot,'setup_script':snapshot['setup_script']+'# modified'}
+        with self.assertRaises(ValidationError):validate_snapshot(load_module('pinedra-gpu')[0],broken)
+        self.assertFalse((ROOT/'dist/pinedra-gpu/pinedra_setup.sh').exists())
 
     def test_no_retired_helpers_or_root_ini_are_published(self):
         from tools.common.archives import expanded_inventory

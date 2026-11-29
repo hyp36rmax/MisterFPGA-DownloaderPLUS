@@ -53,7 +53,7 @@ class NativeNaomiTests(unittest.TestCase):
         self.assertEqual(official['db_id'],'pinedra_gpu')
         for d,m in self.modules.values():
             paths=expanded_inventory(d)['files']
-            self.assertFalse(set(paths)&set(official['files']))
+            self.assertEqual(set(paths)&set(official['files']),{'Scripts/pinedra_setup.sh'} if d['db_id'].endswith('/pinedra-gpu') else set())
             self.assertFalse(any(p.startswith('pinedra/') or p.endswith('.rbf') for p in paths))
             self.assertEqual(m['validation']['gpu_records_owned'],0)
 

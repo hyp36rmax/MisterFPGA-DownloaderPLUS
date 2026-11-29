@@ -1,1 +1,1 @@
-Legacy cleanup only. No scripts, subscriptions or GPU binaries are installed. Enable the official pinedra_gpu database through normal Downloader configuration.
+Installs only the unchanged official pinedra_setup.sh from its upstream URL. Enable the official pinedra_gpu database and run the script manually after Update All. No subscriptions or GPU binaries are installed by DownloaderPLUS.
