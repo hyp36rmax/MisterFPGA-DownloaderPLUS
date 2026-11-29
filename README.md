@@ -705,17 +705,22 @@ Refer to the original developer for compatibility notes and known issues.
 
 ## SEGA NAOMI on ARM and Pinedra
 
-Marvel vs. Capcom 2 and Capcom vs. SNK 2 run on the ARM processor with the shared Pinedra GPU. These native experiences are included in Arcade Systems Complete and remain available individually. They are not conventional hardware-core modules.
+Marvel vs. Capcom 2 and Capcom vs. SNK 2 run on the ARM processor with the shared Pinedra GPU. Complete includes the same approved files as the individual `naomi-mvc2` and `naomi-cvs2` modules. You supply the game data.
 
-The three components are `pinedra-gpu`, `naomi-mvc2` and `naomi-cvs2`. Complete delivers the same managed game files and setup helpers as these individual components. Pinedra keeps its original subscription and owns its GPU/driver files. You must enable that subscription and run initial setup yourself; you supply the game data. Later Update All runs maintain the approved game runtime files on the supported FAT/exFAT profile.
+Enable the official Pinedra database through your normal Downloader configuration. Keep an existing subscription and its settings; do not add it twice:
 
-`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only the individual MVC2 and CVS2 Arcade MGL launchers. Each launches its game directly, rather than opening the Pinedra menu. The original `_Other` launchers remain available. The MVC2 setup adds `unlock = all` only when no unlock preference exists; subsequent updates leave user configuration alone. All-fighters availability still needs MiSTer UAT.
+```ini
+[pinedra_gpu]
+db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
+```
 
-**Pinedra first install:** after Update All, run `downloaderplus_pinedra_setup` from Scripts once, run Update All again, then run the original `pinedra_setup`. The helper registers the official subscription without editing configuration by hand and preserves an existing subscription. See [registration and safety details](docs/pinedra-subscription-registration.md).
+Run Update All, then the original `pinedra_setup` from Scripts. Run `cvs2_setup` and/or `mvc2_setup` next; both find their release archives directly in Scripts. DownloaderPLUS distributes and updates files. Users run the official installers.
 
-The original `mvc2_setup` and `cvs2_setup` now find their release archives directly in Scripts. Use `downloaderplus_mvc2_setup` for the optional DownloaderPLUS unlock default.
+Optionally run `downloaderplus_mvc2_setup_unlock_all` for **MVC2 Setup + Unlock All — DownloaderPLUS**. It runs the original MVC2 installer and adds `unlock = all` only when no active unlock preference exists. Existing settings and explicit choices remain intact. CVS2 needs no DownloaderPLUS setup script.
 
-See [installation, subscriptions, data locations and limitations](docs/naomi-pinedra.md) and the [source audit](docs/naomi-pinedra-audit.md).
+`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only the direct MVC2 and CVS2 Arcade MGL launchers. The original `_Other` entries remain available. Pinedra keeps ownership of its GPU, driver, libraries and updates. No setup script runs automatically.
+
+The old `pinedra-gpu` artifact is retained only to retire its tracked helper safely. It does not enable Pinedra or install scripts. See [installation, updates and cleanup](docs/naomi-pinedra.md), [official Pinedra configuration](docs/pinedra-subscription-registration.md) and the [source audit](docs/naomi-pinedra-audit.md). Physical MiSTer UAT remains outstanding.
 
 ## How Updates Work
 

@@ -205,7 +205,8 @@ class NativeNaomiTests(unittest.TestCase):
 
     def test_documented_subscription_and_user_config_contract(self):
         guide=(ROOT/'docs/naomi-pinedra.md').read_text(encoding='utf-8')
-        for n in NAMES:self.assertIn('['+load_module(n)[0]['derived_db_id']+']',guide)
+        for n in GAMES:self.assertIn('['+load_module(n)[0]['derived_db_id']+']',guide)
+        self.assertIn('[pinedra_gpu]',guide)
         self.assertIn('unlock = all',guide);self.assertIn('not a Downloader record',guide)
 
 @unittest.skipUnless(BASH,'A Bash shell is required for isolated setup lifecycle tests')
@@ -217,9 +218,10 @@ class NativeSetupTests(unittest.TestCase):
         else:self.shellroot=str(self.root)
 
     def run_helper(self,name,success=True):
+        self.assertEqual(name,'naomi-mvc2')
         env=dict(os.environ,DOWNLOADERPLUS_NAOMI_FAT=self.shellroot)
         script=ROOT/'dist'/name/'setup.sh'
-        r=subprocess.run([BASH,str(script).replace('\\','/')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        r=subprocess.run([BASH,str(script).replace('\\','/')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8')
         if success:self.assertEqual(r.returncode,0,r.stdout)
         else:self.assertNotEqual(r.returncode,0,r.stdout)
         return r
@@ -309,7 +311,7 @@ class NativeSetupTests(unittest.TestCase):
 
     def test_cvs2_original_initial_setup_preserves_existing_cfg(self):
         self.stage_game('naomi-cvs2');cfg=self.root/'games/cvs2/cvs2.cfg';cfg.parent.mkdir(parents=True);cfg.write_bytes(b'unlock = none\ncustom = yes\n')
-        self.run_helper('naomi-cvs2');self.assertEqual(cfg.read_bytes(),b'unlock = none\ncustom = yes\n');self.assertIn(b'[CVS2 Pinedra]',(self.root/'MiSTer.ini').read_bytes())
+        self.run_original('naomi-cvs2');self.assertEqual(cfg.read_bytes(),b'unlock = none\ncustom = yes\n');self.assertIn(b'[CVS2 Pinedra]',(self.root/'MiSTer.ini').read_bytes())
 
     def test_update_and_reinstall_do_not_reset_cfg_or_game_data(self):
         self.stage_game();self.run_helper('naomi-mvc2')
@@ -326,16 +328,11 @@ class NativeSetupTests(unittest.TestCase):
         self.stage_game();ini=self.root/'MiSTer.ini';before=b'[MiSTer]\n  [mvc2 pinedra]\nmain=UserChoice\n';ini.write_bytes(before)
         self.run_helper('naomi-mvc2',False);self.assertEqual(ini.read_bytes(),before)
 
-    def test_official_subscription_created_once_and_existing_options_preserved(self):
-        self.run_helper('pinedra-gpu');ini=self.root/'downloader_pinedra_gpu.ini';before=ini.read_bytes();self.run_helper('pinedra-gpu');self.assertEqual(ini.read_bytes(),before)
-        ini.unlink();main=self.root/'downloader.ini';content=b'[pinedra_gpu]\ndb_url = https://pinedra.ai/install/pinedra_gpu.json.zip\nfilter = custom\n';main.write_bytes(content)
-        self.run_helper('pinedra-gpu');self.assertEqual(main.read_bytes(),content);self.assertFalse(ini.exists())
+    def test_optional_mvc2_title_and_purpose_are_clear(self):
+        self.stage_game();result=self.run_helper('naomi-mvc2')
+        self.assertIn('MVC2 Setup + Unlock All — DownloaderPLUS',result.stdout)
+        self.assertIn('fighters, colors and stages',result.stdout)
+        self.assertIn('explicit unlock preferences',result.stdout)
 
-    def test_duplicate_and_wrong_authority_subscriptions_are_not_modified(self):
-        content=b'[pinedra_gpu]\ndb_url = https://pinedra.ai/install/pinedra_gpu.json.zip\n'
-        (self.root/'downloader.ini').write_bytes(content);other=self.root/'downloader_pinedra_gpu.ini';other.write_bytes(content)
-        self.run_helper('pinedra-gpu',False);self.assertEqual(other.read_bytes(),content)
-        other.unlink();bad=b'[pinedra_gpu]\ndb_url = https://example.org/not-official.zip\n';(self.root/'downloader.ini').write_bytes(bad)
-        self.run_helper('pinedra-gpu',False);self.assertEqual((self.root/'downloader.ini').read_bytes(),bad)
 
 if __name__=='__main__':unittest.main()

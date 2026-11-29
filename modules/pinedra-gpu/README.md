@@ -1,14 +1,14 @@
-# Pinedra GPU prerequisite
+# Pinedra GPU (legacy cleanup)
 
-Native ARM/Pinedra integration, included in Arcade Systems Complete with the same managed files. The official Pinedra subscription and explicit initial setup are still required.
+This is a zero-file compatibility database for retiring the former DownloaderPLUS registration helper through normal tracked-file reconciliation. Its existing database ID and artifact URL are retained so old subscriptions keep working during cleanup. It installs no scripts, does not enable a subscription and owns no GPU binaries or user configuration.
 
-See the [installation and ownership guide](../../docs/naomi-pinedra.md) and [source audit](../../docs/naomi-pinedra-audit.md). The original `_Other` launchers remain available. `_SEGA NAOMI` contains only the individual MVC2/CVS2 Arcade MGL launchers.
+For a new installation, enable the official subscription through normal MiSTer Downloader configuration:
 
 ```ini
-[hyp36rmax/MisterFPGA-DownloaderPLUS/pinedra-gpu]
-db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/pinedra-gpu/pinedra-gpu.json.zip
+[pinedra_gpu]
+db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
 ```
 
-Pinedra remains owned and updated by its original `pinedra_gpu` subscription; this component only installs a duplicate-safe subscription helper. The game modules supply the individual Arcade MGL shortcuts.
+Keep existing user settings and avoid duplicate sections. Run Update All, then the original `pinedra_setup`. Existing legacy subscribers can retain their old subscription for one Update All to retire its tracked helper before removing the legacy entry. The official Pinedra subscription remains independent and unchanged.
 
-After Update All, open Scripts and run `downloaderplus_pinedra_setup` once. Then run Update All again and the original `pinedra_setup`. No configuration editor is needed. Existing subscriptions and options are preserved. See the [registration audit](../../docs/pinedra-subscription-registration.md).
+See the [official subscription and cleanup guide](../../docs/pinedra-subscription-registration.md) and [game installation guide](../../docs/naomi-pinedra.md).

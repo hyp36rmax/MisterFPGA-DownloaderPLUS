@@ -1,4 +1,4 @@
-"""Pinned Downloader discovery and safe, explicit root subscription registration."""
+"""Official Pinedra configuration discovery and retired-helper safety."""
 import ast
 import configparser
 import glob
@@ -7,16 +7,12 @@ import io
 import json
 import os
 import re
-import subprocess
 import tempfile
 import unittest
 from collections import namedtuple
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-import test_naomi_pinedra as native_tests
-BASH=native_tests.BASH
 from tools.common.engine import ROOT,load_module
 from tools.common.database import ValidationError
 from tools.verify_dist import verify_one
@@ -84,68 +80,57 @@ class DownloaderDropInTests(unittest.TestCase):
             self.assertEqual(result['database_sources']['pinedra_gpu'],str(first))
 
 
-@unittest.skipUnless(BASH,'Bash is required for isolated helper tests')
-class PinedraRegistrationTests(unittest.TestCase):
-    def setUp(self):
-        self.harness=native_tests.NativeSetupTests();self.harness.setUp();self.addCleanup(self.harness.doCleanups)
-        self.root=self.harness.root
+class PinedraCleanupTests(unittest.TestCase):
+    def test_legacy_database_is_empty_and_cannot_register_or_own_configuration(self):
+        source,_=verify_one('pinedra-gpu',verbose=False)
+        self.assertEqual(source['files'],{})
+        self.assertNotIn('archives',source)
+        self.assertEqual(source['db_id'],'hyp36rmax/MisterFPGA-DownloaderPLUS/pinedra-gpu')
+        self.assertFalse((ROOT/'dist/pinedra-gpu/setup.sh').exists())
+        self.assertFalse((ROOT/'tools/templates/pinedra_subscription_setup.sh').exists())
 
-    def run_helper(self,success=True):return self.harness.run_helper('pinedra-gpu',success)
+    def test_original_downloader_accepts_the_cleanup_database(self):
+        source,_=verify_one('pinedra-gpu',verbose=False)
+        tree=ast.parse((ROOT/'tests/fixtures/naomi-pinedra-2026-11-28/db_entity.py.source').read_text(encoding='utf-8'))
+        nodes=[n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='DbEntity'
+               or isinstance(n,ast.FunctionDef) and n.name=='_fix_folders']
+        env={'DbOptions':dict,'DbEntityValidationException':ValueError}
+        module=ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),*nodes],type_ignores=[])
+        exec(compile(ast.fix_missing_locations(module),'original_db_entity','exec'),env)
+        entity=env['DbEntity'](source,source['db_id'])
+        self.assertEqual(entity.files,{})
 
-    def test_fresh_exact_root_file_repeated_setup_and_custom_options(self):
-        main=self.root/'downloader.ini';content=b'[MiSTer]\nfilter = custom\nallow_delete = none\n';main.write_bytes(content)
-        result=self.run_helper();target=self.root/'downloader_pinedra_gpu.ini'
-        self.assertEqual(target.read_bytes(),EXPECTED);self.assertIn('Step 2: Run Update All',result.stdout)
-        self.run_helper();self.assertEqual(target.read_bytes(),EXPECTED);self.assertEqual(main.read_bytes(),content)
+    def test_no_retired_helpers_or_root_ini_are_published(self):
+        from tools.common.archives import expanded_inventory
+        retired={'Scripts/downloaderplus_pinedra_setup.sh','Scripts/downloaderplus_cvs2_setup.sh',
+                 'Scripts/downloaderplus_mvc2_setup.sh','downloader_pinedra_gpu.ini'}
+        for name in ('pinedra-gpu','naomi-mvc2','naomi-cvs2','arcade-systems-complete'):
+            database,_=verify_one(name,verbose=False)
+            self.assertFalse(retired & set(expanded_inventory(database)['files']))
+        for name in ('naomi-mvc2','arcade-systems-complete'):
+            database,_=verify_one(name,verbose=False)
+            self.assertIn('Scripts/downloaderplus_mvc2_setup_unlock_all.sh',database['files'])
+        self.assertFalse((ROOT/'dist/naomi-cvs2/setup.sh').exists())
 
-    def test_existing_directory_subscription_and_custom_options_are_preserved(self):
-        folder=self.root/'downloader';folder.mkdir();p=folder/'gpu.ini'
-        content=b'[PINEDRA_GPU] ; original\r\ndb_url : "https://pinedra.ai/install/pinedra_gpu.json.zip" ; keep\r\nfilter = custom\r\n'
-        p.write_bytes(content);self.run_helper();self.assertEqual(p.read_bytes(),content)
-        self.assertFalse((self.root/'downloader_pinedra_gpu.ini').exists())
+    def test_previously_tracked_helpers_retire_under_normal_deletion_preferences(self):
+        from test_cps1_migration import DownloaderCleanupTests
+        helper=DownloaderCleanupTests()
+        for game in ('pinedra','mvc2','cvs2'):
+            path='Scripts/downloaderplus_'+game+'_setup.sh'
+            self.assertFalse(helper.run_cleanup(relative=path)[0])
+            self.assertTrue(helper.run_cleanup(relative=path,shared=True)[0])
+            self.assertTrue(helper.run_cleanup(relative=path,allow_delete='none')[0])
+        helper.test_nonempty_folder_is_never_removed(relative='Scripts')
 
-    def test_duplicates_across_both_drop_in_locations_refuse_without_writes(self):
-        folder=self.root/'downloader';folder.mkdir();a=folder/'gpu.ini';a.write_bytes(EXPECTED)
-        b=self.root/'downloader_custom.ini';b.write_bytes(EXPECTED)
-        self.run_helper(False);self.assertEqual(a.read_bytes(),EXPECTED);self.assertEqual(b.read_bytes(),EXPECTED)
-        self.assertFalse((self.root/'downloader_pinedra_gpu.ini').exists())
-
-    def test_duplicate_sections_in_one_file_refuse_without_writes(self):
-        p=self.root/'downloader.ini';content=EXPECTED+EXPECTED;p.write_bytes(content)
-        self.run_helper(False);self.assertEqual(p.read_bytes(),content)
-
-    def test_wrong_case_sensitive_url_refuses_without_writes(self):
-        p=self.root/'downloader.ini';content=EXPECTED.replace(b'/install/',b'/INSTALL/');p.write_bytes(content)
-        self.run_helper(False);self.assertEqual(p.read_bytes(),content)
-
-    def test_partial_or_unrelated_root_file_is_never_replaced(self):
-        target=self.root/'downloader_pinedra_gpu.ini'
-        for content in (b'',b'[pinedra_gpu]\n',b'[unrelated]\nfilter = keep\n'):
-            target.write_bytes(content);self.run_helper(False);self.assertEqual(target.read_bytes(),content)
-
-    def test_interrupted_write_is_reported_and_retry_does_not_overwrite_partial_file(self):
-        script=str(ROOT/'dist/pinedra-gpu/setup.sh').replace('\\','/')
-        env=dict(os.environ,DOWNLOADERPLUS_NAOMI_FAT=self.harness.shellroot)
-        code='printf() { builtin printf "[pinedra_gpu]\\n"; return 1; }; export -f printf; bash "$1"'
-        result=subprocess.run([BASH,'-c',code,'bash',script],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-        self.assertNotEqual(result.returncode,0,result.stdout)
-        target=self.root/'downloader_pinedra_gpu.ini';partial=target.read_bytes();self.assertEqual(partial,b'[pinedra_gpu]\n')
-        self.run_helper(False);self.assertEqual(target.read_bytes(),partial)
-
-    def test_custom_configuration_paths_require_review_without_writes(self):
-        env=dict(os.environ,DOWNLOADERPLUS_NAOMI_FAT=self.harness.shellroot,EXTRA_DROP_IN_DATABASE_FILES='/custom/gpu.ini')
-        script=str(ROOT/'dist/pinedra-gpu/setup.sh').replace('\\','/')
-        result=subprocess.run([BASH,script],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-        self.assertNotEqual(result.returncode,0,result.stdout)
-        self.assertFalse((self.root/'downloader_pinedra_gpu.ini').exists())
-
-    def test_root_configuration_remains_user_owned_in_complete_and_individual(self):
-        source,_=verify_one('pinedra-gpu',verbose=False);complete,_=verify_one('arcade-systems-complete',verbose=False)
-        self.assertEqual(source['files']['Scripts/downloaderplus_pinedra_setup.sh'],complete['files']['Scripts/downloaderplus_pinedra_setup.sh'])
-        self.assertNotIn('downloader_pinedra_gpu.ini',source['files']);self.assertNotIn('downloader_pinedra_gpu.ini',complete['files'])
-        bad={**source,'files':{**source['files'],'downloader_pinedra_gpu.ini':next(iter(source['files'].values()))}}
-        config,policy=load_module('pinedra-gpu')
-        with self.assertRaises(ValidationError):policy.validate_schema(bad,config)
+    def test_legacy_rebuild_preserves_user_configuration(self):
+        from tools.build import build
+        snapshot=json.loads((ROOT/'dist/pinedra-gpu/manifest.json').read_bytes())['source_snapshot']
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);ini=root/'downloader_pinedra_gpu.ini';before=EXPECTED+b'filter = custom\n';ini.write_bytes(before)
+            out=root/'output'
+            build('pinedra-gpu',output_root=out,source_cache={('native-runtime','pinedra-gpu'):(snapshot,None)})
+            self.assertEqual(ini.read_bytes(),before)
+            self.assertFalse((out/'setup.sh').exists())
 
 
 if __name__=='__main__':unittest.main()
