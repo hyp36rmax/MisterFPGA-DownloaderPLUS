@@ -36,7 +36,8 @@ def coverage(database, reference_map, root=ROOT, verify_published=True):
             continue
         for destination in entry['destination_roots']:
             key=destination.casefold()
-            if key in owners:
+            from tools.common.native_runtime import shares_navigation
+            if key in owners and not shares_navigation(owners[key],module,destination):
                 issues.append('Duplicate navigation ownership: '+owners[key]+' / '+module+': '+destination)
             owners[key]=module
     parsed = parse_filter(database['default_options']['filter'], database['tag_dictionary'])

@@ -40,6 +40,27 @@ def allowed_file(path, game, upper):
             or path.rsplit('/',1)[-1] in {'LICENSE','Makefile.'+game})
 
 
+def shares_navigation(left,right,destination):
+    return {left,right}<={*GAMES,'pinedra-gpu'} and destination==NAV
+
+
+def managed_destination(path, category):
+    """Only approved native runtime files and their structural parents may leave Arcade Systems."""
+    fixed={'Scripts/downloaderplus_pinedra_setup.sh'}
+    for game,upper,_ in GAMES.values():
+        fixed.update({f'Scripts/downloaderplus_{game}_setup.sh',
+                      f'Scripts/.config/downloaderplus/{game}/package.tar.gz',
+                      f'Scripts/.config/downloaderplus/{game}/package.sha256'})
+        if category=='files' and allowed_file(path,game,upper):return True
+        if category=='folders':
+            parents={f'games/{game}',f'games/{game}/bin',f'games/{game}/licenses',
+                     f'games/{game}/licenses/MiSTer_{upper}'}
+            if path in parents or path.startswith(f'games/{game}/licenses/'):return True
+    if category=='files':return path in fixed
+    return path in {'Scripts','Scripts/.config','Scripts/.config/downloaderplus','games','_Other',
+                    'Scripts/.config/downloaderplus/mvc2','Scripts/.config/downloaderplus/cvs2'}
+
+
 def read_package(raw, game, upper):
     require(len(raw)<=32*1024*1024,'Native package exceeds size limit')
     files={};modes={};seen=set();total=0
@@ -169,6 +190,7 @@ def generate(c,snapshot,zip_raw=None,root=ROOT):
     validate_config(c);validate_snapshot(c,snapshot);name=c['name'];resources={}
     timestamp=snapshot['database']['timestamp'] if name=='pinedra-gpu' else int(datetime.fromisoformat(snapshot['release']['published_at'].replace('Z','+00:00')).timestamp())
     result=empty_database(c,timestamp);resources['setup.sh']=helper(c,root,snapshot.get('tested_pinedra_release'))
+    for path in ('_Arcade','_Arcade/_Arcade Systems',NAV):result['folders'][path]={'tags':[]}
     script='Scripts/downloaderplus_'+('pinedra' if name=='pinedra-gpu' else GAMES[name][0])+'_setup.sh'
     def own(path,data,resource):
         result['files'][path]={'hash':hashlib.md5(data).hexdigest(),'size':len(data),'tags':[],
@@ -176,12 +198,17 @@ def generate(c,snapshot,zip_raw=None,root=ROOT):
     own(script,resources['setup.sh'],'setup.sh')
     guidance=(c['display_name']+'\n\nNative ARM/Pinedra integration. Initial setup is required.\n'
         'Pinedra is maintained by its original pinedra_gpu database. Game data is user-supplied.\n'
-        'Use the original _Other launchers after setup. Arcade Systems launcher relocation is not enabled.\n'
+        'Use the individual Arcade MGL launchers in SEGA NAOMI after setup; original _Other launchers remain available.\n'
         'See https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/blob/main/docs/naomi-pinedra.md\n').encode()
-    resources['readme.txt']=guidance;own(NAV+'/_READ ME - '+name+'.txt',guidance,'readme.txt')
+    resources['readme.txt']=guidance
     if name in GAMES:
         game,upper,_=GAMES[name]
         require(zip_raw is not None,'Runtime ZIP missing')
+        # Copy only the original Arcade launcher bytes; no custom main or GPU binary is moved.
+        with zipfile.ZipFile(io.BytesIO(zip_raw)) as archive:
+            launcher=archive.read(f'_Other/{upper} Arcade (Pinedra).mgl')
+        resources['launcher.mgl']=launcher
+        own(NAV+f'/{upper} Arcade (Pinedra).mgl',launcher,'launcher.mgl')
         runtime_name='runtime-'+snapshot['archive_sha256']+'.zip'
         resources[runtime_name]=zip_raw
         entries=snapshot['entries'];summary={'v':1,'files':{},'folders':{}}
@@ -202,7 +229,7 @@ def generate(c,snapshot,zip_raw=None,root=ROOT):
     NativePolicy().validate_schema(result,c)
     report={'generated_files':len(expanded_inventory(result)['files']),'generated_folders':len(expanded_inventory(result)['folders']),
             'automatic_runtime_updates':name in GAMES,'initial_setup_required':True,'gpu_records_owned':0,'user_configuration_records':0,
-            'arcade_launchers_enabled':False,'include_in_complete':False,'primary_mras':0,'alternative_mras':0,'current_cores':0}
+            'arcade_launchers_enabled':name in GAMES,'include_in_complete':True,'primary_mras':0,'alternative_mras':0,'current_cores':0}
     return result,resources,report
 
 
@@ -222,7 +249,7 @@ class NativePolicy:
                 require(record.get('tags')==[],'Unexpected native filtering')
                 if category=='files':
                     game=GAMES.get(c['name'],('',))[0]
-                    approved=path.startswith(NAV+'/_READ ME - ') or path=='Scripts/downloaderplus_'+('pinedra' if not game else game)+'_setup.sh'
+                    approved=(game and path==NAV+f'/{GAMES[c["name"]][1]} Arcade (Pinedra).mgl') or path=='Scripts/downloaderplus_'+('pinedra' if not game else game)+'_setup.sh'
                     approved=approved or (game and (allowed_file(path,game,GAMES[c['name']][1]) or path in {f'Scripts/.config/downloaderplus/{game}/package.tar.gz',f'Scripts/.config/downloaderplus/{game}/package.sha256'}))
                     require(approved,'Native path outside approved ownership: '+path)
                     require(re.fullmatch('[0-9a-f]{32}',record.get('hash','')) is not None and type(record.get('size')) is int and record['size']>0,'Invalid native payload')

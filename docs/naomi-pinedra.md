@@ -2,13 +2,13 @@
 
 ## Scope and status
 
-MVC2 and CVS2 run as native ARM programs on the DE10-Nano and use the shared Pinedra FPGA GPU. They are not conventional arcade hardware cores. This integration is separate from Arcade Systems Complete; all three components are explicitly excluded from Complete and STG collections.
+MVC2 and CVS2 run as native ARM programs on the DE10-Nano and use the shared Pinedra FPGA GPU. They are not conventional arcade hardware cores. Arcade Systems Complete includes the same approved runtime files and helpers as the three individual components. They remain excluded from STG collections.
 
-`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains installation guidance. The original game launchers remain under `_Other/`. Their `<setname same_dir="1">`, synthetic file arguments and custom MiSTer main programs have not been validated after relocation, so no relocated launchers are published.
+`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only `MVC2 Arcade (Pinedra).mgl` and `CVS2 Arcade (Pinedra).mgl`. These are individual game shortcuts, not a Pinedra Collection menu entry. Their bytes match the original Arcade launchers under `_Other/`, which remain available along with their Dreamcast/regional variants. No readme files or duplicated cores are installed in this folder. Physical launch validation remains outstanding.
 
 ## Subscriptions
 
-Add the components you need to your normal Downloader configuration:
+Choose Arcade Systems Complete or add the individual components below to your normal Downloader configuration. Complete includes all three; overlapping individual subscriptions are unnecessary. Neither choice automatically enables the official Pinedra subscription or executes setup.
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/pinedra-gpu]
@@ -21,7 +21,7 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/naomi-cvs2/naomi-cvs2.json.zip
 ```
 
-The `pinedra-gpu` component installs a subscription-checking helper and guidance. It does not install or own Pinedra binaries. The original subscription remains:
+The `pinedra-gpu` component installs a subscription-checking helper. It does not install or own Pinedra binaries. The original subscription remains:
 
 ```ini
 [pinedra_gpu]
@@ -32,11 +32,11 @@ Do not add that section again if it already exists. The helper scans the main co
 
 ## First installation
 
-1. Run Update All with the DownloaderPLUS components above. It installs game runtime files, stages the original release packages and adds setup scripts. Do not launch a game yet.
+1. Run Update All with Arcade Systems Complete or the DownloaderPLUS components above. It installs game runtime files, stages the original release packages and adds setup scripts. Do not launch a game yet.
 2. Run `downloaderplus_pinedra_setup` from Scripts. It preserves an existing official Pinedra subscription or creates the official two-line drop-in once. Run Update All again to obtain Pinedra's own files.
 3. Run the original `pinedra_setup` from Scripts. This is Pinedra's explicit one-time daemon/startup setup. DownloaderPLUS does not edit its startup or settings.
 4. Run `downloaderplus_mvc2_setup` and/or `downloaderplus_cvs2_setup` from Scripts. Each verifies the staged original package and runs gibletto's unchanged installer. That installer backs up MiSTer.ini and adds its game section only when missing. Existing sections and user choices remain intact.
-5. Supply your own game data and use the original `_Other` launchers.
+5. Supply your own game data and use the individual MGL launchers in `_SEGA NAOMI`. The original `_Other` launchers remain available.
 
 Normal automatic runtime updates are supported on MiSTer's executable FAT/exFAT `/media/fat` mount. Standard Downloader does not restore Unix execute bits. On a permission-aware filesystem, automatic native updates are not supported: use the original installers and restore permissions through their setup process. The companion setup refuses this profile on `/media/fat`; hardware mount and permission checks remain part of UAT.
 
@@ -74,10 +74,12 @@ Close games before updating. An interrupted or invalid transfer must be repaired
 
 Use DownloaderPLUS as the updater for these runtime files after enrollment. Do not simultaneously use Pinedra Collection's game installer to maintain the same game: its inspected source descriptors pin different versions. Pinedra Collection may still be used for shared GPU/display settings. Manually running another version's native installer can change DownloaderPLUS-owned runtime files; the next DownloaderPLUS update restores its approved version. No coordination with a second active game updater is claimed.
 
-Removing a subscription alone does not uninstall tracked files. Standard Downloader `--uninstall` for the corresponding derived database removes its owned runtime files and guidance, subject to normal ownership/deletion rules; user game data and configuration remain. It leaves the user-controlled MiSTer.ini section for manual review. Native installer uninstall is a separate explicit user operation with its own upstream behavior; DownloaderPLUS does not invoke it. Removing a game does not remove the shared Pinedra subscription. Follow Pinedra's own `pinedra_setup.sh --off` and original uninstall procedure when removing the GPU dependency, after its consumers are removed.
+Removing a subscription alone does not uninstall tracked files. Standard Downloader `--uninstall` for the corresponding derived database removes its owned runtime files and launchers, subject to normal ownership/deletion rules; user game data and configuration remain. It leaves the user-controlled MiSTer.ini section for manual review. Native installer uninstall is a separate explicit user operation with its own upstream behavior; DownloaderPLUS does not invoke it. Removing a game does not remove the shared Pinedra subscription. Follow Pinedra's own `pinedra_setup.sh --off` and original uninstall procedure when removing the GPU dependency, after its consumers are removed.
 
 ## Source and licensing
 
 See the [source and lifecycle audit](naomi-pinedra-audit.md). Runtime ZIPs are deterministic repackages of gibletto's verified stable release packages. Original bytes, licenses, notices, source patches and manifest hashes are preserved. Original tar URLs remain in the provenance and staged-package records. Only the ZIP container is hosted by DownloaderPLUS because standard Downloader cannot extract `.tar.gz` assets. Pinedra GPU binaries are not repackaged or mirrored.
 
-Full physical installation, upgrades, launcher behavior, permissions, controls, audio/video, dependency failures and all-fighters character selection remain unvalidated on MiSTer. Existing conventional Managed modules, Complete, STG collections and G-NET remain unchanged.
+Full physical installation, upgrades, launcher behavior, permissions, controls, audio/video, dependency failures and all-fighters character selection remain unvalidated on MiSTer. Existing conventional Managed modules, STG collections and G-NET remain unchanged. Complete adds these same approved files; it does not change setup or Pinedra ownership.
+
+Previously tracked `_READ ME - <module>.txt` files in `_SEGA NAOMI` retire through normal Downloader reconciliation, subject to deletion preferences and shared ownership protection. No directory is recursively deleted. If deletion is disabled, remove only those obsolete guidance files manually after checking their contents; untracked user files are left alone.

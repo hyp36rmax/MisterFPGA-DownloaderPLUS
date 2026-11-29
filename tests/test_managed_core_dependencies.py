@@ -13,6 +13,7 @@ from tools.build import build
 from tools.common.database import ValidationError, package, unpack
 from tools.common.engine import ROOT, load_module, validate_module_collisions
 from tools.common.arcade_systems import registry
+from tools.verify_dist import verify_one
 from tools.common.archives import expanded_inventory
 from tools.common.file_types import is_mra
 from tools.common.filters import parse_filter, installable
@@ -67,7 +68,9 @@ class ManagedCoreDependencyTests(unittest.TestCase):
         inventory=expanded_inventory(self.complete)
         self.assertEqual(sum(is_mra(p) and not any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),700)
         self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1371)
-        self.assertEqual(len(inventory['files']),2220)
+        native={p for n in ('pinedra-gpu','naomi-mvc2','naomi-cvs2') for p in expanded_inventory(verify_one(n,verbose=False)[0])['files']}
+        self.assertEqual(len(set(inventory['files'])-native),2220)
+        self.assertTrue(native<=set(inventory['files']))
 
     def test_multiple_individuals_complete_and_official_subscription_can_share(self):
         validate_module_collisions(list(self.databases.values()))

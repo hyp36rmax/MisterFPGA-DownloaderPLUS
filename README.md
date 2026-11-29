@@ -122,6 +122,7 @@ _Arcade/
 │   ├── _SEGA MODEL 2A/
 │   ├── _SEGA MODEL 2B/
 │   ├── _SEGA MODEL 2C/
+│   ├── _SEGA NAOMI/
 │   ├── _SEGA SYSTEM 32/
 │   ├── _SEGA X-BOARD/
 │   ├── _SSV/
@@ -161,7 +162,7 @@ The systems below download from their maintained sources. Reserve Systems provid
 | NMK | NMK16 |
 | PGM | PGM (EZIO) |
 | PSIKYO | PSIKYO, SH2 |
-| SEGA | MODEL 1, MODEL 2, MODEL 2A, MODEL 2B, MODEL 2C, ST-V, SYSTEM 1, SYSTEM 16, SYSTEM 18, SYSTEM 32, SYSTEM 32 MULTI, X-BOARD |
+| SEGA | MODEL 1, MODEL 2, MODEL 2A, MODEL 2B, MODEL 2C, NAOMI, ST-V, SYSTEM 1, SYSTEM 16, SYSTEM 18, SYSTEM 32, SYSTEM 32 MULTI, X-BOARD |
 | SEIBU | SEI-8608, SPI |
 | SNK | 68000, ALPHA-68K |
 | SSV | SSV |
@@ -704,11 +705,11 @@ Refer to the original developer for compatibility notes and known issues.
 
 ## SEGA NAOMI on ARM and Pinedra
 
-Marvel vs. Capcom 2 and Capcom vs. SNK 2 run on the ARM processor with the shared Pinedra GPU. These are separate native experiences, not conventional hardware-core modules or part of Arcade Systems Complete.
+Marvel vs. Capcom 2 and Capcom vs. SNK 2 run on the ARM processor with the shared Pinedra GPU. These native experiences are included in Arcade Systems Complete and remain available individually. They are not conventional hardware-core modules.
 
-The three components are `pinedra-gpu`, `naomi-mvc2` and `naomi-cvs2`. Pinedra keeps its original subscription and owns its GPU/driver files. Initial setup is required; you supply the game data. Later Update All runs maintain the approved game runtime files on the supported FAT/exFAT profile.
+The three components are `pinedra-gpu`, `naomi-mvc2` and `naomi-cvs2`. Complete delivers the same managed game files and setup helpers as these individual components. Pinedra keeps its original subscription and owns its GPU/driver files. You must enable that subscription and run initial setup yourself; you supply the game data. Later Update All runs maintain the approved game runtime files on the supported FAT/exFAT profile.
 
-`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains setup guidance. Use the original `_Other` launchers. The MVC2 setup adds `unlock = all` only when no unlock preference exists; subsequent updates leave user configuration alone. All-fighters availability still needs MiSTer UAT.
+`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only the individual MVC2 and CVS2 Arcade MGL launchers. Each launches its game directly, rather than opening the Pinedra menu. The original `_Other` launchers remain available. The MVC2 setup adds `unlock = all` only when no unlock preference exists; subsequent updates leave user configuration alone. All-fighters availability still needs MiSTer UAT.
 
 See [installation, subscriptions, data locations and limitations](docs/naomi-pinedra.md) and the [source audit](docs/naomi-pinedra-audit.md).
 

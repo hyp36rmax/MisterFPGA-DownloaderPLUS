@@ -719,7 +719,7 @@
     "pinedra-gpu": {
       "authority": "https://pinedra.ai/install/pinedra_gpu.json.zip",
       "management_state": "managed",
-      "include_in_arcade_systems_complete": false,
+      "include_in_arcade_systems_complete": true,
       "destination_roots": [
         "_Arcade/_Arcade Systems/_SEGA NAOMI"
       ],
@@ -728,7 +728,7 @@
     "naomi-mvc2": {
       "authority": "gibletto/mvc2-naomi-dc",
       "management_state": "managed",
-      "include_in_arcade_systems_complete": false,
+      "include_in_arcade_systems_complete": true,
       "destination_roots": [
         "_Arcade/_Arcade Systems/_SEGA NAOMI"
       ],
@@ -737,7 +737,7 @@
     "naomi-cvs2": {
       "authority": "gibletto/cvs2-naomi-dc",
       "management_state": "managed",
-      "include_in_arcade_systems_complete": false,
+      "include_in_arcade_systems_complete": true,
       "destination_roots": [
         "_Arcade/_Arcade Systems/_SEGA NAOMI"
       ],

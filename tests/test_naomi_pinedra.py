@@ -77,14 +77,17 @@ class NativeNaomiTests(unittest.TestCase):
                         self.assertTrue(path.startswith('_Other/'))
                         tree=ET.fromstring(raw);self.assertEqual(tree.findtext('rbf'),'pinedra/config/Pinedra Collection')
                         self.assertEqual(tree.find('setname').get('same_dir'),'1')
-            self.assertFalse(any(p.endswith('.mgl') and p.startswith('_Arcade/') for p in expanded_inventory(d)['files']))
+            with zipfile.ZipFile(runtime_file(name)) as z:
+                launcher=z.read(f'_Other/{GAMES[name][1]} Arcade (Pinedra).mgl')
+            self.assertEqual((ROOT/'dist'/name/'launcher.mgl').read_bytes(),launcher)
+            self.assertEqual(d['files'][NAV+f'/{GAMES[name][1]} Arcade (Pinedra).mgl']['hash'],hashlib.md5(launcher).hexdigest())
 
-    def test_native_scope_is_excluded_from_complete_and_stg(self):
+    def test_native_scope_is_in_complete_and_excluded_from_stg(self):
         before=json.loads((FIXTURE/'registry-before.json').read_bytes());current=copy.deepcopy(registry())
         for n in NAMES:
             self.assertEqual(current['modules'][n]['management_state'],'managed')
-            self.assertFalse(current['modules'][n]['include_in_arcade_systems_complete'])
-            self.assertNotIn(n,eligible_modules());current['modules'].pop(n)
+            self.assertTrue(current['modules'][n]['include_in_arcade_systems_complete'])
+            self.assertIn(n,eligible_modules());current['modules'].pop(n)
         self.assertEqual(before,current)
         self.assertFalse(set(NAMES)&{n for entry in approvals().values() for n in entry['configs']})
 

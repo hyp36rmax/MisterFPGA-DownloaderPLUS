@@ -19,6 +19,7 @@ def system_inventory(root=ROOT):
     published = {item['name'] for item in published_inventory(root)}
     entries = registry(root)['modules']
     groups = json.loads((root / 'docs/arcade-systems-presentation.json').read_text(encoding='utf-8'))
+    owners = {}
     active, reserve = {}, {item['display_name'] for item in registry(root).get('catalog_only_systems',[])}
     for module in eligible_modules(root):
         if module not in published:
@@ -35,9 +36,11 @@ def system_inventory(root=ROOT):
             group = matches[0]
             label = name[len(group['prefix']) + 1:] if group['strip_prefix'] and name != group['prefix'] else name
             key = (group['group'], label)
-            if key in active:
+            from tools.common.native_runtime import shares_navigation
+            if key in active and not shares_navigation(owners[key],module,destination):
                 raise ValidationError('Duplicate registry system: ' + name)
             active[key] = name
+            owners[key] = module
     return active, reserve
 
 

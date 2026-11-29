@@ -1,8 +1,8 @@
 # SEGA NAOMI — Capcom vs. SNK 2
 
-Native ARM/Pinedra integration, excluded from Arcade Systems Complete. Initial setup is required.
+Native ARM/Pinedra integration, included in Arcade Systems Complete with the same managed files. The official Pinedra subscription and explicit initial setup are still required.
 
-See the [installation and ownership guide](../../docs/naomi-pinedra.md) and [source audit](../../docs/naomi-pinedra-audit.md). The original `_Other` launchers remain in use; `_SEGA NAOMI` contains guidance only.
+See the [installation and ownership guide](../../docs/naomi-pinedra.md) and [source audit](../../docs/naomi-pinedra-audit.md). The original `_Other` launchers remain available. `_SEGA NAOMI` contains only the individual MVC2/CVS2 Arcade MGL launchers.
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/naomi-cvs2]

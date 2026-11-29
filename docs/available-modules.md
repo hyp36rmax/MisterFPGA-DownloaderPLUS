@@ -1,6 +1,6 @@
 # Available Modules
 
-Managed Arcade Systems and Complete include their required original RBF records at `_Arcade/cores/`. Separate upstream subscriptions are optional for these dependencies. STG collections keep their existing core policy. See the [dependency audit](managed-core-dependencies.md).
+Managed Arcade Systems and Complete include their required original RBF records at `_Arcade/cores/`. Separate upstream subscriptions are optional for these dependencies. STG collections keep their existing core policy. See the [dependency audit](managed-core-dependencies.md). SEGA NAOMI components are also included in Complete with the same managed files as their individual subscriptions. Pinedra stays on its official subscription; initial setup remains manual. See the [NAOMI installation guide](naomi-pinedra.md).
 
 Every available DownloaderPLUS module, including its source, destination, and database artifact. See the [README installation commands](../README.md#installation-commands) to configure a subscription.
 
