@@ -23,13 +23,13 @@ The updater does not execute post-install scripts or merge configuration files. 
 
 ## Ownership and layout
 
-The three Managed integration components are excluded from Complete and STG collection authority. Conventional Managed outputs, Complete, all STG artifacts and G-NET are byte-preserved.
+The three Managed integration components now contribute their existing managed files to Complete. STG collection authority remains excluded. Conventional Managed outputs, all STG artifacts and G-NET are byte-preserved. Complete adds 48 file destinations (2,220 → 2,268); its 700 primary MRAs, 1,371 alternatives and 141 RBF records are unchanged. Original runtime source ZIPs, setup scripts and native payloads remain byte-identical. Standalone databases replace three old navigation guidance records with two individual Arcade MGL shortcuts, and their manifests record the new Complete approval.
 
-`pinedra-gpu` owns only its subscription helper and NAOMI guidance. The official `pinedra_gpu` database exclusively maintains Pinedra files. The helper scans standard Downloader configuration/drop-in paths, preserves one original subscription and its filter/options, refuses duplicates or a different URL, and never silently overwrites an existing configuration.
+`pinedra-gpu` owns only its subscription helper. The official `pinedra_gpu` database exclusively maintains Pinedra files. The helper scans standard Downloader configuration/drop-in paths, preserves one original subscription and its filter/options, refuses duplicates or a different URL, and never silently overwrites an existing configuration.
 
-`naomi-mvc2` and `naomi-cvs2` own the original game programs at the SD-card root, original `_Other` MGL files, upstream setup script, games/<game> runtime, original manifests, documentation and licenses. They also own a companion setup helper and a staged original package/checksum. Exact file inventories, modes and hashes are in each generated provenance manifest. There are no owned ROM, CHD, disc, VMU, save, cfg, env.txt, controller-map, MiSTer.ini or Pinedra-settings records.
+`naomi-mvc2` and `naomi-cvs2` own the original game programs at the SD-card root, original `_Other` MGL files, upstream setup script, games/<game> runtime, original manifests, documentation and licenses. They also own a companion setup helper, a staged original package/checksum and a byte-identical copy of each original Arcade MGL under `_SEGA NAOMI`. Exact file inventories, modes and hashes are in each generated provenance manifest. There are no owned ROM, CHD, disc, VMU, save, cfg, env.txt, controller-map, MiSTer.ini or Pinedra-settings records.
 
-Original MGL contents are preserved: shared Pinedra Collection RBF, `same_dir="1"` setname selecting the custom main, and synthetic `arcade`, `arcade-0008` or `dc` arguments. Wrapper source confirms these are mode tokens, not ordinary MRA file paths. Relocation through the stock main's complete MGL/config-name lifecycle has not been validated; launchers remain in `_Other`. `_Arcade/_Arcade Systems/_SEGA NAOMI/` contains guidance only. No user-facing folder uses the research label.
+Original MGL contents are preserved: shared Pinedra Collection RBF, `same_dir="1"` setname selecting the custom main, and synthetic `arcade`, `arcade-0008` or `dc` arguments. Wrapper source confirms these are mode tokens, not ordinary MRA file paths. Original launchers remain in `_Other`. `_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only MVC2 and CVS2 Arcade MGL copies. They retain the exact original RBF, setname and synthetic `arcade` argument, without opening the Pinedra Collection menu. Physical launch verification from this additional directory remains outstanding. No user-facing folder uses the research label.
 
 ## Initial setup and unlock behavior
 
@@ -39,7 +39,7 @@ MVC2's original config parser reads `unlock = all` and enables its host unlock f
 
 ## Limits and acceptance gates
 
-**BLOCKED profiles:** automatic updates on permission-aware filesystems; simultaneous management of game runtime files by Pinedra Collection and DownloaderPLUS; unverified relocation of MGL launchers into Arcade Systems. Supported installation guidance retains the original `_Other` route. Complete enrollment remains disabled.
+**BLOCKED profiles:** automatic updates on permission-aware filesystems; simultaneous management of game runtime files by Pinedra Collection and DownloaderPLUS; unvalidated physical launch behavior of the additional Arcade Systems shortcuts. The original `_Other` route remains available. Complete enrollment delivers the approved runtime files and helpers without automatically enabling the official Pinedra subscription or running initial setup.
 
 **NEEDS VALIDATION on physical MiSTer:** official Pinedra first install/startup, both native first installs, upgrades, repeated Update All, permission/mount behavior, original setup after updates, interrupted-update repair, uninstall/reinstall, input mappings, display/audio, missing/outdated dependency messages, and fresh MVC2 all-fighters character selection. No physical gameplay or installation acceptance is claimed.
 

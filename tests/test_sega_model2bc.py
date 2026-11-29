@@ -9,7 +9,7 @@ from pathlib import Path
 from tools.build import build
 from tools.common.database import ValidationError, unpack, package
 from tools.common.engine import ROOT, load_module, validate_module_collisions
-from tools.common.arcade_systems import AssemblyPolicy, registry
+from tools.common.arcade_systems import AssemblyPolicy, registry, merge_complete
 from tools.common.archives import expanded_inventory
 from tools.common.public_distribution import generate, select_snapshot
 from tools.common.selection import core_matches_reference
@@ -107,7 +107,11 @@ class Model2BCIntegrationTests(unittest.TestCase):
         self.assertEqual(approvals()['alphanu1']['configs'],['sega-model2','sega-model2a'])
 
     def test_complete_exact_delta_preserves_every_existing_record(self):
-        before=expanded_inventory(self.before);after=expanded_inventory(self.complete)
+        # Keep the original Model 2B/C delta check scoped to its conventional cohort.
+        conventional={n:d for n,d in self.manifest['source_databases'].items()
+                      if load_module(n)[0].get('source_mode')!='native-runtime'}
+        legacy,_=merge_complete(load_module('arcade-systems-complete')[0],conventional,self.manifest['registry_snapshot'])
+        before=expanded_inventory(self.before);after=expanded_inventory(legacy)
         new={p:r for name in EXPECTED for p,r in verify_one(name,verbose=False)[0]['files'].items()}
         self.assertEqual(set(after['files'])-set(before['files']),set(new))
         self.assertEqual(len(new),62)

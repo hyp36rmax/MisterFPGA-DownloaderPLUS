@@ -135,8 +135,12 @@ class AssemblyPolicy:
                     require(re.fullmatch('[0-9a-f]{32}',r['hash']) and type(r['size']) is int and r['size']>0, 'Invalid assembly payload')
                     safe_url(r['url'])
         if database.get('archives'):
-            validate_archives(database,{'selection_tags':[],'selection_archives':list(database['archives']),'derived_db_id':config['derived_db_id']})
-        validate_boundaries(database,config.get('include_required_cores',False))
+            from tools.common.native_runtime import GAMES
+            for name,desc in database['archives'].items():
+                native=config.get('source_mode')=='complete' and name in {n+'_runtime' for n in GAMES}
+                validate_archives({**database,'archives':{name:desc}},
+                    {'selection_tags':[],'selection_archives':[name],'derived_db_id':config['derived_db_id']},rootless_selective=native)
+        validate_boundaries(database,config.get('include_required_cores',False),native=config.get('source_mode')=='complete')
         counts=filter_counts(database)
         if not config.get('preserve_source_filter'):
             require(not counts['filtered_selected_files'] and not counts['filtered_selected_folders'],'DERIVED FILTER CONFLICT: assembly suppresses inventory')
@@ -145,7 +149,12 @@ class AssemblyPolicy:
             require(not positive and not never, 'DERIVED FILTER CONFLICT: unsupported preserved assembly default')
 
 
-def validate_boundaries(database, cores=False):
+def _native_destination(path,category):
+    from tools.common.native_runtime import managed_destination
+    return managed_destination(path,category)
+
+
+def validate_boundaries(database, cores=False, *, native=False):
     inventory=expanded_inventory(database)
     files={p.casefold() for p in inventory['files']};seen=set()
     for cat in ('files','folders'):
@@ -155,6 +164,8 @@ def validate_boundaries(database, cores=False):
                 validate_system_navigation(path[len('_Arcade/'):])
                 parts=path[len(NAMESPACE):].split('/')
                 require('cores' not in parts[1:], 'System-local core directory')
+            elif native and _native_destination(path,cat):
+                pass
             else:
                 require((cat=='folders' and path in {'_Arcade','_Arcade/_Arcade Systems'}) or (cores and (path=='_Arcade/cores' or path.startswith('_Arcade/cores/'))), 'Complete namespace violation: '+path)
                 if cat=='files':require(path.endswith('.rbf'), 'Non-core outside navigation namespace')
@@ -199,13 +210,18 @@ def merge_complete(config, contributions, approvals, root=ROOT):
     for name,d in sorted(contributions.items()):
         entry=approvals[name]
         require(entry['include_in_arcade_systems_complete'] is True,'Unapproved Complete contributor: '+name)
-        validate_boundaries(d,entry['include_required_cores'])
+        contributor_config = contributor_configs[name]
+        native=contributor_config.get('source_mode')=='native-runtime'
+        if native:
+            from tools.common.native_runtime import NativePolicy
+            require(entry['authority']==contributor_config['authority'],'Native contributor authority mismatch')
+            NativePolicy().validate_schema(d,contributor_config)
+        validate_boundaries(d,entry['include_required_cores'],native=native)
         for cat in ('files','folders'):
             for path in expanded_inventory(d)[cat]:
                 if path.startswith(NAMESPACE):
                     require(any(path==root or path.startswith(root+'/') for root in entry['destination_roots']),'Contributor outside approved system: '+name+': '+path)
         counts=filter_counts(d)
-        contributor_config = contributor_configs[name]
         if not contributor_config.get('preserve_source_filter'):
             require(not counts['filtered_selected_files'] and not counts['filtered_selected_folders'],'DERIVED FILTER CONFLICT: contributor '+name)
         old_ids={v:dictionary[k] for k,v in d.get('tag_dictionary',{}).items()}
