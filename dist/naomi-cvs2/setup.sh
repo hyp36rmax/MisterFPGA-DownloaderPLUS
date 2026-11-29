@@ -13,8 +13,8 @@ if [ "$FAT" = /media/fat ]; then
     fs=$(stat -f -c %T "$FAT") || fail "Cannot determine the installation filesystem."
     case "$fs" in msdos|vfat|exfat|fuseblk) ;; *) fail "Automatic runtime updates require an executable FAT/exFAT mount. Use the original installer on permission-aware filesystems." ;; esac
 fi
-PKG="$FAT/Scripts/.config/downloaderplus/$GAME/package.tar.gz"
-CHECK="$FAT/Scripts/.config/downloaderplus/$GAME/package.sha256"
+PKG="$FAT/Scripts/cvs2-mister-0.3.2.tar.gz"
+CHECK="$FAT/Scripts/cvs2-mister-0.3.2.sha256"
 SETUP="$FAT/Scripts/${GAME}_setup.sh"
 [ -f "$PKG" ] && [ -f "$CHECK" ] && [ -f "$SETUP" ] || fail "Run Update All with this game's DownloaderPLUS subscription first."
 [ -f "$FAT/pinedra/lib/libGL.so.1" ] && [ -f "$FAT/pinedra/config/Pinedra Collection.rbf" ] || fail "Install the official Pinedra database and run pinedra_setup first."
@@ -25,7 +25,7 @@ for path in "$PKG" "$CHECK" "$SETUP" "$FAT/games" "$FAT/games/$GAME"; do
     [ ! -L "$path" ] || fail "Refusing a symbolic-link installation path: $path"
 done
 # Verify the original release package before invoking the unchanged upstream setup.
-(cd "$(dirname "$PKG")" && sha256sum -c package.sha256) || fail "The staged upstream package failed its checksum. Run Update All again."
+(cd "$(dirname "$PKG")" && sha256sum -c "$(basename "$CHECK")") || fail "The staged upstream package failed its checksum. Run Update All again."
 # Preserve user sections that the unchanged upstream script would not recognize.
 if [ -f "$FAT/MiSTer.ini" ]; then
     sections=$(LC_ALL=C awk -v section="${UPPER,,} pinedra" '

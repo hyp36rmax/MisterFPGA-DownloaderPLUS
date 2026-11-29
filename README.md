@@ -711,6 +711,8 @@ The three components are `pinedra-gpu`, `naomi-mvc2` and `naomi-cvs2`. Complete 
 
 `_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only the individual MVC2 and CVS2 Arcade MGL launchers. Each launches its game directly, rather than opening the Pinedra menu. The original `_Other` launchers remain available. The MVC2 setup adds `unlock = all` only when no unlock preference exists; subsequent updates leave user configuration alone. All-fighters availability still needs MiSTer UAT.
 
+The original `mvc2_setup` and `cvs2_setup` now find their release archives directly in Scripts. Use `downloaderplus_mvc2_setup` for the optional DownloaderPLUS unlock default.
+
 See [installation, subscriptions, data locations and limitations](docs/naomi-pinedra.md) and the [source audit](docs/naomi-pinedra-audit.md).
 
 ## How Updates Work

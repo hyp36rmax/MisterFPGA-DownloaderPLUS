@@ -35,14 +35,14 @@ Do not add that section again if it already exists. The helper scans the main co
 1. Run Update All with Arcade Systems Complete or the DownloaderPLUS components above. It installs game runtime files, stages the original release packages and adds setup scripts. Do not launch a game yet.
 2. Run `downloaderplus_pinedra_setup` from Scripts. It preserves an existing official Pinedra subscription or creates the official two-line drop-in once. Run Update All again to obtain Pinedra's own files.
 3. Run the original `pinedra_setup` from Scripts. This is Pinedra's explicit one-time daemon/startup setup. DownloaderPLUS does not edit its startup or settings.
-4. Run `downloaderplus_mvc2_setup` and/or `downloaderplus_cvs2_setup` from Scripts. Each verifies the staged original package and runs gibletto's unchanged installer. That installer backs up MiSTer.ini and adds its game section only when missing. Existing sections and user choices remain intact.
+4. Run `mvc2_setup` and/or `cvs2_setup` directly from MiSTer's Scripts menu. The original scripts find their named release archives in `Scripts` without an argument. They validate the original MANIFEST and perform gibletto's initial MiSTer.ini registration. For MVC2's DownloaderPLUS `unlock = all` default, use `downloaderplus_mvc2_setup` instead, or run it after the original installer. The CVS2 companion remains available too. Companions verify the published archive checksum before invoking the original installer; existing settings and explicit unlock choices remain intact.
 5. Supply your own game data and use the individual MGL launchers in `_SEGA NAOMI`. The original `_Other` launchers remain available.
 
 Normal automatic runtime updates are supported on MiSTer's executable FAT/exFAT `/media/fat` mount. Standard Downloader does not restore Unix execute bits. On a permission-aware filesystem, automatic native updates are not supported: use the original installers and restore permissions through their setup process. The companion setup refuses this profile on `/media/fat`; hardware mount and permission checks remain part of UAT.
 
 ## MVC2 unlock default
 
-The MVC2 companion setup creates `games/mvc2/mvc2.cfg` with:
+The original MVC2 installer alone does not establish this DownloaderPLUS default. The MVC2 companion setup creates `games/mvc2/mvc2.cfg` with:
 
 ```ini
 unlock = all
@@ -66,9 +66,9 @@ ROMs, CHDs, discs, saves, VMU data, game configuration, environment overrides, i
 
 ## Updates and recovery
 
-After explicit initial setup, Update All updates approved runtime files through ordinary Downloader selective ZIP extraction. It does not execute scripts or modify MiSTer.ini or user configurations. The game files remain byte-identical to the upstream release and keep the original manifest. Original tar packages are staged at `Scripts/.config/downloaderplus/<game>/package.tar.gz` from their original GitHub asset URLs so gibletto's setup process remains available.
+After explicit initial setup, Update All updates approved runtime files through ordinary Downloader selective ZIP extraction. It does not execute scripts or modify MiSTer.ini or user configurations. The game files remain byte-identical to the upstream release and keep the original manifest. Original tar packages and published checksum files download directly from their GitHub release URLs into `Scripts`, with their original versioned names. Current packages are `mvc2-mister-0.7.4.tar.gz` and `cvs2-mister-0.3.2.tar.gz`, beside their unchanged `mvc2_setup.sh` and `cvs2_setup.sh` scripts.
 
-The original setup scripts also accept these staged packages explicitly, for example `bash /media/fat/Scripts/mvc2_setup.sh /media/fat/Scripts/.config/downloaderplus/mvc2/package.tar.gz`. An upstream setup launched without an argument does not search the hidden cache; use the companion setup or supply the original package argument.
+No manual archive copying or archive-path argument is required. The original scripts search beside themselves, the SD-card root and upstream-supported USB locations, choosing the most recently modified matching archive. If extra user-provided versions are present, check which package the installer reports. DownloaderPLUS does not remove untracked archives.
 
 Close games before updating. An interrupted or invalid transfer must be repaired by rerunning Update All; do not run setup when the staged package checksum fails. Per-file Downloader extraction validates hashes before replacing an existing target. This is recoverable per-file installation, not an atomic whole-game transaction. Repeated builds and unchanged updates preserve file contents.
 
@@ -83,3 +83,5 @@ See the [source and lifecycle audit](naomi-pinedra-audit.md). Runtime ZIPs are d
 Full physical installation, upgrades, launcher behavior, permissions, controls, audio/video, dependency failures and all-fighters character selection remain unvalidated on MiSTer. Existing conventional Managed modules, STG collections and G-NET remain unchanged. Complete adds these same approved files; it does not change setup or Pinedra ownership.
 
 Previously tracked `_READ ME - <module>.txt` files in `_SEGA NAOMI` retire through normal Downloader reconciliation, subject to deletion preferences and shared ownership protection. No directory is recursively deleted. If deletion is disabled, remove only those obsolete guidance files manually after checking their contents; untracked user files are left alone.
+
+Versioned installer archives and checksums from older DownloaderPLUS releases, including the former hidden cache records, retire through normal Downloader reconciliation. Shared ownership and deletion preferences still apply. With deletion disabled, obsolete tracked packages can remain and require manual review; no broad archive or directory deletion is used.

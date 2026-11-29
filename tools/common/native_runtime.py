@@ -44,21 +44,22 @@ def shares_navigation(left,right,destination):
     return {left,right}<={*GAMES,'pinedra-gpu'} and destination==NAV
 
 
+def installer_file(path,game):
+    return re.fullmatch(r'Scripts/'+game+r'-mister-\d+\.\d+(?:\.\d+)?\.(?:tar\.gz|sha256)',path) is not None
+
+
 def managed_destination(path, category):
     """Only approved native runtime files and their structural parents may leave Arcade Systems."""
     fixed={'Scripts/downloaderplus_pinedra_setup.sh'}
     for game,upper,_ in GAMES.values():
-        fixed.update({f'Scripts/downloaderplus_{game}_setup.sh',
-                      f'Scripts/.config/downloaderplus/{game}/package.tar.gz',
-                      f'Scripts/.config/downloaderplus/{game}/package.sha256'})
-        if category=='files' and allowed_file(path,game,upper):return True
+        fixed.add(f'Scripts/downloaderplus_{game}_setup.sh')
+        if category=='files' and (allowed_file(path,game,upper) or installer_file(path,game)):return True
         if category=='folders':
             parents={f'games/{game}',f'games/{game}/bin',f'games/{game}/licenses',
                      f'games/{game}/licenses/MiSTer_{upper}'}
             if path in parents or path.startswith(f'games/{game}/licenses/'):return True
     if category=='files':return path in fixed
-    return path in {'Scripts','Scripts/.config','Scripts/.config/downloaderplus','games','_Other',
-                    'Scripts/.config/downloaderplus/mvc2','Scripts/.config/downloaderplus/cvs2'}
+    return path in {'Scripts','games','_Other'}
 
 
 def read_package(raw, game, upper):
@@ -178,18 +179,18 @@ def validate_snapshot(c,snapshot):
     require(published.get(asset['name'])==snapshot['archive_sha256'],'Native published checksum contract mismatch')
 
 
-def helper(c,root=ROOT,tested_release=None):
+def helper(c,root=ROOT,tested_release=None,asset_name=None):
     template='pinedra_subscription_setup.sh' if c['name']=='pinedra-gpu' else 'naomi_setup.sh'
     data=(Path(root)/'tools/templates'/template).read_bytes()
     if c['name'] in GAMES:
-        game,upper,_=GAMES[c['name']];data=data.replace(b'__GAME__',game.encode()).replace(b'__UPPER__',upper.encode()).replace(b'__MIN_PINEDRA__',str(tested_release).encode())
+        game,upper,_=GAMES[c['name']];data=data.replace(b'__GAME__',game.encode()).replace(b'__UPPER__',upper.encode()).replace(b'__MIN_PINEDRA__',str(tested_release).encode()).replace(b'__PACKAGE_NAME__',asset_name.encode()).replace(b'__CHECKSUM_NAME__',asset_name.replace('.tar.gz','.sha256').encode())
     return data
 
 
 def generate(c,snapshot,zip_raw=None,root=ROOT):
     validate_config(c);validate_snapshot(c,snapshot);name=c['name'];resources={}
     timestamp=snapshot['database']['timestamp'] if name=='pinedra-gpu' else int(datetime.fromisoformat(snapshot['release']['published_at'].replace('Z','+00:00')).timestamp())
-    result=empty_database(c,timestamp);resources['setup.sh']=helper(c,root,snapshot.get('tested_pinedra_release'))
+    result=empty_database(c,timestamp);resources['setup.sh']=helper(c,root,snapshot.get('tested_pinedra_release'),snapshot.get('asset',{}).get('name'))
     for path in ('_Arcade','_Arcade/_Arcade Systems',NAV):result['folders'][path]={'tags':[]}
     script='Scripts/downloaderplus_'+('pinedra' if name=='pinedra-gpu' else GAMES[name][0])+'_setup.sh'
     def own(path,data,resource):
@@ -220,10 +221,11 @@ def generate(c,snapshot,zip_raw=None,root=ROOT):
               'base_files_url':PUBLIC_BASE+'dist/'+name+'/unused/', 'description':c['display_name']+' original runtime files',
               'extract':'selective','format':'zip','raw_files_size':sum(r['size'] for r in entries.values()),
               'summary_inline':summary}}
-        cache=f'Scripts/.config/downloaderplus/{game}/'
-        asset=snapshot['asset']
-        result['files'][cache+'package.tar.gz']={'hash':snapshot['archive_md5'],'size':asset['size'],'tags':[],'url':asset['browser_download_url']}
-        checksum=(snapshot['archive_sha256']+'  package.tar.gz\n').encode();resources['package.sha256']=checksum;own(cache+'package.sha256',checksum,'package.sha256')
+        asset=snapshot['asset'];checks=snapshot['checksum_asset']
+        result['files']['Scripts/'+asset['name']]={'hash':snapshot['archive_md5'],'size':asset['size'],'tags':[],'url':asset['browser_download_url']}
+        checksum=snapshot['checksum_text'].encode('ascii')
+        result['files']['Scripts/'+checks['name']]={'hash':hashlib.md5(checksum).hexdigest(),'size':len(checksum),'tags':[],'url':checks['browser_download_url']}
+
     for path in result['files']:
         for i in range(1,len(path.split('/'))):result['folders']['/'.join(path.split('/')[:i])]={'tags':[]}
     NativePolicy().validate_schema(result,c)
@@ -250,7 +252,7 @@ class NativePolicy:
                 if category=='files':
                     game=GAMES.get(c['name'],('',))[0]
                     approved=(game and path==NAV+f'/{GAMES[c["name"]][1]} Arcade (Pinedra).mgl') or path=='Scripts/downloaderplus_'+('pinedra' if not game else game)+'_setup.sh'
-                    approved=approved or (game and (allowed_file(path,game,GAMES[c['name']][1]) or path in {f'Scripts/.config/downloaderplus/{game}/package.tar.gz',f'Scripts/.config/downloaderplus/{game}/package.sha256'}))
+                    approved=approved or (game and (allowed_file(path,game,GAMES[c['name']][1]) or installer_file(path,game)))
                     require(approved,'Native path outside approved ownership: '+path)
                     require(re.fullmatch('[0-9a-f]{32}',record.get('hash','')) is not None and type(record.get('size')) is int and record['size']>0,'Invalid native payload')
                     if 'url' in record:safe_url(record['url'])
