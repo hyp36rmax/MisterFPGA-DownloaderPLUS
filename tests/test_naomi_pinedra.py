@@ -53,7 +53,7 @@ class NativeNaomiTests(unittest.TestCase):
         self.assertEqual(official['db_id'],'pinedra_gpu')
         for d,m in self.modules.values():
             paths=expanded_inventory(d)['files']
-            self.assertEqual(set(paths)&set(official['files']),{'Scripts/pinedra_setup.sh'} if d['db_id'].endswith('/pinedra-gpu') else set())
+            self.assertFalse(set(paths)&set(official['files']))
             self.assertFalse(any(p.startswith('pinedra/') or p.endswith('.rbf') for p in paths))
             self.assertEqual(m['validation']['gpu_records_owned'],0)
 
@@ -161,6 +161,8 @@ class NativeNaomiTests(unittest.TestCase):
 
     def test_original_downloader_uses_selective_archive_without_fallback_or_empty_root(self):
         evidence=json.loads((FIXTURE/'downloader.json').read_bytes())
+        for file,sha in evidence['source_sha256'].items():
+            self.assertEqual(hashlib.sha256((FIXTURE/(file+'.source')).read_bytes()).hexdigest(),sha)
         key='jobs__process_zip_index_worker.py';raw=(FIXTURE/(key+'.source')).read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),evidence['source_sha256'][key])
         tree=ast.parse(raw.decode());node=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_create_target_package')

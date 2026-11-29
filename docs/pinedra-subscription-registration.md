@@ -22,8 +22,14 @@ Pinedra maintains its own FPGA core, drivers, libraries, Collection and updates.
 
 ## Existing DownloaderPLUS subscriptions
 
-The existing `pinedra-gpu` database and Complete deliver only the original `Scripts/pinedra_setup.sh` directly from the official download URL. Its bytes, filename, size and checksum are unchanged. Run it manually after Update All. It is not a DownloaderPLUS registration helper and does not take ownership of GPU binaries. The official subscription above remains required for GPU files and updates.
-
-Old custom Pinedra/CVS2 helpers and the former MVC2 helper filename retire through normal reconciliation, subject to deletion preferences and shared ownership. Existing user-managed Pinedra configuration and untracked files remain untouched.
+The old `pinedra-gpu` database ID and artifact URL are retained as an empty cleanup compatibility database. It installs no scripts or GPU binaries and does not enable the official subscription. Existing legacy subscribers can run Update All once to retire their tracked helper through normal reconciliation before removing that legacy subscription. Complete retires its previously owned helper through the same mechanism. User-owned Pinedra configuration remains untouched; deletion preferences, shared ownership and untracked-file protection remain effective.
 
 The earlier [Downloader source inspection](https://github.com/MiSTer-devel/Downloader_MiSTer/blob/5d0771359ae396aaea64453e6791ac87781d78f4/src/downloader/config_reader.py) and pinned regression evidence remain available for standard configuration discovery. Physical MiSTer startup and gameplay UAT are separate acceptance checks.
+
+## Pinedra ownership handoff
+
+Enable the official `[pinedra_gpu]` subscription and run Update All before launching `pinedra_setup` from Scripts. The official database provides that script and every Pinedra core, driver and library. DownloaderPLUS no longer publishes any of those file records.
+
+The previously tracked `Scripts/pinedra_setup.sh` record retires from both DownloaderPLUS stores through normal reconciliation. Downloader checks other database stores before deleting a retired file: an existing official owner keeps the file in place. Without another owner, normal deletion preferences apply; the official subscription downloads its copy when enabled. Enable and update that subscription before relying on the script. User-managed Pinedra INI files and untracked files are unchanged. No custom deletion or automatic script execution is added.
+
+See the [PND-R02 cleanup inventory and ownership evidence](pinedra-final-cleanup.md) for retained compatibility artifacts and historical findings.
