@@ -720,7 +720,7 @@ Optionally run `downloaderplus_mvc2_setup_unlock_all` for **MVC2 Setup + Unlock 
 
 `_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only the direct MVC2 and CVS2 Arcade MGL launchers. The original `_Other` entries remain available. Pinedra keeps ownership of its GPU, driver, libraries and updates. No setup script runs automatically.
 
-The `pinedra-gpu` module and Complete also install the unchanged official `pinedra_setup.sh` directly from Pinedra’s download URL. It appears as `pinedra_setup` in Scripts for manual execution. No custom Pinedra helper is installed. See [installation, updates and cleanup](docs/naomi-pinedra.md), [official Pinedra configuration](docs/pinedra-subscription-registration.md) and the [source audit](docs/naomi-pinedra-audit.md). Physical MiSTer UAT remains outstanding.
+The old `pinedra-gpu` artifact is retained only to retire its tracked helper safely. It does not enable Pinedra or install scripts. See the [final ownership and cleanup audit](docs/pinedra-final-cleanup.md), [installation, updates and cleanup](docs/naomi-pinedra.md), [official Pinedra configuration](docs/pinedra-subscription-registration.md) and the [source audit](docs/naomi-pinedra-audit.md). Physical MiSTer UAT remains outstanding.
 
 ## How Updates Work
 

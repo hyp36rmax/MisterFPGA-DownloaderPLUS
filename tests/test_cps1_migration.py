@@ -99,7 +99,7 @@ class CPS1MigrationTests(unittest.TestCase):
 
 
 class DownloaderCleanupTests(unittest.TestCase):
-    def run_cleanup(self,allow_delete='all',shared=False,core=False,relative=None,replacement=None,failed=False,official=False):
+    def run_cleanup(self,allow_delete='all',shared=False,core=False,relative=None,replacement=None,failed=False,official=False,other_owner=None,current_owner=None):
         # Execute the pinned upstream candidate and deletion blocks, not a replacement remover.
         source=ast.parse((FIXTURE/'process_db_index_worker.py.source').read_text(encoding='utf-8'))
         translate=next(n for n in source.body if isinstance(n,ast.FunctionDef) and n.name=='_translate_items')
@@ -127,11 +127,13 @@ class DownloaderCleanupTests(unittest.TestCase):
             self.assertNotIn(user.relative_to(root).as_posix(),[p.rel_path for p in removed])
             stores={'downloaderplus':{rel},'jtcores':{rel.upper()} if shared else {'_Arcade/Independent JT.mra'}}
             if official:stores['official_xela']={rel}
+            if other_owner:stores[other_owner]={rel}
+            if current_owner:stores[current_owner]=set()
             def reader(name):
                 return SimpleNamespace(matching_paths_ci=lambda cat,paths:{p.lower() for p in stores[name] if p.lower() in paths},list_other_drives_for_file=lambda *a:[])
             reads={name:reader(name) for name in stores}
             writes={name:SimpleNamespace(remove_file=lambda path,n=name:stores[n].discard(path),remove_file_from_zips=lambda path:None) for name in stores}
-            box=SimpleNamespace(consume_files=lambda:[(pkg,{'downloaderplus'})],non_duplicated_files=lambda:[],failed_file_entanglements=lambda:{'required-core'} if failed else set(),add_removed_files=lambda files:None)
+            box=SimpleNamespace(consume_files=lambda:[(pkg,{'downloaderplus'})],non_duplicated_files=lambda:[([pkg],current_owner)] if current_owner else [],failed_file_entanglements=lambda:{'required-core'} if failed else set(),add_removed_files=lambda files:None)
             removed_paths=[]
             fs=SimpleNamespace(is_file=lambda path,**kw:Path(path).is_file(),unlink=lambda path,**kw:(Path(path).unlink(),removed_paths.append(path))[0])
             runtime={'PathPackage':SimpleNamespace,'box':box,'logger':log,'local_store':SimpleNamespace(db_ids=lambda:list(stores)),'read_stores':reads,'write_stores':writes,
@@ -144,6 +146,8 @@ class DownloaderCleanupTests(unittest.TestCase):
             self.assertTrue(user.is_file())
             for sentinel in sentinels:self.assertEqual(sentinel.read_bytes(),b'synthetic user data')
             if official:self.assertEqual(stores['official_xela'],{rel})
+            if other_owner:self.assertEqual(stores[other_owner],{rel})
+            if (other_owner or current_owner) and not failed:self.assertNotIn(rel,stores['downloaderplus'])
             if replacement:self.assertEqual(new.read_bytes(),b'new tracked file')
             self.assertEqual(stores['jtcores'],{rel.upper()} if shared else {'_Arcade/Independent JT.mra'})
             return old.is_file(),removed_paths

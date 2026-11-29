@@ -3,7 +3,6 @@
   "revision": "5d0771359ae396aaea64453e6791ac87781d78f4",
   "source_sha256": {
     "config_reader.py.source": "4aec1aa11ea2e1e075ed7ad8251902d9ac06b8495b20a56de5e6af740cd4b267",
-    "main.py.source": "78124049041965016e89a2392b9d314a54ae614ed97b30b8b45df55b34e3d8e9",
-    "jobs__process_db_index_worker.py.source": "710eb683a2cc9fb4c74a80a19bb801d301c34b7938f8d4fc7edc009c49891c33"
+    "main.py.source": "78124049041965016e89a2392b9d314a54ae614ed97b30b8b45df55b34e3d8e9"
   }
 }

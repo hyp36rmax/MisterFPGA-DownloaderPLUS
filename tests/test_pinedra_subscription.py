@@ -81,15 +81,15 @@ class DownloaderDropInTests(unittest.TestCase):
 
 
 class PinedraCleanupTests(unittest.TestCase):
-    def test_only_original_setup_is_delivered_without_registration_or_gpu_ownership(self):
+    def test_legacy_database_is_empty_and_cannot_register_or_own_configuration(self):
         source,_=verify_one('pinedra-gpu',verbose=False)
-        self.assertEqual(set(source['files']),{'Scripts/pinedra_setup.sh'})
+        self.assertEqual(source['files'],{})
         self.assertNotIn('archives',source)
         self.assertEqual(source['db_id'],'hyp36rmax/MisterFPGA-DownloaderPLUS/pinedra-gpu')
         self.assertFalse((ROOT/'dist/pinedra-gpu/setup.sh').exists())
         self.assertFalse((ROOT/'tools/templates/pinedra_subscription_setup.sh').exists())
 
-    def test_original_downloader_accepts_the_setup_database(self):
+    def test_original_downloader_accepts_the_cleanup_database(self):
         source,_=verify_one('pinedra-gpu',verbose=False)
         tree=ast.parse((ROOT/'tests/fixtures/naomi-pinedra-2026-11-28/db_entity.py.source').read_text(encoding='utf-8'))
         nodes=[n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='DbEntity'
@@ -98,21 +98,7 @@ class PinedraCleanupTests(unittest.TestCase):
         module=ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),*nodes],type_ignores=[])
         exec(compile(ast.fix_missing_locations(module),'original_db_entity','exec'),env)
         entity=env['DbEntity'](source,source['db_id'])
-        self.assertEqual(set(entity.files),{'Scripts/pinedra_setup.sh'})
-
-    def test_setup_payload_and_source_identity_match_official_database(self):
-        from tools.common.native_runtime import validate_snapshot
-        source,manifest=verify_one('pinedra-gpu',verbose=False)
-        complete,_=verify_one('arcade-systems-complete',verbose=False)
-        snapshot=manifest['source_snapshot'];original=snapshot['database']['files']['Scripts/pinedra_setup.sh']
-        record=source['files']['Scripts/pinedra_setup.sh'];payload=snapshot['setup_script'].encode('utf-8')
-        for key in ('hash','size','url'):self.assertEqual(record[key],original[key])
-        self.assertEqual(record,complete['files']['Scripts/pinedra_setup.sh'])
-        self.assertEqual(len(payload),record['size']);self.assertEqual(hashlib.md5(payload).hexdigest(),record['hash'])
-        self.assertEqual(hashlib.sha256(payload).hexdigest(),snapshot['setup_sha256'])
-        broken={**snapshot,'setup_script':snapshot['setup_script']+'# modified'}
-        with self.assertRaises(ValidationError):validate_snapshot(load_module('pinedra-gpu')[0],broken)
-        self.assertFalse((ROOT/'dist/pinedra-gpu/pinedra_setup.sh').exists())
+        self.assertEqual(entity.files,{})
 
     def test_no_retired_helpers_or_root_ini_are_published(self):
         from tools.common.archives import expanded_inventory
@@ -135,6 +121,67 @@ class PinedraCleanupTests(unittest.TestCase):
             self.assertTrue(helper.run_cleanup(relative=path,shared=True)[0])
             self.assertTrue(helper.run_cleanup(relative=path,allow_delete='none')[0])
         helper.test_nonempty_folder_is_never_removed(relative='Scripts')
+
+    def test_setup_retirement_protects_the_official_subscription_owner(self):
+        from test_cps1_migration import DownloaderCleanupTests
+        helper=DownloaderCleanupTests();path='Scripts/pinedra_setup.sh'
+        # Execute original Downloader candidate selection and ownership/deletion logic.
+        self.assertTrue(helper.run_cleanup(relative=path,other_owner='pinedra_gpu')[0])
+        self.assertTrue(helper.run_cleanup(relative=path,current_owner='pinedra_gpu')[0])
+        self.assertTrue(helper.run_cleanup(relative=path,shared=True)[0])
+        self.assertFalse(helper.run_cleanup(relative=path)[0])
+        self.assertTrue(helper.run_cleanup(relative=path,allow_delete='none')[0])
+        helper.test_nonempty_folder_is_never_removed(relative='Scripts')
+
+    def test_no_official_pinedra_payload_has_downloaderplus_ownership(self):
+        from tools.common.archives import expanded_inventory
+        source,manifest=verify_one('pinedra-gpu',verbose=False)
+        complete,_=verify_one('arcade-systems-complete',verbose=False)
+        official=set(manifest['source_snapshot']['database']['files'])
+        for name,database in (('pinedra-gpu',source),('complete',complete),
+                              ('mvc2',verify_one('naomi-mvc2',verbose=False)[0]),
+                              ('cvs2',verify_one('naomi-cvs2',verbose=False)[0])):
+            with self.subTest(module=name):self.assertFalse(official & set(expanded_inventory(database)['files']))
+        config,policy=load_module('pinedra-gpu')
+        record=manifest['source_snapshot']['database']['files']['Scripts/pinedra_setup.sh']
+        bad={**source,'files':{'Scripts/pinedra_setup.sh':{**record,'tags':[]}}}
+        with self.assertRaises(ValidationError):policy.validate_schema(bad,config)
+
+    def test_pr40_upgrade_removes_only_the_duplicate_setup_record(self):
+        from tools.common.archives import expanded_inventory
+        from tools.common.database import unpack
+        fixture=ROOT/'tests/fixtures/pinedra-final-cleanup-2026-11-29'
+        baseline=json.loads((fixture/'baseline.json').read_bytes())
+        before=unpack((fixture/'complete-pr40.json.zip').read_bytes())
+        # Replay the recorded cohort so future approved game updates are not frozen.
+        from tools.common.arcade_systems import merge_complete
+        cohort=unpack((fixture/'contributors-pr40.json.zip').read_bytes())
+        cohort['source_databases']['pinedra-gpu']=verify_one('pinedra-gpu',verbose=False)[0]
+        after,_=merge_complete(load_module('arcade-systems-complete')[0],cohort['source_databases'],cohort['registry_snapshot'])
+        a=expanded_inventory(before);b=expanded_inventory(after)
+        self.assertEqual(set(a['files'])-set(b['files']),{'Scripts/pinedra_setup.sh'})
+        self.assertFalse(set(b['files'])-set(a['files']))
+        for p in b['files']:self.assertEqual(a['files'][p],b['files'][p],p)
+        for p in b['folders']:self.assertEqual(a['folders'][p],b['folders'][p],p)
+        self.assertEqual(len(a['files']),baseline['complete_files_before'])
+        self.assertEqual(len(b['files']),baseline['complete_files_after'])
+
+    def test_clean_and_repeat_builds_preserve_all_other_distribution_files(self):
+        from tools.build import build
+        names=('pinedra-gpu','arcade-systems-complete')
+        paths=[p for directory in ('dist','data') for p in (ROOT/directory).rglob('*')
+               if p.is_file() and not any(p.is_relative_to(ROOT/'dist'/n) for n in names)]
+        before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+        snapshot=json.loads((ROOT/'dist/pinedra-gpu/manifest.json').read_bytes())['source_snapshot']
+        cache={('native-runtime','pinedra-gpu'):(snapshot,None)}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for n in names:
+                out=root/n
+                self.assertTrue(build(n,output_root=out,source_cache=cache)['changed'])
+                self.assertFalse(build(n,output_root=out,source_cache=cache)['changed'])
+                self.assertEqual((out/(n+'.json.zip')).read_bytes(),(ROOT/'dist'/n/(n+'.json.zip')).read_bytes())
+        self.assertEqual(before,{p:hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
 
     def test_legacy_rebuild_preserves_user_configuration(self):
         from tools.build import build

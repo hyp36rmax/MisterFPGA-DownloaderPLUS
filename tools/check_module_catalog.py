@@ -28,7 +28,7 @@ def display_name(config, root):
 def source_label(config, root):
     mode = config.get('source_mode', 'transformation')
     if mode == 'native-runtime':
-        return 'Official Pinedra setup' if config['name']=='pinedra-gpu' else 'Native ARM/Pinedra release'
+        return 'Legacy Pinedra cleanup' if config['name']=='pinedra-gpu' else 'Native ARM/Pinedra release'
     if mode == 'public-distribution':
         return config['authority'] + (' database selection' if config['source_type']=='plain-json' else ' release distribution')
     if mode == 'collection':
