@@ -28,12 +28,12 @@ The `pinedra-gpu` component installs a subscription-checking helper. It does not
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
 ```
 
-Do not add that section again if it already exists. The helper scans the main configuration and standard drop-in files, preserves one existing official subscription and its options, and refuses duplicate or different-authority subscriptions.
+Do not add that section again if it already exists. The helper scans `downloader.ini`, `downloader/*.ini` and root `downloader_*.ini` files, preserves one existing official subscription and its options, and refuses duplicate or different-authority subscriptions.
 
 ## First installation
 
 1. Run Update All with Arcade Systems Complete or the DownloaderPLUS components above. It installs game runtime files, stages the original release packages and adds setup scripts. Do not launch a game yet.
-2. Run `downloaderplus_pinedra_setup` from Scripts. It preserves an existing official Pinedra subscription or creates the official two-line drop-in once. Run Update All again to obtain Pinedra's own files.
+2. Run `downloaderplus_pinedra_setup` from Scripts once. No manual configuration editing is needed. It preserves an existing official Pinedra subscription or creates the official two-line drop-in once. Run Update All again to obtain Pinedra's own files.
 3. Run the original `pinedra_setup` from Scripts. This is Pinedra's explicit one-time daemon/startup setup. DownloaderPLUS does not edit its startup or settings.
 4. Run `mvc2_setup` and/or `cvs2_setup` directly from MiSTer's Scripts menu. The original scripts find their named release archives in `Scripts` without an argument. They validate the original MANIFEST and perform gibletto's initial MiSTer.ini registration. For MVC2's DownloaderPLUS `unlock = all` default, use `downloaderplus_mvc2_setup` instead, or run it after the original installer. The CVS2 companion remains available too. Companions verify the published archive checksum before invoking the original installer; existing settings and explicit unlock choices remain intact.
 5. Supply your own game data and use the individual MGL launchers in `_SEGA NAOMI`. The original `_Other` launchers remain available.
@@ -85,3 +85,5 @@ Full physical installation, upgrades, launcher behavior, permissions, controls, 
 Previously tracked `_READ ME - <module>.txt` files in `_SEGA NAOMI` retire through normal Downloader reconciliation, subject to deletion preferences and shared ownership protection. No directory is recursively deleted. If deletion is disabled, remove only those obsolete guidance files manually after checking their contents; untracked user files are left alone.
 
 Versioned installer archives and checksums from older DownloaderPLUS releases, including the former hidden cache records, retire through normal Downloader reconciliation. Shared ownership and deletion preferences still apply. With deletion disabled, obsolete tracked packages can remain and require manual review; no broad archive or directory deletion is used.
+
+Pinedra registration is an explicit one-time Scripts step, not an automatically installed root INI. See the [registration audit and exact workflow](pinedra-subscription-registration.md) for discovery rules, duplicate protection and interrupted-registration handling.

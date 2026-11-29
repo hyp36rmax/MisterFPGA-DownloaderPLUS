@@ -10,3 +10,5 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 ```
 
 Pinedra remains owned and updated by its original `pinedra_gpu` subscription; this component only installs a duplicate-safe subscription helper. The game modules supply the individual Arcade MGL shortcuts.
+
+After Update All, open Scripts and run `downloaderplus_pinedra_setup` once. Then run Update All again and the original `pinedra_setup`. No configuration editor is needed. Existing subscriptions and options are preserved. See the [registration audit](../../docs/pinedra-subscription-registration.md).
