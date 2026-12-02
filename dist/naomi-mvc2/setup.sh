@@ -17,8 +17,8 @@ if [ "$FAT" = /media/fat ]; then
     fs=$(stat -f -c %T "$FAT") || fail "Cannot determine the installation filesystem."
     case "$fs" in msdos|vfat|exfat|fuseblk) ;; *) fail "Automatic runtime updates require an executable FAT/exFAT mount. Use the original installer on permission-aware filesystems." ;; esac
 fi
-PKG="$FAT/Scripts/mvc2-mister-0.7.4.tar.gz"
-CHECK="$FAT/Scripts/mvc2-mister-0.7.4.sha256"
+PKG="$FAT/Scripts/mvc2-mister-0.8.tar.gz"
+CHECK="$FAT/Scripts/mvc2-mister-0.8.sha256"
 SETUP="$FAT/Scripts/${GAME}_setup.sh"
 [ -f "$PKG" ] && [ -f "$CHECK" ] && [ -f "$SETUP" ] || fail "Run Update All with this game's DownloaderPLUS subscription first."
 [ -f "$FAT/pinedra/lib/libGL.so.1" ] && [ -f "$FAT/pinedra/config/Pinedra Collection.rbf" ] || fail "Install the official Pinedra database and run pinedra_setup first."
