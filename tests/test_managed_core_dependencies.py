@@ -100,6 +100,9 @@ class ManagedCoreDependencyTests(unittest.TestCase):
             for path,record in database['files'].items():
                 if not path.endswith('.rbf'): continue
                 proof=evidence[path]
+                if name=='coinop-collection':
+                    source=unpack((ROOT/'tests/fixtures/coinop-cps15-2026-12-02/coinop-db.json.zip').read_bytes())
+                    proof=dict(source['files'][path],url=source['files'][path].get('url',source['base_files_url']+quote(path)))
                 self.assertEqual((record['hash'],record['size']),(proof['hash'],proof['size']))
                 self.assertEqual(record.get('url',database.get('base_files_url','')+quote(path)),proof['url'])
             for oldpath in self.before[name]['before_cores']:
@@ -121,6 +124,10 @@ class ManagedCoreDependencyTests(unittest.TestCase):
                 source=unpack((ROOT/'tests/fixtures/coinop-cps15-2026-12-02/coinop-db.json.zip').read_bytes())
                 terms={source['tag_dictionary'][t] for t in load_module(name)[0]['core_policy']['identities'] for t in ['arcade'+t.replace('_','')]}
                 expected={'_Arcade/_Arcade Systems/_CAPCOM CPS1.5/'+p[len('_Arcade/'):] for p,r in source['files'].items() if is_mra(p) and terms.intersection(r['tags'])}
+                self.assertEqual(paths,expected)
+            elif name=='coinop-collection':
+                source=unpack((ROOT/'tests/fixtures/coinop-cps15-2026-12-02/coinop-db.json.zip').read_bytes())
+                expected={'_Arcade/_Coin-Op Collection/'+p[len('_Arcade/'):] for p in source['files'] if is_mra(p)}
                 self.assertEqual(paths,expected)
             else:self.assertEqual(paths,set(self.before[name]['references']),name)
         self.assertEqual(self.complete['default_options']['filter'],'[MiSTer]')

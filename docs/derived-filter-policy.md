@@ -60,3 +60,5 @@ CPS1 and CPS1.5 are explicit `preserve_source_filter` exceptions. Both retain th
 ## Required core installation
 
 Complete and individual Managed subscriptions declare the original downloadable cores their MRAs need. Files stay under `_Arcade/cores/` and download directly from the source authority. Identical hash/size/URL records can be shared across subscriptions; conflicting records stop validation. Core bytes are neither mirrored nor rebuilt. Documented Model-family destination naming is preserved. STG and G-NET policies remain unchanged. See the [current source and core records](available-modules.md#source-and-core-records).
+
+For the dedicated Coin-Op subscription's December refresh, see the [verified filter precedence and authorized-access configuration](coinop-collection-december-refresh.md#filters-and-authorized-access). Its upstream defaults are preserved.
