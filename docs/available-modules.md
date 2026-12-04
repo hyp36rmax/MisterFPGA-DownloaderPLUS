@@ -131,7 +131,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `capcom-cps3` | `jtcores` | Managed | 1 |
 | `capcom-zn1` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `capcom-zn2` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
-| `coinop-collection` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 83 |
+| `coinop-collection` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 88 |
 | `coinop-data-east-deco-16` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 16 |
 | `coinop-data-east-deco-32` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
 | `coinop-data-east-deco-8` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 2 |

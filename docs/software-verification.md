@@ -84,7 +84,7 @@ The twelve reviewed ZN-family groups use XelaNotPu database selection with origi
 
 ## Required core installation
 
-Complete and individual Managed subscriptions declare the original downloadable cores their MRAs need. Files stay under `_Arcade/cores/` and download directly from the source authority. Identical hash/size/URL records can be shared across subscriptions; conflicting records stop validation. Core bytes are neither mirrored nor rebuilt. Approved Model 1/2B/2C installation filenames follow their documented upstream naming rules. STG and G-NET policies remain unchanged. See the [current source and core records](available-modules.md#source-and-core-records).
+Complete and individual Managed subscriptions declare the original downloadable cores their MRAs need. Files stay under `_Arcade/cores/` and download directly from the source authority. Identical hash/size/URL records can be shared across subscriptions; conflicting records stop validation. Identical Coin-Op core payloads may also share an exact standard core path across immutable original-repository commit pins; all other source identity checks remain strict. See the [verified shared-core comparison](coinop-collection-december-refresh.md#shared-cores-and-normal-retirement). Core bytes are neither mirrored nor rebuilt. Approved Model 1/2B/2C installation filenames follow their documented upstream naming rules. STG and G-NET policies remain unchanged. See the [current source and core records](available-modules.md#source-and-core-records).
 
 ## Model 2B/2C verification
 

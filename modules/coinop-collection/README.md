@@ -64,3 +64,7 @@ If you installed the earlier database, update only the derived section's `db_url
 **Core installation:** the MRA loader uses the standard `_Arcade/cores/` directory. This subscription includes its original source core records there; no executable is placed in the dedicated navigation folder.
 
 Software verification is automated. Actual navigation and game launching on MiSTer hardware still require final acceptance verification; no hardware verification is claimed.
+
+## December source refresh
+
+The dedicated subscription now uses Coin-Op's verified December 2 CP System release. Its original navigation and filters remain intact. Records present in the index may be excluded by your filter; developer authorization and user-supplied keys still apply. See the [source comparison, supported filter configuration and upgrade checks](../../docs/coinop-collection-december-refresh.md). Physical MiSTer acceptance remains outstanding.

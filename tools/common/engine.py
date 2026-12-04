@@ -190,7 +190,16 @@ def validate_module_collisions(databases):
             key = path.casefold()
             identity = (record["hash"], record["size"])
             if path.lower().endswith('.rbf'):
-                identity += (record.get("url", database.get("base_files_url", "") + quote(path)),)
+                url = record.get("url", database.get("base_files_url", "") + quote(path))
+                # Independently pinned Coin-Op subscriptions may share identical cores.
+                # Only exact immutable URLs for the same standard core path qualify;
+                # payload hashes and sizes remain part of the collision identity.
+                prefix = "https://raw.githubusercontent.com/Coin-OpCollection/Distribution-MiSTerFPGA/"
+                if (re.fullmatch(r"_Arcade/cores/[^/]+\.rbf", path)
+                        and re.fullmatch(re.escape(prefix) + r"[0-9a-f]{40}/" + re.escape(quote(path)), url)):
+                    identity += ((prefix, path),)
+                else:
+                    identity += (url,)
             if key in files and files[key] != identity:
                 raise ValidationError(f"Conflicting module payload destination: {path}")
             files[key] = identity
