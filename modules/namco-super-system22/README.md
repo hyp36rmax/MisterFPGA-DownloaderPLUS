@@ -9,7 +9,7 @@ Selects 11 primary MRAs and 12 alternatives from the [XelaNotPu database](https:
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-super-system22/namco-super-system22.json.zip
 ```
 
-Keep the normal upstream installation enabled for `Arcade-XNSUPER22_20261021.rbf` under `_Arcade/cores/`. This module owns no executable cores and is included in Arcade Systems Complete. Choose Complete or the individual view for this folder.
+Includes the original `Arcade-XNSUPER22_20261021.rbf` under `_Arcade/cores/` and contributes the same records to Arcade Systems Complete. An independent XelaNotPu subscription is optional. Choose Complete or the individual view for this folder.
 
 The original inline supporter-credit pause images remain inside upstream MRAs, unchanged. No image, ROM, BIOS or firmware payload is extracted or repacked by DownloaderPLUS. The upstream MIT notice is retained in [UPSTREAM-LICENSE](UPSTREAM-LICENSE). See the [source and licensing review](../../docs/xelanotpu-namco-inspection.md).
 

@@ -51,7 +51,21 @@ unlock = all
 
 If the file already exists, setup appends the option only when no active `unlock` option exists. It preserves explicit values, every existing setting and comment, and never normalizes or rewrites the file. Commented examples do not count as active settings. A symbolic-link or nonregular configuration requires manual review and is not modified.
 
-The configuration is not a Downloader record, archive member or upstream MANIFEST member. Update All does not manage or reset it. Run the optional MVC2 helper once on an existing installation to add the default when absent. User changes made afterwards remain user-owned. Character-select availability of all fighters is still a physical MiSTer UAT check.
+The configuration is not a Downloader record, archive member or upstream MANIFEST member. Update All does not manage or reset it. Run the optional MVC2 helper once on an existing installation to add the default when absent. User changes made afterwards remain user-owned. Character-select availability of all fighters is still a physical MiSTer UAT check. A MiSTer run reported that the optional helper stopped at its filesystem check before applying the setting. The filesystem diagnosis and runtime correction remain a separate development issue; this documentation update does not resolve that report or claim Unlock All hardware acceptance.
+
+## Installed setup files
+
+DownloaderPLUS installs game setup files; users execute them. Official Pinedra installs its own setup script after subscription discovery. The table is checked against the published records.
+
+| Installer owner | Installed file | Activation |
+|---|---|---|
+| `pinedra-gpu` | `downloader_pinedra_gpu.ini` | Next Update All |
+| `naomi-mvc2` | `Scripts/mvc2_setup.sh` | Manual |
+| `naomi-mvc2` | `Scripts/mvc2-mister-0.7.4.tar.gz` | Package |
+| `naomi-cvs2` | `Scripts/cvs2_setup.sh` | Manual |
+| `naomi-cvs2` | `Scripts/cvs2-mister-0.3.2.tar.gz` | Package |
+| `naomi-mvc2` | `Scripts/downloaderplus_mvc2_setup_unlock_all.sh` | Manual |
+| `pinedra_gpu` | `Scripts/pinedra_setup.sh` | Manual |
 
 ## Native paths and user data
 

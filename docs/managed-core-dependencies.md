@@ -1,5 +1,8 @@
 # Managed core dependencies
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: November 24, 2026. Scope: the CORE-R01 missing-core repair and its original inventory. Since then, CPS1/CPS Dash and later Model/NAOMI updates changed the published inventory. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](available-modules.md#complete-inventory).
+
 ## Current-source repair
 
 Baseline: main `8807db38fbf4bea9237b78c007b73ec5bbf35547`. Source inspection: 2026-11-24.

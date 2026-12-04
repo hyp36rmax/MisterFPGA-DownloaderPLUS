@@ -1,5 +1,8 @@
 # SEGA NAOMI / Pinedra source and lifecycle audit
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: November 28, 2026, updated November 29. Scope: the original native release, installer and ownership investigations. Since then, Complete and pinedra-gpu now supply only the official subscription drop-in for enrollment; Pinedra supplies its own installation files. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](pinedra-subscription-registration.md).
+
 Historical report: subscription enrollment now uses the root drop-in. See the [current enrollment guide](pinedra-subscription-registration.md). Earlier zero-file and manual-enrollment findings below describe the inspected baseline.
 
 Current ownership and installation: [PND-R02 final cleanup](pinedra-final-cleanup.md). Earlier inspection dates, source snapshots and inventory deltas below are historical evidence, not alternative installation instructions.

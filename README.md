@@ -59,7 +59,7 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 
 Run Update All normally.
 
-Arcade Systems Complete includes approved Managed systems and Reserve folders. Keep original upstream core subscriptions enabled where required.
+Arcade Systems Complete includes approved Managed systems and Reserve folders. Its arcade MRA contributors include their declared core records. NAOMI still needs the official Pinedra database and one-time setup; see [NAOMI installation](#sega-naomi-on-arm-and-pinedra).
 
 Prefer individual systems? See [Installation Commands](#installation-commands).
 
@@ -87,7 +87,9 @@ Browse the complete [Available Modules](docs/available-modules.md) table for sup
 
 Managed systems use approved upstream sources to download and organize supported files automatically.
 
-Managed systems include their required FPGA core records. Downloads still come directly from the original developers. STG collections keep their existing core requirements.
+Managed arcade MRA modules include their declared required RBF records at `_Arcade/cores/`. Downloads come from the original developers. Native NAOMI games use the official Pinedra installation instead; STG collections own no cores. See [current source and core records](docs/available-modules.md#source-and-core-records).
+
+CPS1 and CPS1.5 / CPS Dash use Coin-Op Collection; CPS2 and CPS3 use JTCORES. Coin-Op filters and account/device authorization remain in effect. The individual CPS1/CPS1.5 defaults exclude their selected inventory; Complete retains its existing user-controlled filter. See the [CPS source report](docs/cps-dash-migration.md).
 
 ### Reserve Folders
 
@@ -716,7 +718,7 @@ db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
 
 After the official Pinedra database has downloaded its files, run the original `pinedra_setup` from Scripts. Run `cvs2_setup` and/or `mvc2_setup` next; both find their release archives directly in Scripts. DownloaderPLUS distributes and updates files. Users run the official installers.
 
-Optionally run `downloaderplus_mvc2_setup_unlock_all` for **MVC2 Setup + Unlock All — DownloaderPLUS**. It runs the original MVC2 installer and adds `unlock = all` only when no active unlock preference exists. Existing settings and explicit choices remain intact. CVS2 needs no DownloaderPLUS setup script.
+Optionally run `downloaderplus_mvc2_setup_unlock_all` for **MVC2 Setup + Unlock All — DownloaderPLUS**. It runs the original MVC2 installer and adds `unlock = all` only when no active unlock preference exists. Existing settings and explicit choices remain intact. CVS2 needs no DownloaderPLUS setup script. The optional MVC2 helper has a reported filesystem-check rejection; see the [known limitation](docs/naomi-pinedra.md#mvc2-unlock-default).
 
 `_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only the direct MVC2 and CVS2 Arcade MGL launchers. The original `_Other` entries remain available. Pinedra keeps ownership of its GPU, driver, libraries and updates. No setup script runs automatically.
 
@@ -730,7 +732,7 @@ Original developers maintain their FPGA cores, MRAs, and releases. DownloaderPLU
 
 MiSTer Downloader handles installation, updates, and normal file reconciliation.
 
-Keep original upstream core installations enabled where required.
+STG collections require their relevant upstream cores. Arcade Systems MRA modules include their declared RBFs; native NAOMI games use the official Pinedra subscription.
 
 Some systems need additional ROMs, BIOS files, firmware, or account authorization. Follow the original project's installation requirements.
 
@@ -768,7 +770,8 @@ Original licenses and distribution conditions remain in effect. DownloaderPLUS i
 - [Coin-Op module details](modules/coinop-collection/README.md)
 - [PGM inspection and source policy](docs/pgm-inspection.md)
 - [Filter policy](docs/derived-filter-policy.md)
-- [Alternatives audit](docs/alternatives-audit.md)
+- [Alternatives audit (historical evidence)](docs/alternatives-audit.md)
+- [Documentation review and remaining issues](docs/documentation-consistency.md)
 - [Build and verification](docs/software-verification.md#build-and-verify)
 - [Synchronization and safeguards](docs/arcade-systems-architecture.md#synchronization-and-safeguards)
 - [Module development](docs/arcade-systems-architecture.md#framework-layout-and-future-modules)

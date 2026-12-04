@@ -1,5 +1,7 @@
 # Software acceptance
 
+The September 30, 2026 fixture results below are historical evidence. Use [current distribution facts](available-modules.md#complete-inventory) for installed inventories; the Build and verify section describes current commands. Native payload ownership is covered separately in the [NAOMI guide](naomi-pinedra.md).
+
 The current navigation policy (version 4) uses `_Arcade/_Coin-Op Collection/` and publishes `dist/coinop-collection/coinop-collection.json.zip`. The permanent derived database identity and all upstream sources are unchanged. Required original core records are included at their standard locations; see the [core dependency correction](managed-core-dependencies.md). Original source authority and authorization requirements remain unchanged.
 
 The approved September 30, 2026 upstream fixture is preserved unchanged under `tests/fixtures/` with its SHA-256 checked by an acceptance test.
@@ -33,8 +35,8 @@ Reproduction:
 
 ```sh
 python -m unittest discover -s tests -v
-python tools/build.py --module coinop-collection --upstream-file tests/fixtures/coinop-2026-09-30.db.json.zip
-python tools/validate.py --module coinop-collection --upstream tests/fixtures/coinop-2026-09-30.db.json.zip --generated dist/coinop-collection/coinop-collection.json.zip
+python tools/build.py --module coinop-collection --upstream-file tests/fixtures/coinop-2026-09-30.db.json.zip --output-dir ../coinop-verification
+python tools/validate.py --module coinop-collection --upstream tests/fixtures/coinop-2026-09-30.db.json.zip --generated ../coinop-verification/coinop-collection.json.zip
 python tools/verify_dist.py
 ```
 
@@ -56,21 +58,21 @@ python tools/audit_alternatives.py --live
 To reproduce the inspected snapshot without networking and independently compare every field:
 
 ```sh
-python tools/build.py --module coinop-collection --upstream-file tests/fixtures/coinop-2026-09-30.db.json.zip
-python tools/validate.py --module coinop-collection --upstream tests/fixtures/coinop-2026-09-30.db.json.zip --generated dist/coinop-collection/coinop-collection.json.zip
+python tools/build.py --module coinop-collection --upstream-file tests/fixtures/coinop-2026-09-30.db.json.zip --output-dir ../coinop-verification
+python tools/validate.py --module coinop-collection --upstream tests/fixtures/coinop-2026-09-30.db.json.zip --generated ../coinop-verification/coinop-collection.json.zip
 ```
 
 Use `--output-dir <directory>` to build elsewhere. Use `python tools/build.py --all` to discover and build all modules from their configured upstream URLs.
 
-Generated artifacts are `dist/<module>/<module>.json.zip` and `dist/<module>/manifest.json`. ZIPs contain exactly one `db.json` and use fixed metadata, sorted JSON keys, and stored compression for deterministic bytes across supported Python platforms. Input object ordering and upstream ZIP timestamps/compression do not produce needless changes. Content bytes are always fetched by MiSTer from upstream, not from DownloaderPLUS.
+Generated artifacts are `dist/<module>/<module>.json.zip` and `dist/<module>/manifest.json`. ZIPs contain exactly one `db.json` and use fixed metadata, sorted JSON keys, and stored compression for deterministic bytes across supported Python platforms. Input object ordering and upstream ZIP timestamps/compression do not produce needless changes. Arcade MRA/RBF bytes are fetched from upstream. Native MVC2/CVS2 runtime ZIP containers, the optional MVC2 setup helper, enrollment metadata and Reserve guidance are published by DownloaderPLUS under their documented policies; original release archives and checksums remain upstream-sourced.
 
 ## TAITO F3
 
-The F3 regression verifies exact source selection, primary and regional alternative parity, unchanged payload metadata and upstream core ownership. STG checks prove that only five F3 shooter matches are added, the original master prefix is unchanged, and Complete remains the exact orientation union. The scoped source projection rejects shared default or tag-alias changes. See [F3 verification](taito-f3-inspection.md).
+The F3 regression verifies exact source selection, primary and regional alternative parity, unchanged payload metadata and original required core inclusion. STG checks prove that only five F3 shooter matches are added, the original master prefix is unchanged, and Complete remains the exact orientation union. The scoped source projection rejects shared default or tag-alias changes. See [F3 verification](taito-f3-inspection.md).
 
 ## XelaNotPu Namco
 
-The Namco regression binds original System 12 XML bytes to upstream hashes and sizes, then checks platform/core classification, exact inventory, recursive alternatives, source metadata, upstream core ownership, Reserve retirement and Complete aggregation. All four systems transition to independent Managed modules after their source and payload checks pass. Existing Managed artifacts and STG authority boundaries remain protected. See [Namco verification](xelanotpu-namco-inspection.md).
+The Namco regression binds original System 12 XML bytes to upstream hashes and sizes, then checks platform/core classification, exact inventory, recursive alternatives, source metadata, original required core inclusion, Reserve retirement and Complete aggregation. All four systems transition to independent Managed modules after their source and payload checks pass. Existing Managed artifacts and STG authority boundaries remain protected. See [Namco verification](xelanotpu-namco-inspection.md).
 
 ## Sega Model 1 and CRT alternatives
 
@@ -82,7 +84,7 @@ The twelve reviewed ZN-family groups use XelaNotPu database selection with origi
 
 ## Required core installation
 
-Complete and individual Managed subscriptions declare the original downloadable cores their MRAs need. Files stay under `_Arcade/cores/` and download directly from the source authority. Identical hash/size/URL records can be shared across subscriptions; conflicting records stop validation. No core is mirrored, renamed or rebuilt. STG and G-NET policies remain unchanged. See the [dependency inventory and reconciliation results](managed-core-dependencies.md).
+Complete and individual Managed subscriptions declare the original downloadable cores their MRAs need. Files stay under `_Arcade/cores/` and download directly from the source authority. Identical hash/size/URL records can be shared across subscriptions; conflicting records stop validation. Core bytes are neither mirrored nor rebuilt. Approved Model 1/2B/2C installation filenames follow their documented upstream naming rules. STG and G-NET policies remain unchanged. See the [current source and core records](available-modules.md#source-and-core-records).
 
 ## Model 2B/2C verification
 

@@ -1,5 +1,8 @@
 # SEGA NAOMI and Pinedra final ownership cleanup
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: November 29, 2026. Scope: PND-R02 cleanup after PRs 35–40. Since then, the formerly empty compatibility database now delivers the non-overwriting root subscription drop-in; official Pinedra payload ownership remains exclusive. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](pinedra-subscription-registration.md).
+
 Historical report: subscription enrollment now uses the root drop-in. See the [current enrollment guide](pinedra-subscription-registration.md). Earlier zero-file and manual-enrollment findings below describe the inspected baseline.
 
 ## Current installation

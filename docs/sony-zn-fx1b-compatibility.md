@@ -1,5 +1,8 @@
 # Taito FX-1B compatibility gate
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: November 24, 2026. Scope: ZN-R02 loader, settings, ownership and rollback research. Since then, the matched database migration and core inclusion were subsequently implemented; the six loader scenarios, settings risks and rollback limitations remain relevant and hardware UAT is still outstanding. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](arcade-systems.md#sony-zn-family-systems).
+
 Phase: **ZN-R02 — research and controlled compatibility planning**. Completed 2026-11-24. No migration is implemented or published.
 
 ## 1. Decision and verified baseline

@@ -29,7 +29,7 @@ CAPCOM CPS3 currently selects six primary MRAs and eleven alternatives. Its inhe
 
 All six primary MRAs and eleven alternatives are now default-installable. Authoritative tags, dictionary, MRA bytes, hashes, sizes, effective URLs and alternatives hierarchy remain unchanged. The destination stays `_Arcade/_Arcade Systems/_CAPCOM CPS3/`; its database ID, artifact URL and core ownership policy remain unchanged. Users need only their normal subscription configuration, without a module-specific filter override.
 
-The current audit finds no conflicting defaults in the other fourteen aggregate-derived hardware modules or seven repository-derived presentations. Their defaults and generated artifacts remain unchanged.
+Those module counts describe the original CPS3 policy inspection. Current per-module filter results come from `python tools/audit_filters.py` and the published manifests.
 
 ## Evaluation and verification
 
@@ -43,7 +43,7 @@ python tools/verify_dist.py
 
 The audit reports each source default, selected/default-installable/filtered primary counts, alternatives suppression, conflict status, derived policy application and generated default. It checks published outputs against their verified source inventories; live mode refreshes aggregate database metadata. Validation and update workflows both run it before publication.
 
-The full suite has 157 passing tests. The focused metadata-only regression fixture reproduces six selected primary MRAs with zero installable under the inherited default, followed by six installable and zero filtered under the corrected default. Tests also cover metadata/source preservation, partial and alternatives-only suppression, unrelated exclusions, positive restrictions, malformed terms, dynamic IDs, documented subsets, deterministic output, no-op rebuilds and last-good retention. A separate comparison using official Downloader code confirms the evaluator's counts for all fifteen aggregate-derived modules.
+The original CPS3 policy inspection recorded 157 passing tests. The focused metadata-only regression fixture reproduces six selected primary MRAs with zero installable under the inherited default, followed by six installable and zero filtered under the corrected default. Tests also cover metadata/source preservation, partial and alternatives-only suppression, unrelated exclusions, positive restrictions, malformed terms, dynamic IDs, documented subsets, deterministic output, no-op rebuilds and last-good retention. A separate comparison using official Downloader code confirms the evaluator's counts for all fifteen aggregate-derived modules.
 
 ## Downloader configuration
 
@@ -55,8 +55,8 @@ Public Coin-Op database records define the managed inventory. Hardware-family vi
 
 Run `python tools/audit_coinop_coverage.py` to check every public record against reviewed family mappings or explicit unresolved reviews. Use `--live` to refresh and verify public MRA bytes. New games in known classifications are selected automatically; new unknown classifications stop family publication for review.
 
-CPS1 is an explicit exception: its licensed Coin-Op view retains the source default filter exactly. Publication fails if that default excludes a selected MRA, folder, or required upstream core. No release exclusions or authorization requirements are removed. See [CPS1 migration](cps1-migration.md).
+CPS1 and CPS1.5 are explicit `preserve_source_filter` exceptions. Both retain the source default and tags exactly, even when that default excludes the selected MRAs and cores. An enabled MRA must still have an enabled matching core under the same filter; a broken pair fails publication. Complete retains its existing `[MiSTer]` default and semantic tags. No filter setting grants authorization or supplies `coinopkey.zip`. See the [current CPS source report](cps-dash-migration.md).
 
 ## Required core installation
 
-Complete and individual Managed subscriptions declare the original downloadable cores their MRAs need. Files stay under `_Arcade/cores/` and download directly from the source authority. Identical hash/size/URL records can be shared across subscriptions; conflicting records stop validation. No core is mirrored, renamed or rebuilt. STG and G-NET policies remain unchanged. See the [dependency inventory and reconciliation results](managed-core-dependencies.md).
+Complete and individual Managed subscriptions declare the original downloadable cores their MRAs need. Files stay under `_Arcade/cores/` and download directly from the source authority. Identical hash/size/URL records can be shared across subscriptions; conflicting records stop validation. Core bytes are neither mirrored nor rebuilt. Documented Model-family destination naming is preserved. STG and G-NET policies remain unchanged. See the [current source and core records](available-modules.md#source-and-core-records).

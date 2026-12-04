@@ -1,5 +1,8 @@
 # Sony ZN Complete source and migration audit
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: November 24, 2026. Scope: ZN-R01 source research before integration. Since then, the approved ZN modules now use the official database and include original required cores. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](arcade-systems.md#sony-zn-family-systems).
+
 Phase: **ZN-R01 — research only**. Completed 2026-11-24 against DownloaderPLUS `e8b6e627d572b0e1a4bfd8009007af1ce13fd313`.
 
 ## 1. Executive summary

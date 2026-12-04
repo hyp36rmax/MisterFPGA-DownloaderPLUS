@@ -9,7 +9,7 @@ Selects only verified System 12 records from [XelaNotPu’s database](https://ra
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-system12/namco-system12.json.zip
 ```
 
-Keep the normal XelaNotPu installation enabled for the required core in `_Arcade/cores/`. This module owns no executable cores and is included in Arcade Systems Complete. Choose Complete or the individual module for this folder. ROMs, BIOS and disc images are not supplied.
+The required original XelaNotPu core is included at `_Arcade/cores/`, as is the module’s contribution to Arcade Systems Complete. Choose Complete or the individual module for this folder. ROMs, BIOS and disc images are not supplied.
 
 Source classifiers are `arcadexnsystem12` for MRAs and `arcadearcadexnsystem12` for the standard original upstream core. XML platform fields and RBF references confirm the hardware; filenames alone do not classify games.
 

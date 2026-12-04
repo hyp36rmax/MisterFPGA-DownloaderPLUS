@@ -1,5 +1,8 @@
 # Arcade Systems navigation migration
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: not recorded in the original report. Scope: the original 21-module underscore migration. Since then, the registry has expanded; canonical system roots and normal retirement still apply. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](arcade-systems.md).
+
 All 21 implemented Arcade Systems modules now use `_Arcade/_Arcade Systems/_<SYSTEM>/`. The immediate system folder must begin with `_`; authoritative nested paths remain unchanged. This includes the optional PGM view at `_Arcade/_Arcade Systems/_PGM (EZIO)/`.
 
 Coin-Op remains `_Arcade/_Coin-Op Collection/`. Standalone PGM remains `_Arcade/_PGM (EZIO)/`. Their configuration, instructions, generated artifacts and manifests are unchanged. No deferred modules were added.

@@ -1,6 +1,6 @@
 # Available Modules
 
-Managed Arcade Systems and Complete include their required original RBF records at `_Arcade/cores/`. Separate upstream subscriptions are optional for these dependencies. STG collections keep their existing core policy. See the [dependency audit](managed-core-dependencies.md). SEGA NAOMI components are also included in Complete with the same managed files as their individual subscriptions. Pinedra stays on its official subscription; initial setup remains manual. See the [NAOMI installation guide](naomi-pinedra.md).
+Managed arcade MRA modules include their declared required original RBF records at `_Arcade/cores/`; Complete aggregates those same records. Native NAOMI games use the official Pinedra installation and STG collections own no cores. STG collections keep their existing core policy. See the [dependency audit](managed-core-dependencies.md). SEGA NAOMI components are also included in Complete with the same managed files as their individual subscriptions. Pinedra stays on its official subscription; initial setup remains manual. See the [NAOMI installation guide](naomi-pinedra.md).
 
 Complete and `pinedra-gpu` deliver the official subscription drop-in at the FAT root. Pinedra installation files arrive from its own database on the next Update All.
 
@@ -95,3 +95,109 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | TOAPLAN 2 | Coin-Op database selection | `_Arcade/_Arcade Systems/_TOAPLAN 2/` | `coinop-toaplan-2.json.zip` |
 | TOAPLAN MIN16-02 | Coin-Op database selection | `_Arcade/_Arcade Systems/_TOAPLAN MIN16-02/` | `coinop-toaplan-min16-02.json.zip` |
 
+
+## Complete inventory
+
+Current published records, including selective archive members. These are file inventories, not gameplay or authorization guarantees. The [Complete manifest](../dist/arcade-systems-complete/manifest.json) records the verified contributors and source snapshots.
+
+| Complete record | Count |
+|---|---:|
+| Primary MRAs | 699 |
+| Alternative MRAs | 1371 |
+| RBF records | 145 |
+| Unique file destinations | 2270 |
+
+## Source and core records
+
+These current facts are checked against configurations, registry status and expanded published databases. The validator reports mismatches; it does not rewrite documentation. An RBF count describes included file records, not universal hardware compatibility. Configured filters can exclude indexed records. Source authority identifies the distribution; original developers retain their credit and licenses.
+
+STG collections require separate core installations. Native NAOMI modules own game runtimes; only the official Pinedra database owns Pinedra binaries and setup scripts. The enrollment module supplies its root drop-in only. Reserve entries contain guidance, not games or cores.
+
+| Module | Authority | Status | RBF records |
+|---|---|---|---:|
+| `acclaim-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 2 |
+| `arcade-stg-complete` | `Multiple approved sources` | Collection | 0 |
+| `arcade-stg-tate` | `Multiple approved sources` | Collection | 0 |
+| `arcade-stg-yoko` | `Multiple approved sources` | Collection | 0 |
+| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 145 |
+| `arcade-systems-reserve` | `DownloaderPLUS` | Reserve | 0 |
+| `atari-system1` | `distribution_mister` | Managed | 1 |
+| `atari-system2` | `distribution_mister` | Managed | 1 |
+| `atlus-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `banpresto-bp964-bp965` | `kuzearcade/kuzecores` | Managed | 1 |
+| `capcom-cps1` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 27 |
+| `capcom-cps15` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 5 |
+| `capcom-cps2` | `jtcores` | Managed | 1 |
+| `capcom-cps3` | `jtcores` | Managed | 1 |
+| `capcom-zn1` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `capcom-zn2` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `coinop-collection` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 83 |
+| `coinop-data-east-deco-16` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 16 |
+| `coinop-data-east-deco-32` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-data-east-deco-8` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 2 |
+| `coinop-eighting-raizing` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 5 |
+| `coinop-jaleco-mega-system-1` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-konami-pre-gx` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 2 |
+| `coinop-konami-tmnt2-based` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-konami-xexex-based` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-midway-t-unit` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Reserve | 0 |
+| `coinop-midway-y-unit` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Reserve | 0 |
+| `coinop-midway-z-unit` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Reserve | 0 |
+| `coinop-nichibutsu-terra-cresta` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-nichibutsu-terra-force` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-nmk16` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 2 |
+| `coinop-seibu-sei-8608` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-snk-68000` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 3 |
+| `coinop-snk-alpha-68k` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-taito-a54` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-taito-a78` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-taito-a85` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `coinop-technos-ta-0015` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 2 |
+| `coinop-toaplan-1` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 8 |
+| `coinop-toaplan-2` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 4 |
+| `coinop-toaplan-min16-02` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
+| `irem-m107` | `distribution_mister` | Managed | 1 |
+| `irem-m62` | `distribution_mister` | Managed | 1 |
+| `irem-m72` | `distribution_mister` | Managed | 1 |
+| `irem-m90` | `distribution_mister` | Managed | 1 |
+| `irem-m92` | `distribution_mister` | Managed | 1 |
+| `konami-gq` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `konami-gv` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 3 |
+| `metro-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `namco-super-system22` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `namco-system11` | `XelaNotPu/SYSTEM11_MiSTer` | Managed | 1 |
+| `namco-system12` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `namco-system21` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 2 |
+| `namco-system22` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `naomi-cvs2` | `gibletto/cvs2-naomi-dc` | Managed | 0 |
+| `naomi-mvc2` | `gibletto/mvc2-naomi-dc` | Managed | 0 |
+| `pgm-ezio` | `hyp36rmax/PGM-Mister-EZIOCHIU` | Managed | 3 |
+| `pgm-ezio-arcade-systems` | `hyp36rmax/PGM-Mister-EZIOCHIU` | Managed | 3 |
+| `pinedra-gpu` | `https://pinedra.ai/install/pinedra_gpu.json.zip` | Managed | 0 |
+| `psikyo` | `distribution_mister` | Managed | 1 |
+| `psikyo-sh2` | `distribution_mister` | Managed | 1 |
+| `raizing-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `sega-model1` | `alphanu1` | Managed | 1 |
+| `sega-model2` | `alphanu1` | Managed | 1 |
+| `sega-model2a` | `alphanu1` | Managed | 1 |
+| `sega-model2b` | `alphanu1` | Managed | 1 |
+| `sega-model2c` | `alphanu1` | Managed | 1 |
+| `sega-stv` | `distribution_mister` | Managed | 1 |
+| `sega-system1` | `distribution_mister` | Managed | 1 |
+| `sega-system16` | `jtcores` | Managed | 2 |
+| `sega-system18` | `jtcores` | Managed | 1 |
+| `sega-system32` | `meathax/meatcores` | Managed | 1 |
+| `sega-system32-multi` | `meathax/meatcores` | Managed | 1 |
+| `sega-xboard` | `distribution_mister` | Managed | 1 |
+| `seibu-spi` | `zakk4223/Arcade-SeibuSPI_MiSTer` | Managed | 1 |
+| `ssv` | `meathax/meatcores` | Managed | 1 |
+| `taito-asuka` | `distribution_mister` | Managed | 1 |
+| `taito-f2` | `distribution_mister` | Managed | 1 |
+| `taito-f3` | `meathax/meatcores` | Managed | 1 |
+| `taito-fx1a` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `taito-fx1b` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `taito-gnet` | `shmupfan` | Managed | 1 |
+| `taito-system-sj` | `distribution_mister` | Managed | 1 |
+| `technosoft` | `distribution_mister` | Managed | 1 |
+| `tecmo-video-system-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `time-warner-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |

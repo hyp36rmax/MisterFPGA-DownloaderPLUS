@@ -85,3 +85,68 @@ class IndividualSubscriptionTests(unittest.TestCase):
     def test_duplicate_within_block(self):
         text = self.text.replace('\n```\n', '\n[owner/project/cps1]\ndb_url = https://example.org/cps1.json.zip\n```\n')
         self.assertTrue(any('Invalid individual configuration' in issue for issue in self.check(text)))
+
+
+class CurrentDocumentationFactsTests(unittest.TestCase):
+    def setUp(self):
+        self.facts={
+            'test-system':{'authority':'upstream/project','status':'Managed','rbfs':2},
+            'arcade-systems-complete':{'authority':'DownloaderPLUS','status':'Aggregate','rbfs':3,
+                                      'primaries':7,'alternatives':9,'files':21}}
+        self.text=('| Module | Authority | Status | RBF records |\n|---|---|---|---:|\n'
+                   '| `test-system` | `upstream/project` | Managed | 2 |\n'
+                   '| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 3 |\n\n'
+                   '| Complete record | Count |\n|---|---:|\n'
+                   '| Primary MRAs | 7 |\n| Alternative MRAs | 9 |\n'
+                   '| RBF records | 3 |\n| Unique file destinations | 21 |\n')
+
+    def check(self,text):
+        from tools.check_readme_documentation import validate_current_tables
+        return validate_current_tables(text,self.facts)
+
+    def test_current_facts_match_without_rewriting(self):
+        before=self.text
+        self.assertEqual(self.check(self.text),[])
+        self.assertEqual(self.text,before)
+
+    def test_wrong_authority_state_and_core_records_are_reported(self):
+        for old,new,field in [('upstream/project','other/project','authority'),('Managed','Reserve','status'),
+                              ('Managed | 2','Managed | 0','rbfs')]:
+            with self.subTest(field=field):self.assertTrue(any(field in issue for issue in self.check(self.text.replace(old,new))))
+
+    def test_missing_stale_duplicate_and_renamed_modules_are_reported(self):
+        line='| `test-system` | `upstream/project` | Managed | 2 |\n'
+        for text in [self.text.replace(line,''),self.text.replace('test-system','old-system'),self.text.replace(line,line+line)]:
+            self.assertTrue(self.check(text))
+
+    def test_complete_counts_are_independently_checked(self):
+        for label in ['Primary MRAs','Alternative MRAs','RBF records','Unique file destinations']:
+            import re
+            text=re.sub(r'(\| '+label+r' \| )\d+( \|)',r'\g<1>999\2',self.text)
+            self.assertIn('Incorrect current Complete inventory',self.check(text))
+
+    def test_missing_table_fails_without_a_rewrite(self):
+        from tools.common.database import ValidationError
+        with self.assertRaises(ValidationError):self.check('No current facts table')
+
+    def test_subscription_examples_require_published_id_and_exact_url(self):
+        from tools.check_readme_documentation import subscription_issues
+        identity='hyp36rmax/MisterFPGA-DownloaderPLUS/test-system'
+        expected={identity:'https://example.org/test-system.json.zip'}
+        text='```ini\n['+identity+']\ndb_url = '+expected[identity]+'\n```'
+        self.assertEqual(subscription_issues(text,expected),[])
+        for wrong in [text.replace('test-system.json.zip','wrong.json.zip'),
+                      text.replace('db_url = '+expected[identity],''),text.replace('/test-system]','/old-system]')]:
+            self.assertTrue(subscription_issues(wrong,expected))
+
+    def test_installer_table_rejects_wrong_owner_file_and_automatic_execution(self):
+        from tools.check_readme_documentation import validate_installation_table
+        expected=[('official','Scripts/setup.sh','Manual')]
+        text='| Installer owner | Installed file | Activation |\n|---|---|---|\n| `official` | `Scripts/setup.sh` | Manual |\n'
+        self.assertEqual(validate_installation_table(text,expected),[])
+        for old,new in [('official','derived'),('setup.sh','retired.sh'),('Manual','Automatic')]:
+            self.assertTrue(validate_installation_table(text.replace(old,new),expected))
+
+    def test_published_current_guidance_matches_actual_records(self):
+        from tools.check_readme_documentation import current_documentation_issues
+        self.assertEqual(current_documentation_issues(),[])

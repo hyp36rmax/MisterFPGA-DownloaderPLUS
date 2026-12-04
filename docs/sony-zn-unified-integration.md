@@ -1,5 +1,8 @@
 # Unified XelaNotPu ZN integration
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: November 24, 2026. Scope: the ZN-R03 integration and consolidation record. Since then, required original RBFs are now included in individual modules and Complete; source authority and FX1B hardware caveats remain. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](arcade-systems.md#sony-zn-family-systems).
+
 Historical ZN-R03 implementation record. CORE-R01 now includes required original core records in the Managed subscriptions; the normal XelaNotPu subscription is optional. The original source and compatibility findings below remain historical evidence. See the [current core dependency audit](managed-core-dependencies.md).
 
 ## Review status
