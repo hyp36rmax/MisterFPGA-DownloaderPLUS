@@ -563,6 +563,28 @@
         "https://github.com/Coin-OpCollection/Distribution-MiSTerFPGA/tree/709cab401cd4317a025bf0d90be1dbc568873ba6"
       ],
       "confirmed_releases": []
+    },
+    "capcom-cps15": {
+      "display_name": "CAPCOM CPS1.5",
+      "destination": "_Arcade/_Arcade Systems/_CAPCOM CPS1.5",
+      "classifications": [
+        "arcadedinomister",
+        "arcadembombrdmister",
+        "arcadeslammastmister",
+        "arcadepunishermister",
+        "arcadewofmister"
+      ],
+      "core_classifications": [
+        "arcadedinomister",
+        "arcadembombrdmister",
+        "arcadeslammastmister",
+        "arcadepunishermister",
+        "arcadewofmister"
+      ],
+      "evidence": [
+        "https://github.com/Coin-OpCollection/Distribution-MiSTerFPGA/tree/e10bc9a87b818bcc36424287827dd79f3c008808"
+      ],
+      "confirmed_releases": []
     }
   }
 }

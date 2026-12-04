@@ -110,6 +110,10 @@ class Model2BCIntegrationTests(unittest.TestCase):
         # Keep the original Model 2B/C delta check scoped to its conventional cohort.
         conventional={n:d for n,d in self.manifest['source_databases'].items()
                       if load_module(n)[0].get('source_mode')!='native-runtime'}
+        # Replay the pre-migration CPS contributors so this historical delta remains exact.
+        migration=ROOT/'tests/fixtures/coinop-cps15-2026-12-02'
+        for name in ('capcom-cps1','capcom-cps15'):
+            conventional[name]=unpack((migration/('previous-'+name.removeprefix('capcom-')+'.json.zip')).read_bytes())
         legacy,_=merge_complete(load_module('arcade-systems-complete')[0],conventional,self.manifest['registry_snapshot'])
         before=expanded_inventory(self.before);after=expanded_inventory(legacy)
         new={p:r for name in EXPECTED for p,r in verify_one(name,verbose=False)[0]['files'].items()}
@@ -117,7 +121,9 @@ class Model2BCIntegrationTests(unittest.TestCase):
         self.assertEqual(len(new),62)
         for path,record in before['files'].items():self.assertEqual(after['files'][path],record,path)
         for path,record in before['folders'].items():self.assertEqual(after['folders'][path],record,path)
-        self.assertEqual((self.manifest['validation']['selected_primary_mras'],self.manifest['validation']['selected_alternative_mras']),(700,1371))
+        from tools.common.filters import filter_counts
+        counts=filter_counts(legacy)
+        self.assertEqual((counts['selected_primary_mras'],counts['selected_alternative_mras']),(700,1371))
         self.assertEqual(sum(p.endswith('.rbf') for p in after['files']),141)
         self.assertEqual(len(after['files']),2220)
 

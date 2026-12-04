@@ -1,5 +1,7 @@
 # CPS1 authority and core ownership migration
 
+Historical inspection. CPS1 and CPS1.5 now use the December Coin-Op release. See the [current CPS source and cleanup report](cps-dash-migration.md); the original findings below remain historical evidence.
+
 Historical source review. The current core repair includes original required core records in the Managed subscriptions and refreshes current source snapshots. See the [current core dependency report](managed-core-dependencies.md) for installation, filter and ownership behavior. The findings below describe the inspected historical snapshot.
 
 ## Verified source

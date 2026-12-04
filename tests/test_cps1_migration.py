@@ -129,6 +129,7 @@ class DownloaderCleanupTests(unittest.TestCase):
             if official:stores['official_xela']={rel}
             if other_owner:stores[other_owner]={rel}
             if current_owner:stores[current_owner]=set()
+            jtcores_expected=set(stores['jtcores'])
             def reader(name):
                 return SimpleNamespace(matching_paths_ci=lambda cat,paths:{p.lower() for p in stores[name] if p.lower() in paths},list_other_drives_for_file=lambda *a:[])
             reads={name:reader(name) for name in stores}
@@ -149,7 +150,7 @@ class DownloaderCleanupTests(unittest.TestCase):
             if other_owner:self.assertEqual(stores[other_owner],{rel})
             if (other_owner or current_owner) and not failed:self.assertNotIn(rel,stores['downloaderplus'])
             if replacement:self.assertEqual(new.read_bytes(),b'new tracked file')
-            self.assertEqual(stores['jtcores'],{rel.upper()} if shared else {'_Arcade/Independent JT.mra'})
+            self.assertEqual(stores['jtcores'],jtcores_expected)
             return old.is_file(),removed_paths
 
     def test_default_update_removes_only_tracked_obsolete_mra(self):

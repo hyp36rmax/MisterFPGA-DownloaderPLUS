@@ -90,7 +90,10 @@ class MraExtensionTests(unittest.TestCase):
             self.assertIn(target, generated['files'])
             self.assertEqual(generated['files'][target]['hash'], self.fixture['record']['hash'])
             self.assertEqual(generated['files'][target]['size'], len(self.payload))
-        report = coverage(self.source, self.refs)
+        from tools.audit_coinop_coverage import published_coverage
+        cohorts=published_coverage()
+        self.assertFalse(cohorts['issues'])
+        report=next(r for r in cohorts['snapshots'] if 'coinop-data-east-deco-16' in r['published_modules'])
         self.assertFalse(report['issues'])
         primary=sum(is_mra(p) and '_alternatives' not in p.split('/') for p in self.source['files'])
         self.assertEqual((report['mapped_primary_mras'], report['total_public_primary_mras']), (primary, primary))

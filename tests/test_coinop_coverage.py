@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.audit_coinop_coverage import coverage
+from tools.audit_coinop_coverage import coverage,published_coverage
 from tools.common.coinop_families import family_database, build_family, URL
 from tools.common.database import ValidationError
 from tools.common.engine import ROOT, load_module
@@ -19,7 +19,9 @@ class CoverageTests(unittest.TestCase):
         self.refs=copy.deepcopy(m['source_references'])
 
     def test_every_current_primary_and_alternative_is_mapped_and_installable(self):
-        report=coverage(self.source,self.refs)
+        cohorts=published_coverage()
+        self.assertFalse(cohorts['issues'])
+        report=next(r for r in cohorts['snapshots'] if 'coinop-nmk16' in r['published_modules'])
         self.assertFalse(report['issues'])
         self.assertEqual(report['coverage_percentage'],100)
         self.assertEqual(report['mapped_primary_mras'],report['total_public_primary_mras'])

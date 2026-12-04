@@ -1,22 +1,22 @@
 {
   "name": "capcom-cps15",
   "display_name": "CAPCOM CPS1.5",
-  "source_mode": "database",
-  "upstream_url": "https://raw.githubusercontent.com/jotego/jtcores_mister/main/jtbindb.json.zip",
-  "upstream_db_id": "jtcores",
+  "source_mode": "coinop-family",
+  "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
   "derived_db_id": "hyp36rmax/MisterFPGA-DownloaderPLUS/capcom-cps15",
-  "policy_version": 2,
-  "selection_tags": [
-    "arcadejtcps15"
-  ],
-  "exclusive_group_tags": [
-    "arcadejtcps1",
-    "arcadejtcps15",
-    "arcadejtcps2",
-    "arcadejtcps3"
-  ],
-  "source_navigation_root": "_Arcade",
-  "target_folder": "_Arcade Systems/_CAPCOM CPS1.5",
-  "database_member": "jtbindb.json",
-  "core_ownership": "included"
+  "policy_version": 3,
+  "include_required_cores": true,
+  "family": "capcom-cps15",
+  "source_module": "coinop-collection",
+  "preserve_source_filter": true,
+  "core_policy": {
+    "identities": [
+      "dino_mister",
+      "mbombrd_mister",
+      "slammast_mister",
+      "punisher_mister",
+      "wof_mister"
+    ],
+    "immutable_url_prefix": "https://raw.githubusercontent.com/Coin-OpCollection/Distribution-MiSTerFPGA/"
+  }
 }

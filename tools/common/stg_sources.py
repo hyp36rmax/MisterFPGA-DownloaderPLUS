@@ -29,20 +29,23 @@ def approvals(root=ROOT):
     # Hardware migrations do not grant replacement authority to STG collections.
     legacy = parse_json((root / 'data/stg-legacy-zn-sources.json').read_bytes())
     result = {authority: copy.deepcopy(entry['approval']) for authority, entry in legacy.items()}
+    legacy_cps = parse_json((root / 'data/stg-legacy-cps-sources.json').read_bytes())
     for name in discover_modules(root):
         config, _ = load_module(name, root)
+        retained = legacy_cps.get(name)
+        if retained:config = retained['config']
         if config.get('source_module') or config.get('source_mode') in {'coinop-family', 'complete', 'documentation', 'collection'}:
             continue
         if name not in registered:
             continue
         if config.get('collection_scope') == 'excluded':
             continue  # Hardware approval does not grant STG collection authority.
-        authority = registered[name]['authority']
+        authority = retained['authority'] if retained else registered[name]['authority']
         entry = result.setdefault(authority, {'configs': [], 'roots': [], 'selection_tags': []})
         if config.get('collection_scope') == 'selected':
             entry.setdefault('scope_tags', []).extend(config['selection_tags'])
         entry['configs'].append(name)
-        entry['roots'].extend(registered[name]['destination_roots'])
+        entry['roots'].extend(retained['roots'] if retained else registered[name]['destination_roots'])
         entry['selection_tags'].extend(config.get('selection_tags', []))
     require(set(result) == set(APPROVED_AUTHORITIES), 'STG authority set changed; explicit collection approval required')
     return result
@@ -103,7 +106,11 @@ def current_sources(root=ROOT, fetcher=fetch):
             config = legacy[authority]['config']
             policy = None  # Historical repository source; never use the migrated hardware config.
         else:
-            config, policy = load_module(approval['configs'][0], root)
+            retained = parse_json((root / 'data/stg-legacy-cps-sources.json').read_bytes()).get(approval['configs'][0])
+            if retained:
+                from tools.common.selection import DatabasePolicy
+                config = retained['config'];policy = DatabasePolicy(config)
+            else:config, policy = load_module(approval['configs'][0], root)
         if config.get('source_mode') == 'public-distribution':
             from tools.common.public_distribution import collection_source
             result[authority] = collection_source(approval, root, fetcher=fetcher)

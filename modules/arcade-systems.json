@@ -29,7 +29,7 @@
       "include_required_cores": true
     },
     "capcom-cps15": {
-      "authority": "jtcores",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
       "management_state": "managed",
       "include_in_arcade_systems_complete": true,
       "destination_roots": [
