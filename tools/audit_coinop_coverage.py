@@ -17,7 +17,7 @@ from tools.common.engine import discover_modules, load_module
 from tools.common.filters import filter_counts, installable, parse_filter
 
 
-def coverage(database, reference_map, root=ROOT, verify_published=True):
+def coverage(database, reference_map, root=ROOT, verify_published=True, published_modules=None):
     approved = families(root)
     entries = registry(root)['modules']
     configs = {load_module(n, root)[0]['family']: load_module(n, root)[0]
@@ -92,7 +92,7 @@ def coverage(database, reference_map, root=ROOT, verify_published=True):
         if not config or config['name'] not in entries or entries[config['name']]['management_state'] != 'managed':
             issues.append('Public family lacks managed registry/module approval: '+name)
             continue
-        if verify_published:
+        if verify_published and (published_modules is None or config['name'] in published_modules):
             from tools.verify_dist import verify_one
             try:
                 generated, manifest = verify_one(config['name'],root,verbose=False)
@@ -133,6 +133,28 @@ def coverage(database, reference_map, root=ROOT, verify_published=True):
             'records':rows, 'families':family_reports, 'issues':issues, 'status':'FAIL' if issues else 'PASS'}
 
 
+def published_coverage(root=ROOT):
+    """Verify each published module against its own complete authoritative snapshot."""
+    from tools.common.database import digest
+    from tools.verify_dist import verify_one
+    cohorts={}
+    names=[n for n in discover_modules(root) if load_module(n,root)[0].get('source_mode')=='coinop-family']
+    for name in names:
+        _,manifest=verify_one(name,root,verbose=False)
+        database=manifest['source_database'];refs=manifest['source_references']
+        fingerprint=digest(canonical_json(database))
+        if fingerprint not in cohorts:cohorts[fingerprint]={'database':database,'refs':refs,'modules':[]}
+        cohort=cohorts[fingerprint]
+        if cohort['refs']!=refs:raise ValidationError('Conflicting references for the same authoritative snapshot')
+        cohort['modules'].append(name)
+    reports=[];issues=[]
+    for fingerprint,cohort in sorted(cohorts.items()):
+        report=coverage(cohort['database'],cohort['refs'],root,published_modules=set(cohort['modules']))
+        reports.append({'source_semantic_sha256':fingerprint,'published_modules':cohort['modules'],**report})
+        issues.extend(report['issues'])
+    return {'published_modules':sorted(names),'snapshots':reports,'issues':issues,'status':'FAIL' if issues else 'PASS'}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     source=parser.add_mutually_exclusive_group()
@@ -143,10 +165,9 @@ def main():
         if args.live or args.upstream_file:
             database=unpack(fetch(URL) if args.live else args.upstream_file.read_bytes())
             refs=references(database)
+            report=coverage(database,refs)
         else:
-            manifest=json.loads((ROOT/'dist/coinop-nmk16/manifest.json').read_bytes())
-            database,refs=manifest['source_database'],manifest['source_references']
-        report=coverage(database,refs)
+            report=published_coverage()
         print(canonical_json(report).decode(),end='')
         if report['issues']:parser.exit(1,'Coin-Op coverage requires review; see reported file/classification/core locations.\n')
     except (ValueError,OSError,KeyError) as exc:

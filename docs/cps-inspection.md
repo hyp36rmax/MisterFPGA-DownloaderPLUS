@@ -1,5 +1,7 @@
 # JTCORES CPS inspection
 
+Historical inspection. CPS1 and CPS1.5 now use the December Coin-Op release. See the [current CPS source and cleanup report](cps-dash-migration.md); the original findings below remain historical evidence.
+
 Inspected on 2026-09-30 using the live [Jotego JTCORES database](https://raw.githubusercontent.com/jotego/jtcores_mister/main/jtbindb.json.zip), supplied by [jotego/jtcores_mister](https://github.com/jotego/jtcores_mister). Credit belongs to Jotego and the upstream contributors; this project is independent.
 
 The ZIP contains exactly `jtbindb.json`. Schema version is 1; database ID is `jtcores`; there are 1,336 files and 244 folders. Root fields are `v`, `timestamp`, `db_id`, `db_url`, `base_files_url`, `files`, `folders`, `tag_dictionary`, and `default_options`. Current file records contain `hash`, `size`, and numeric `tags`; folder records contain numeric `tags`. There are no current explicit file URLs, tangles, archives or external-storage markers. Implicit URLs use the authoritative base URL plus the quoted original destination.

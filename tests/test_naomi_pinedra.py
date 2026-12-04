@@ -88,6 +88,8 @@ class NativeNaomiTests(unittest.TestCase):
             self.assertEqual(current['modules'][n]['management_state'],'managed')
             self.assertTrue(current['modules'][n]['include_in_arcade_systems_complete'])
             self.assertIn(n,eligible_modules());current['modules'].pop(n)
+        self.assertEqual(current['modules']['capcom-cps15']['authority'],'Coin-OpCollection/Distribution-MiSTerFPGA')
+        before['modules']['capcom-cps15']['authority']='Coin-OpCollection/Distribution-MiSTerFPGA'
         self.assertEqual(before,current)
         self.assertFalse(set(NAMES)&{n for entry in approvals().values() for n in entry['configs']})
 
