@@ -13,7 +13,7 @@ from tools.common.database import ValidationError,canonical_json,digest,package,
 from tools.common.engine import ROOT,load_module,validate_module_collisions
 from tools.common.coinop_families import family_database,build_family,URL
 from tools.common.filters import parse_filter,installable
-from tools.common.stg_sources import mra_bytes,metadata,approvals
+from tools.common.stg_sources import mra_bytes,validate_metadata,approvals
 from tools.verify_dist import verify_one
 
 FIXTURE=ROOT/'tests/fixtures/coinop-cps15-2026-12-02'
@@ -42,7 +42,7 @@ class CoinOpCPSDashTests(unittest.TestCase):
         self.assertTrue({'capcom-cps1','capcom-cps15'}<=set(seen))
         self.assertEqual(len(self.evidence),156)
         for path,proof in self.evidence.items():
-            self.assertEqual(metadata(mra_bytes(proof),path,self.source['files'][path]),proof)
+            validate_metadata(proof,path,self.source['files'][path])
             self.assertEqual(self.refs[path],proof['rbf'])
 
     def test_exact_inventory_hardware_roots_and_original_metadata(self):
