@@ -1,5 +1,8 @@
 # Phase 1 inspection — September 30, 2026
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: September 30, 2026. Scope: the initial Coin-Op schema inspection. Since then, core placement and inclusion were subsequently corrected; sources and authorization remain upstream-controlled. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](../modules/coinop-collection/README.md).
+
 The target GitHub repository was empty. The official Coin-Op ZIP was 15,952 bytes, containing exactly one 65,288-byte `db.json`. Archive SHA-256: `251c2b9ad771b799754e7c1fa6b1f398a97e9015531ae7c12f3388cb8d1eec57`.
 
 Root fields: `v`, `timestamp`, `db_id`, `db_url`, `base_files_url`, `default_options`, `files`, `folders`, `tag_dictionary`. Version was 1; timestamp was 1790751633 (2026-09-30 07:00:33 UTC). Upstream identity was `Coin-OpCollection/Distribution-MiSTerFPGA`.

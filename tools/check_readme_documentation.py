@@ -11,8 +11,10 @@ if __package__ in (None, ''):
 
 from tools.check_module_catalog import published_inventory
 from tools.common.arcade_systems import ROOT, PUBLIC_BASE, NAMESPACE, eligible_modules, registry
-from tools.common.engine import load_module
-from tools.common.database import ValidationError
+from tools.common.engine import load_module, discover_modules
+from tools.common.database import ValidationError, unpack
+from tools.common.archives import expanded_inventory
+from tools.common.file_types import is_mra, alternative_directory
 
 
 def system_inventory(root=ROOT):
@@ -158,6 +160,125 @@ def documentation_issues(root=ROOT):
     return issues
 
 
+def module_facts(root=ROOT):
+    """Read documentation facts from published records, without rewriting any files."""
+    entries=registry(root)['modules'];facts={}
+    for name in discover_modules(root):
+        config,_=load_module(name,root)
+        artifact=root/'dist'/name/(name+'.json.zip')
+        if not artifact.is_file():continue
+        database=unpack(artifact.read_bytes());files=expanded_inventory(database)['files']
+        mode=config.get('source_mode','transformation')
+        status=entries[name]['management_state'].title() if name in entries else {
+            'complete':'Aggregate','collection':'Collection'}.get(mode,'Standalone')
+        authority=config.get('authority',config.get('upstream_db_id',config.get('repository')))
+        if mode=='collection':authority='Multiple approved sources'
+        facts[name]={'authority':authority,'status':status,'rbfs':sum(p.lower().endswith('.rbf') for p in files),
+                     'primaries':sum(is_mra(p) and not alternative_directory(p) for p in files),
+                     'alternatives':sum(is_mra(p) and bool(alternative_directory(p)) for p in files),'files':len(files),
+                     'db_id':config['derived_db_id'],'url':PUBLIC_BASE+'dist/'+name+'/'+name+'.json.zip'}
+    return facts
+
+
+def table_rows(text,columns):
+    header='| '+' | '.join(columns)+' |'
+    lines=text.splitlines()
+    if header not in lines:raise ValidationError('Missing documentation table: '+header)
+    if lines.count(header)!=1:raise ValidationError('Duplicate documentation table: '+header)
+    rows=[]
+    for line in lines[lines.index(header)+2:]:
+        if not line.startswith('|'):break
+        cells=[v.strip().strip('`') for v in line.strip('|').split('|')]
+        if len(cells)!=len(columns):raise ValidationError('Invalid documentation table row: '+line)
+        rows.append(cells)
+    return rows
+
+
+def validate_current_tables(text,facts):
+    issues=[];seen=set()
+    for name,authority,status,cores in table_rows(text,['Module','Authority','Status','RBF records']):
+        if name in seen:issues.append('Duplicate module facts: '+name)
+        seen.add(name)
+        if name not in facts:
+            issues.append('Unavailable module facts: '+name);continue
+        expected=facts[name]
+        for field,value in [('authority',authority),('status',status),('rbfs',cores)]:
+            if value!=str(expected[field]):issues.append('Incorrect '+field+' in module facts: '+name)
+    issues.extend('Missing module facts: '+name for name in sorted(set(facts)-seen))
+    expected_counts={label:str(facts['arcade-systems-complete'][key]) for label,key in
+                     [('Primary MRAs','primaries'),('Alternative MRAs','alternatives'),('RBF records','rbfs'),('Unique file destinations','files')]}
+    rows=table_rows(text,['Complete record','Count'])
+    if len(rows)!=len(expected_counts) or dict(rows)!=expected_counts:issues.append('Incorrect current Complete inventory')
+    return issues
+
+
+def subscription_issues(text,expected):
+    issues=[]
+    for contents in re.findall(r'```ini\n(.*?)\n```',text,re.S):
+        if not re.search(r'^\[hyp36rmax/MisterFPGA-DownloaderPLUS/',contents,re.M):continue
+        parser=configparser.ConfigParser(interpolation=None)
+        try:parser.read_string(contents)
+        except configparser.Error as exc:
+            issues.append('Invalid subscription example: '+str(exc));continue
+        for identity in parser.sections():
+            if not identity.startswith('hyp36rmax/MisterFPGA-DownloaderPLUS/'):continue
+            if identity not in expected:issues.append('Unavailable subscription: '+identity)
+            elif parser.get(identity,'db_url',fallback=None)!=expected[identity]:issues.append('Incorrect subscription URL: '+identity)
+    return issues
+
+
+def validate_installation_table(text,expected):
+    rows=table_rows(text,['Installer owner','Installed file','Activation'])
+    if len(rows)!=len(expected) or {tuple(r) for r in rows}!=set(expected):
+        return ['Incorrect current installer ownership or activation']
+    return []
+
+
+def installer_facts(root=ROOT):
+    rows=[('pinedra-gpu','downloader_pinedra_gpu.ini','Next Update All')]
+    for name,game in [('naomi-mvc2','mvc2'),('naomi-cvs2','cvs2')]:
+        manifest=json.loads((root/'dist'/name/'manifest.json').read_bytes())
+        rows.extend([(name,'Scripts/'+game+'_setup.sh','Manual'),
+                     (name,'Scripts/'+manifest['source_snapshot']['asset']['name'],'Package')])
+    rows.append(('naomi-mvc2','Scripts/downloaderplus_mvc2_setup_unlock_all.sh','Manual'))
+    # The setup script is an official dependency, never a competing derived claim.
+    official=json.loads((root/'dist/pinedra-gpu/manifest.json').read_bytes())['source_snapshot']['database']
+    if 'Scripts/pinedra_setup.sh' not in official['files']:raise ValidationError('Official Pinedra setup record missing')
+    rows.append(('pinedra_gpu','Scripts/pinedra_setup.sh','Manual'))
+    for owner,path,_ in rows:
+        if owner=='pinedra_gpu':continue
+        files=expanded_inventory(unpack((root/'dist'/owner/(owner+'.json.zip')).read_bytes()))['files']
+        if path not in files:raise ValidationError('Documented installer absent from published records: '+path)
+    return rows
+
+
+def current_documentation_issues(root=ROOT):
+    facts=module_facts(root);issues=validate_current_tables((root/'docs/available-modules.md').read_text(encoding='utf-8'),facts)
+    urls={r['db_id']:r['url'] for r in facts.values()}
+    files=[root/'README.md',*sorted((root/'modules').glob('*/README.md'))]
+    for name in facts:
+        path=root/'modules'/name/'README.md'
+        if not path.is_file():issues.append('Missing module README: '+name)
+        else:
+            config,_=load_module(name,root)
+            expected=config.get('display_name')
+            heading=path.read_text(encoding='utf-8').splitlines()[0].removeprefix('# ').removesuffix(' module')
+            if expected and heading!=expected:issues.append('Outdated module name: '+name)
+    # Historical report examples remain evidence of their inspected snapshot.
+    for path in sorted((root/'docs').glob('*.md')):
+        text=path.read_text(encoding='utf-8')
+        if '<!-- documentation: historical -->' not in text[:1800]:files.append(path)
+    for path in files:
+        issues.extend(str(path.relative_to(root))+': '+issue for issue in subscription_issues(path.read_text(encoding='utf-8'),urls))
+    issues+=validate_installation_table((root/'docs/naomi-pinedra.md').read_text(encoding='utf-8'),installer_facts(root))
+    # Current CPS authority/inventory is data, not a hard-coded prose assertion.
+    cps=table_rows((root/'docs/arcade-systems.md').read_text(encoding='utf-8'),['Module','Authority','Primaries','Alternatives','Cores'])
+    expected={name:['Coin-Op Collection',str(facts[name]['primaries']),str(facts[name]['alternatives']),str(facts[name]['rbfs'])]
+              for name in facts if load_module(name,root)[0].get('preserve_source_filter')}
+    if len(cps)!=len(expected) or {r[0]:r[1:] for r in cps}!=expected:issues.append('Incorrect current CPS authority or inventory')
+    return issues
+
+
 def main():
     try:
         active, reserve = system_inventory()
@@ -165,6 +286,7 @@ def main():
         individuals = individual_inventory()
         issues += validate_individuals((ROOT / 'README.md').read_text(encoding='utf-8'), individuals)
         issues += documentation_issues()
+        issues += current_documentation_issues()
         print(json.dumps({'available_systems': len(active), 'reserve_systems': len(reserve),
                           'individual_subscriptions': len(individuals),
                           'status': 'FAIL' if issues else 'PASS', 'issues': issues}, indent=2))

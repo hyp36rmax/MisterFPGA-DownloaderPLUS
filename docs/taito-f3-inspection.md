@@ -1,5 +1,8 @@
 # TAITO F3 inspection
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: November 5, 2026. Scope: the F3 source review and scoped five-shooter STG integration. Since then, the hardware module and Complete now include the required F3 core; STG collections still own no cores. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](../modules/taito-f3/README.md).
+
 ## VERIFIED inventory
 
 Inspected 2026-11-05 from [Meathax / MeatCores](https://github.com/meathax/meatcores). Database commit: `17fd7dfd4811c369f4d678d64e367d75dd3c7ce3`. Payload revision: `c565b62e4e1a39e8707bd8dc39a110be99474a38`.

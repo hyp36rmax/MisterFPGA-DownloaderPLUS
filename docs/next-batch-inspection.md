@@ -1,5 +1,8 @@
 # Sega, IREM and Technosoft source inspection
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: September 30, 2026. Scope: the original Sega/IREM/Technosoft navigation-only batch. Since then, the published Managed modules now include their required original RBF records. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](available-modules.md#source-and-core-records).
+
 Inspected on 2026-09-30 using the live [JTCORES database](https://raw.githubusercontent.com/jotego/jtcores_mister/main/jtbindb.json.zip) and [official MiSTer Distribution database](https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/main/db.json.zip). Jotego and MiSTer-devel remain authoritative; credit belongs to the upstream developers and contributors. No development repository is used as a distribution source.
 
 The live schemas match the previously verified version-1 [JTCORES](cps-inspection.md) and [official archive-indexed](stv-inspection.md) contracts. JTCORES contains 1,336 files and 244 folders; the official database contains 1,603 direct files, 326 folders and 21 archive descriptors. Its verified alternatives summary contains 1,080 MRAs. Upstream filters, tags, the entire tag dictionary, folder metadata and applicable source fields are preserved. Numeric IDs are resolved dynamically.

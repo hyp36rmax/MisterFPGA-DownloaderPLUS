@@ -1,5 +1,8 @@
 # Sega Model 2B and Model 2C source inspection
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: November 26, 2026. Scope: the original Model 2B/2C source approval and Complete delta. Since then, later CPS and enrollment changes altered total Complete counts without changing these module inventories. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](available-modules.md#complete-inventory).
+
 ## VERIFIED
 
 Inspected 2026-11-26. Authority: [alphanu1/sega-model2-mister](https://github.com/alphanu1/sega-model2-mister), public `model2a` branch. Exact release revision: `41146a6de2d55fc24309a8c751fd469079cc54bd`. Only published `releases/` MRAs and RBFs are eligible; development trees, helpers and scripts are excluded.

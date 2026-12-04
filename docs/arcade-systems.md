@@ -2,7 +2,26 @@
 
 Every immediate system folder beneath `_Arcade/_Arcade Systems/` begins with `_`. Nested authoritative folders, including `_alternatives`, retain their original names and hierarchy.
 
-Coin-Op Collection remains the independent full presentation at `_Arcade/_Coin-Op Collection/`. The following optional family views use the same Coin-Op authority and preserve its tags and metadata while exposing all selected public records. Normal Coin-Op installation supplies their required cores.
+VERIFIED refers to software inventory and source-integrity checks. Physical MiSTer installation and gameplay remain NEEDS VALIDATION unless separately documented; no new hardware acceptance is claimed here.
+
+## Coin-Op Collection and hardware views
+
+The standalone `coinop-collection` subscription installs its published Coin-Op presentation at `_Arcade/_Coin-Op Collection/`, with original cores at `_Arcade/cores/`. It is separate from Complete and the individual hardware folders below. The normal Coin-Op subscription may remain enabled for its original navigation; it is not required to supply these included core records.
+
+Individual Coin-Op hardware-family modules install to their own `_Arcade/_Arcade Systems/_<SYSTEM>/` folders and are included in Complete. They preserve the source authority, metadata and original download URLs. Each manifest records its approved source snapshot; the standalone view and hardware modules need not be pinned to the same revision.
+
+### CAPCOM CPS1 and CPS1.5 / CPS Dash
+
+| Module | Authority | Primaries | Alternatives | Cores |
+|---|---|---:|---:|---:|
+| `capcom-cps1` | Coin-Op Collection | 27 | 111 | 27 |
+| `capcom-cps15` | Coin-Op Collection | 5 | 13 | 5 |
+
+These are separate hardware folders and subscriptions. Both preserve Coin-Op's beta-classified records, original source filters and `coinopkey.zip` / `coinop.key` dependencies. Their individual defaults exclude the selected inventory. Complete retains its existing user-controlled `[MiSTer]` default; downloading records does not grant account/device authorization or establish playable compatibility. DownloaderPLUS supplies no keys or access bypass. The distinct CPS Changer variant remains available through normal JTCORES and is excluded from the Coin-Op CPS1.5 view. CPS2 and CPS3 remain JTCORES modules. See the [CPS source and migration report](cps-dash-migration.md).
+
+### Other Coin-Op family views
+
+These Managed views include their declared required core records at `_Arcade/cores/`; a separate Coin-Op subscription is optional for those dependencies.
 
 | Hardware family | Subscription | Content |
 |---|---|---|
@@ -21,6 +40,8 @@ Coin-Op Collection remains the independent full presentation at `_Arcade/_Coin-O
 | SNK 68000 | [`coinop-snk-68000`](https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/coinop-snk-68000/coinop-snk-68000.json.zip) | Public MRAs and recursive alternatives |
 | TOAPLAN 1 | [`coinop-toaplan-1`](https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/coinop-toaplan-1/coinop-toaplan-1.json.zip) | Public MRAs and recursive alternatives |
 | TOAPLAN 2 | [`coinop-toaplan-2`](https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/coinop-toaplan-2/coinop-toaplan-2.json.zip) | Public MRAs and recursive alternatives |
+| SEIBU SEI-8608 | [`coinop-seibu-sei-8608`](https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/coinop-seibu-sei-8608/coinop-seibu-sei-8608.json.zip) | Public MRAs and recursive alternatives |
+| TAITO A54 | [`coinop-taito-a54`](https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/coinop-taito-a54/coinop-taito-a54.json.zip) | Public MRAs and recursive alternatives |
 | TAITO A78 | [`coinop-taito-a78`](https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/coinop-taito-a78/coinop-taito-a78.json.zip) | Authoritative public Coin-Op inventory |
 | TAITO A85 | [`coinop-taito-a85`](https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/coinop-taito-a85/coinop-taito-a85.json.zip) | Authoritative public Coin-Op inventory |
 | TECHNOS TA-0015 & TA-0017 | [`coinop-technos-ta-0015`](https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/coinop-technos-ta-0015/coinop-technos-ta-0015.json.zip) | Authoritative public Coin-Op inventory |
@@ -38,9 +59,9 @@ Both optional views use `hyp36rmax/PGM-Mister-EZIOCHIU`: standalone `_Arcade/_PG
 
 ## Filters
 
-Authoritative tags and compatible defaults are preserved. Complete includes the validated public inventory of its approved contributors. Normal user-selected MiSTer Downloader filters remain under the user’s control. CPS3 retains its corrected `[MiSTer]` default.
+Authoritative tags and compatible defaults are preserved. Complete includes the validated selected records of its approved contributors, retaining source classifications and authorization requirements. Normal user-selected MiSTer Downloader filters remain under the user’s control. CPS3 retains its corrected `[MiSTer]` default.
 
-Arcade cores remain under `_Arcade/cores/`. Managed modules include their required original core records; separate upstream subscriptions are optional for these dependencies. DownloaderPLUS supplies no ROMs.
+Arcade cores remain under `_Arcade/cores/`. Managed arcade MRA modules include their declared required original core records. Native NAOMI games use the official Pinedra installation; STG collections own no cores. See the [current source and core records](available-modules.md#source-and-core-records) for each published module. DownloaderPLUS supplies no ROMs.
 
 ## Source authorities and individual subscriptions
 
@@ -51,15 +72,15 @@ Authoritative distributions:
 - [CAPCOM ZN-1](https://github.com/XelaNotPu/XelaNotPu_MiSTer_DB): official database selection; required original core records are included.
 - [CAPCOM ZN-2](https://github.com/XelaNotPu/XelaNotPu_MiSTer_DB): official database selection; required original core records are included.
 - [SEIBU SPI](https://github.com/zakk4223/Arcade-SeibuSPI_MiSTer): `releases/`.
-- [Official MiSTer Distribution](https://github.com/MiSTer-devel/Distribution_MiSTer): its hardware classifications supply SEGA ST-V, IREM M62/M72/M90/M92, TECHNOSOFT, TAITO F2 and PSIKYO SH2 navigation, including only their classified archive alternatives.
+- [Official MiSTer Distribution](https://github.com/MiSTer-devel/Distribution_MiSTer): its hardware classifications supply Atari System 1/2, Sega X-Board/System 1/ST-V, IREM M62/M72/M90/M92/M107, TECHNOSOFT, Taito Asuka/F2/System SJ and PSIKYO/PSIKYO SH2, including only their classified archive alternatives.
 - [Jotego JTCORES](https://github.com/jotego/jtcores_mister): its authoritative Downloader database supplies CPS2, CPS3 and SEGA SYSTEM 16/18 navigation modules. CPS1 and CPS1.5 use Coin-Op Collection.
-- [Meathax MeatCores](https://github.com/meathax/meatcores): its authoritative [Downloader database](https://raw.githubusercontent.com/meathax/meatcores/db/db.json.zip) feeds the two Sega modules.
+- [Meathax MeatCores](https://github.com/meathax/meatcores): its authoritative [Downloader database](https://raw.githubusercontent.com/meathax/meatcores/db/db.json.zip) feeds SEGA SYSTEM 32, SEGA SYSTEM 32 MULTI, SSV and TAITO F3.
 
 For these modules, MRAs retain their filenames and complete relative structure beneath `_Arcade/_Arcade Systems/_<SYSTEM>/`. Upstream `_alternatives` directories are preserved recursively wherever they appear inside the distribution, including all game/region/revision subfolders. Projects without alternatives receive no artificial alternatives folder. File and folder inventories must match exactly after removing the navigation prefix. RBFs stay in `_Arcade/cores/`; no nested core directory is generated. Each MRA's core reference is checked against its authoritative core family, and MRA contents are never rewritten.
 
 The repository adapter includes only MRAs and RBFs from the declared distribution root. It selects the newest `Arcade-<family>_<YYYYMMDD>.rbf` in each core family, retaining distinct families when present. Git history and older dated versions are not treated as additional current releases. Stable per-family `tangle` identities allow Downloader to retain an older managed core when a replacement download fails. Documentation, artwork, development sources, licenses, and utilities are excluded. New database/updater metadata, GitHub Release assets without an explicit tree-only source policy, unresolved MRA references, unknown runtime files, invalid version conventions, and ambiguous layouts require review rather than publication.
 
-Seibu SPI publishes `SeibuSPI.rbf` directly under `releases/`; its declared core policy supports stable filenames and dated replacements, and maps the unchanged filename to `_Arcade/cores/`. MiSTer's loader supports that name. Credit belongs to zakk4223 and the contributors credited upstream, including nand2mario. XelaNotPu's four projects retain their own upstream attribution.
+Seibu SPI publishes `SeibuSPI.rbf` directly under `releases/`; its declared core policy supports stable filenames and dated replacements, and maps the unchanged filename to `_Arcade/cores/`. MiSTer's loader supports that name. Credit belongs to zakk4223 and the contributors credited upstream, including nand2mario. XelaNotPu's repository and database distributions retain their upstream attribution.
 
 Repository payloads are downloaded transiently to verify their Git blob identity, size, and MD5. Their URLs are pinned to an upstream commit; the payloads remain hosted solely by upstream. Manifests contain source inventory metadata and verification digests, never payload bytes. Unrelated repository commits reuse the previous verified payload revision when the selected inventory and policy are unchanged, preventing unnecessary commits. Normal additions, removals, content updates, and dated core replacements are discovered automatically without changing end-user configuration.
 
@@ -134,17 +155,17 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/sega-system32-multi/sega-system32-multi.json.zip
 ```
 
-DownloaderPLUS does not edit your configuration or remove files installed by other databases. Shared destination checks reject differing payloads at the same path; identical hashes and sizes are compatible for future validated deduplication. Arcade Systems Complete combines the approved system presentations.
+DownloaderPLUS does not rewrite existing main Downloader configuration. Pinedra enrollment adds its documented non-overwriting root drop-in. Normal file reconciliation respects other databases’ ownership. Shared destination checks reject differing payloads at the same path; identical hashes and sizes are compatible for future validated deduplication. Arcade Systems Complete combines the approved system presentations.
 
-The existing three modules keep their permanent database IDs and artifact URLs during consolidation. Downloader installs navigation at the new destination under the same database IDs. Its normal deletion policy removes obsolete tracked MRAs and empty folders when `allow_delete` permits all deletions (the inspected Downloader default). A policy restricted to old cores or no deletions can leave old navigation copies; DownloaderPLUS does not override that preference. Corrected Capcom display folders also retain the same subscriptions. Core destinations and upstream payload URLs stay unchanged; DownloaderPLUS performs no manual cleanup of other installations.
+Existing modules keep their permanent database IDs and artifact URLs during approved navigation migrations. Downloader installs navigation at the new destination under the same database IDs. Its normal deletion policy removes obsolete tracked MRAs and empty folders when `allow_delete` permits all deletions (the inspected Downloader default). A policy restricted to old cores or no deletions can leave old navigation copies; DownloaderPLUS does not override that preference. Corrected Capcom display folders also retain the same subscriptions. Core destinations and upstream payload URLs stay unchanged; DownloaderPLUS performs no manual cleanup of other installations.
 
 See [alternatives audit](alternatives-audit.md) for current counts, hierarchy verification, and authoritative MeatCores selection. The earlier [repository inspection](repository-modules.md) records the initial three-module snapshots.
 
 CPS1 and CPS1.5 use Coin-Op Collection and preserve its authorization requirements, filter configuration and tags. They include their required game-specific RBFs under `_Arcade/cores/` and remain in separate hardware folders. Their current individual defaults exclude the selected inventory. Complete retains its existing user-controlled filter; record downloads do not imply playable or authorized games. The CPS Changer variant remains available through normal JTCORES rather than the Coin-Op CPS1.5 view. See the [current CPS migration report](cps-dash-migration.md). CPS2 and CPS3 continue to include their original required JTCORES cores. See the [historical CPS inspection](cps-inspection.md). ST-V includes its required original official MiSTer core record. Its alternatives use selective extraction from the unchanged official archive, installing only ST-V members. See [ST-V inspection](stv-inspection.md).
 
-System 16 combines the authoritative 16 and 16B classifications in one navigation folder. System 18 stays independent. TECHNOSOFT follows the `hyprduel` hardware family, including Magical Error through its classification. These seven modules include no core records; keep their normal JTCORES or official MiSTer installation enabled. System C-2 is not enabled because the current official database has no confirmed authoritative selector. See [batch inspection](next-batch-inspection.md).
+System 16 combines the authoritative 16 and 16B classifications in one navigation folder. System 18 stays independent. TECHNOSOFT follows the `hyprduel` hardware family, including Magical Error through its classification. These modules include their declared required original RBFs at `_Arcade/cores/`; the corresponding upstream subscription is optional for core installation. System C-2 is not enabled because the current official database has no confirmed authoritative selector. See [batch inspection](next-batch-inspection.md).
 
-TAITO F2 follows the official `arcadetaitof2` classification, preserving complete alternatives and upstream payload sources. Keep the normal official installation enabled for its core. Credit belongs to the [Taito F2 MiSTer project](https://github.com/MiSTer-devel/Arcade-TaitoF2_MiSTer) and its contributors. See [TAITO F2 inspection](taito-f2-inspection.md).
+TAITO F2 follows the official `arcadetaitof2` classification, preserving complete alternatives and upstream payload sources. The required original core record is included at `_Arcade/cores/`. Credit belongs to the [Taito F2 MiSTer project](https://github.com/MiSTer-devel/Arcade-TaitoF2_MiSTer) and its contributors. See [TAITO F2 inspection](taito-f2-inspection.md).
 
 ### Optional PGM presentation
 
@@ -179,7 +200,7 @@ Ray Crisis and Space Invaders Anniversary remain separate historical-master revi
 
 ## Atari System 1/2 and Sega X-Board
 
-These optional views select the [official MiSTer main distribution](https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/main/db.json.zip). Keep the normal official subscription enabled; it supplies their cores under `_Arcade/cores/`. DownloaderPLUS adds MRAs and the official recursive alternatives without changing filenames, payloads, tags, source URLs or archive member paths.
+These optional views select the [official MiSTer main distribution](https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/main/db.json.zip). Their required original core records are included at `_Arcade/cores/`; the normal official subscription is optional for these dependencies. DownloaderPLUS adds MRAs and the official recursive alternatives without changing filenames, payloads, tags, source URLs or archive member paths.
 
 | Module | Internal selection tag | Navigation destination | Artifact |
 |---|---|---|---|
@@ -200,11 +221,11 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/sega-xboard/sega-xboard.json.zip
 ```
 
-The internal database classification is distinct from the public filter name and dated RBF filename. These views use the existing complete-inventory filter policy and selective official alternatives archive. They do not distribute cores, ROMs or BIOS files, or change existing ownership and Reserve entries.
+The internal database classification is distinct from the public filter name and dated RBF filename. These views use the existing complete-inventory filter policy and selective official alternatives archive. They include their required original RBF records, but no ROMs or BIOS files. Existing unrelated ownership and Reserve entries remain unchanged.
 
 ## TAITO F3
 
-[Meathax / MeatCores](https://github.com/meathax/meatcores) supplies TAITO F3 MRAs and regional alternatives. The individual module installs to `_Arcade/_Arcade Systems/_TAITO F3/` and is included in Complete. Keep MeatCores enabled for the upstream-owned core in `_Arcade/cores/`.
+[Meathax / MeatCores](https://github.com/meathax/meatcores) supplies TAITO F3 MRAs and regional alternatives. The individual module installs to `_Arcade/_Arcade Systems/_TAITO F3/` and is included in Complete. The required original MeatCores RBF record is included in the hardware module and Complete at `_Arcade/cores/`. STG views still rely on their separate upstream core installation.
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/taito-f3]
@@ -215,18 +236,18 @@ See [F3 inventory and verification](taito-f3-inspection.md).
 
 ## NAMCO SYSTEM 12
 
-Uses [XelaNotPu’s database](https://github.com/XelaNotPu/XelaNotPu_MiSTer_DB): 28 primary MRAs and 26 alternatives at `_Arcade/_Arcade Systems/_NAMCO SYSTEM 12/`. The original `_alternatives/` game-family hierarchy and download URLs are preserved. Keep the normal upstream installation enabled for `Arcade-XNSYSTEM12_20261014.rbf` in `_Arcade/cores/`. DownloaderPLUS adds no core ownership.
+Uses [XelaNotPu’s database](https://github.com/XelaNotPu/XelaNotPu_MiSTer_DB): 28 primary MRAs and 26 alternatives at `_Arcade/_Arcade Systems/_NAMCO SYSTEM 12/`. The original `_alternatives/` game-family hierarchy and download URLs are preserved. The required original System 12 RBF is included at `_Arcade/cores/`; a separate XelaNotPu subscription is optional for that core.
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system12]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-system12/namco-system12.json.zip
 ```
 
-Complete includes this module. Reserve no longer owns the System 12 guidance file. The other three promoted Namco systems have independent Managed modules at their existing destinations. System 11 retains its repository source. Capcom ZN-1/ZN-2 and Taito FX1B use the official database with upstream core ownership, as described in the ZN-family section below.
+Complete includes this module. Reserve no longer owns the System 12 guidance file. The other three promoted Namco systems have independent Managed modules at their existing destinations. System 11 retains its repository source. Capcom ZN-1/ZN-2 and Taito FX1B use the official database with their original required core records included, as described in the ZN-family section below.
 
 ## NAMCO SYSTEM 21, SYSTEM 22 and SUPER SYSTEM 22
 
-These use the same approved XelaNotPu database and normal Complete integration. System 21 contains both its C67 and Winning Run implementations. Their standard-location cores remain upstream-owned. Original pause-credit image data stays inside the unmodified source MRAs.
+These use the same approved XelaNotPu database and normal Complete integration. System 21 contains both its C67 and Winning Run implementations. Their required original cores are included at `_Arcade/cores/`; developer source authority remains XelaNotPu. Original pause-credit image data stays inside the unmodified source MRAs.
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system21]
@@ -273,7 +294,7 @@ Individual subscription commands are in the [README](../README.md#individual-arc
 
 ## Required core installation
 
-Complete and individual Managed subscriptions declare the original downloadable cores their MRAs need. Files stay under `_Arcade/cores/` and download directly from the source authority. Identical hash/size/URL records can be shared across subscriptions; conflicting records stop validation. No core is mirrored, renamed or rebuilt. STG and G-NET policies remain unchanged. See the [dependency inventory and reconciliation results](managed-core-dependencies.md).
+Complete and individual Managed subscriptions declare the original downloadable cores their MRAs need. Files stay under `_Arcade/cores/` and download directly from the source authority. Identical hash/size/URL records can be shared across subscriptions; conflicting records stop validation. Core bytes are neither mirrored nor rebuilt. Approved Model 1/2B/2C destination filenames follow their documented upstream installation rules. STG and G-NET policies remain unchanged. See the [current source and core records](available-modules.md#source-and-core-records).
 
 ## Sega Model 2B and Model 2C
 

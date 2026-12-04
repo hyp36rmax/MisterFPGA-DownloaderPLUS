@@ -1,5 +1,8 @@
 # TAITO F2 inspection
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: September 30, 2026. Scope: the original F2 classification and alternatives inspection. Since then, the current F2 module includes its required original core. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](../modules/taito-f2/README.md).
+
 Inspected September 30, 2026 against the current [official MiSTer database](https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/main/db.json.zip). The official distribution is authoritative; the [Taito F2 MiSTer project](https://github.com/MiSTer-devel/Arcade-TaitoF2_MiSTer) is credited for its work and contributors, not used to reconstruct installation content.
 
 | Module | Authority | Live selector | Primary MRAs | Alternative MRAs | Alternative folders | Included cores |

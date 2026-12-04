@@ -1,5 +1,8 @@
 # XelaNotPu Namco source review
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: November 12, 2026. Scope: the Namco database and inline-payload review. Since then, System 12/21/22 and Super System 22 are Managed with required original cores; System 11 retains its repository source. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](arcade-systems.md#namco-system-12).
+
 Historical source review. The current core repair includes original required core records in the Managed subscriptions and refreshes current source snapshots. See the [current core dependency report](managed-core-dependencies.md) for installation, filter and ownership behavior. The findings below describe the inspected historical snapshot.
 
 ## VERIFIED source snapshot

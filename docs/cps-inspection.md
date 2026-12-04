@@ -1,5 +1,8 @@
 # JTCORES CPS inspection
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: September 30, 2026. Scope: the original four JTCORES CPS selectors. Since then, CPS1 and CPS1.5 use Coin-Op; CPS2/CPS3 retain JTCORES and include their cores. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](cps-dash-migration.md).
+
 Historical inspection. CPS1 and CPS1.5 now use the December Coin-Op release. See the [current CPS source and cleanup report](cps-dash-migration.md); the original findings below remain historical evidence.
 
 Inspected on 2026-09-30 using the live [Jotego JTCORES database](https://raw.githubusercontent.com/jotego/jtcores_mister/main/jtbindb.json.zip), supplied by [jotego/jtcores_mister](https://github.com/jotego/jtcores_mister). Credit belongs to Jotego and the upstream contributors; this project is independent.

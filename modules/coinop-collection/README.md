@@ -41,7 +41,7 @@ The upstream root `db_url` remains unchanged as provenance. Downloader fetches t
 
 ### Installation history and runtime requirements
 
-**Keep the normal Coin-Op database enabled.** Both installations are intentional:
+**The normal Coin-Op database may remain enabled for its original navigation.** Both views can coexist:
 
 ```text
 _Arcade/
@@ -50,7 +50,7 @@ _Arcade/
     └── <mirrored Coin-Op content>
 ```
 
-After this repository is available on `main`, manually add this independent section to your Downloader configuration:
+Add this independent section to your Downloader configuration:
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/coinop-collection]

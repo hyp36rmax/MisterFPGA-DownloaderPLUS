@@ -1,5 +1,8 @@
 # Official MiSTer SEGA ST-V inspection
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: September 30, 2026. Scope: the original official ST-V selective-archive selection. Since then, the current ST-V module also includes its required original core. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](../modules/sega-stv/README.md).
+
 Inspected on 2026-09-30. Authoritative source: [MiSTer-devel/Distribution_MiSTer](https://github.com/MiSTer-devel/Distribution_MiSTer), [current Downloader database](https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/main/db.json.zip). Credit belongs to MiSTer-devel and upstream developers. The retired updater investigation is [superseded historical evidence](stv-retired-updater-inspection.md).
 
 The live database uses version 1, ID `distribution_mister`, and a single ZIP member `db.json`. Root fields are `archives`, `base_files_url`, `db_id`, `db_url`, `files`, `folders`, `linux`, `tag_dictionary`, `timestamp`, and `v`. It contains 1,603 direct files, 326 folders and 21 archive descriptors. No default filter is present. File metadata includes hashes, sizes, tags, core tangles, storage markers and, on unrelated system files, installation flags. Folder records contain tags and optional storage markers. Those unrelated system, Linux and archive records are not included in the ST-V artifact.

@@ -1,5 +1,8 @@
 # MeatCores source inspection
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: September 30, 2026. Scope: the original System 32/System 32 Multi database inspection. Since then, MeatCores also supplies the approved SSV/F3 modules, and current Managed hardware views include declared cores. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](arcade-systems.md).
+
 Inspected September 30, 2026 from the authoritative [database](https://raw.githubusercontent.com/meathax/meatcores/db/db.json.zip). Both Sega modules use this database; its MRA fixes and core selection supersede separate release-tree inventories.
 
 The snapshot has format version `1`, database ID `meathax/meatcores`, timestamp `1790772007`, 166 file records, 25 folder records, and 37 tag dictionary entries. SHA-256 of the unmodified ZIP: `073585231f3e77034a9f1dc861ce873fe41a1fc758b9defc387554c8ad576b4e`.

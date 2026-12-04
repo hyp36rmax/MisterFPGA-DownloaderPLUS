@@ -2,4 +2,4 @@
 
 See [Arcade Systems](../../docs/arcade-systems.md) for installation, source and core requirements.
 
-NAMCO SYSTEM 21, NAMCO SYSTEM 22 and NAMCO SUPER SYSTEM 22 are guidance-only Reserve folders for the XelaNotPu projects. Each `_READ ME.txt` retains the relevant developer reference and states that no approved automatic download source exists. These folders are included in Reserve and Complete; they install no cores, MRAs, ROMs or BIOS files.
+Installs guidance only for CAVE 68000, CAVE CV1000, KANEKO SUPER NOVA SYSTEM, PGM2 (EZIO) and TECHNOS16. No MRAs, cores, ROMs or BIOS files are installed. Midway T/Y/Z-Unit guidance uses its own subscriptions or Complete. NAMCO SYSTEM 12/21/22 and SUPER SYSTEM 22 are Managed modules, not Reserve folders.

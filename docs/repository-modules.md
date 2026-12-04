@@ -1,5 +1,8 @@
 # Repository module inspection and software verification
 
+<!-- documentation: historical -->
+> Historical report. Original inspection: September 30, 2026. Scope: the initial repository adapters and appended source reviews. Since then, most reviewed ZN systems migrated to database selection; current core claims come from published manifests. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](arcade-systems.md#source-authorities-and-individual-subscriptions).
+
 Historical repository inspection follows. Current Capcom ZN-1/ZN-2 and Taito FX1B source and core ownership are documented in the [unified ZN review](sony-zn-unified-integration.md).
 
 This document records the initial three-module inspection. Current Arcade Systems consolidation and recursive alternatives verification are documented in [the alternatives audit](alternatives-audit.md). Current navigation destinations use `_Arcade/_Arcade Systems/_<SYSTEM>/`; the permanent IDs and artifact names remain unchanged.
