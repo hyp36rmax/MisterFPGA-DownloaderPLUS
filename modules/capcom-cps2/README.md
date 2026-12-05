@@ -1,11 +1,16 @@
 # CAPCOM CPS2
 
-This subscription includes its required downloadable RBF records at `_Arcade/cores/`, using the original developer URLs, filenames and payloads. A separate upstream subscription is optional for these dependencies. Required ROMs, BIOS, keys and media remain user-supplied. See the [core dependency audit](../../docs/managed-core-dependencies.md).
+This module selects Coin-Op Collection's verified CP System II release into `_Arcade/_Arcade Systems/_CAPCOM CPS2/`. It includes the original required cores under `_Arcade/cores/`. MRA contents, recursive alternatives, filenames, source URLs, hashes, sizes, tags and tangles are preserved. Credit belongs to Coin-Op and the original developers.
 
-Authoritative source: [Jotego JTCORES](https://github.com/jotego/jtcores_mister), classified through its current Downloader tag dictionary. Credit belongs to Jotego and upstream contributors.
+The individual database preserves Coin-Op's source filters and account/device authorization. Indexed records are excluded by the original default; supported filters do not provide keys or bypass licensing. Users supply the required ROMs and `coinopkey.zip` / `coinop.key`. Complete retains its existing user-controlled filter.
 
-This module installs selected MRAs and recursive alternatives in `_Arcade/_Arcade Systems/_CAPCOM CPS2/`. MRA contents, hashes, sizes, tags, filters and effective payload sources remain unchanged. Users supply their own ROM sets.
+Artifact: `capcom-cps2.json.zip`. Permanent ID: `hyp36rmax/MisterFPGA-DownloaderPLUS/capcom-cps2`. The existing Coin-Op family selector and Complete registry handle updates; no new downloader mechanism is introduced.
 
-Artifact: `capcom-cps2.json.zip`. Permanent ID: `hyp36rmax/MisterFPGA-DownloaderPLUS/capcom-cps2`. Independent scheduled and manual updates use the shared database-selection engine.
+```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/capcom-cps2]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/capcom-cps2/capcom-cps2.json.zip
+```
 
-See [inspection](../../docs/cps-inspection.md) and the root README for configuration.
+The [migration report](../../docs/cps2-migration.md) records the verified inventory, exact JTCORES comparison, supported filter configuration and normal tracked-file retirement. Unique JTCORES variants remain available through the independent JTCORES subscription. Do not remove that subscription if you want those versions. No mixed-authority files enter this module.
+
+Physical MiSTer installation, authorization and gameplay UAT remain outstanding. See the [current catalog](../../docs/available-modules.md) and [historical JTCORES inspection](../../docs/cps-inspection.md).

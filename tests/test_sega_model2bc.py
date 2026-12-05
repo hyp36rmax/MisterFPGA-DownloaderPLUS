@@ -114,6 +114,7 @@ class Model2BCIntegrationTests(unittest.TestCase):
         migration=ROOT/'tests/fixtures/coinop-cps15-2026-12-02'
         for name in ('capcom-cps1','capcom-cps15'):
             conventional[name]=unpack((migration/('previous-'+name.removeprefix('capcom-')+'.json.zip')).read_bytes())
+        conventional['capcom-cps2']=unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/previous-capcom-cps2.json.zip').read_bytes())
         legacy,_=merge_complete(load_module('arcade-systems-complete')[0],conventional,self.manifest['registry_snapshot'])
         before=expanded_inventory(self.before);after=expanded_inventory(legacy)
         new={p:r for name in EXPECTED for p,r in verify_one(name,verbose=False)[0]['files'].items()}

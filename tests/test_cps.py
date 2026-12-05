@@ -11,7 +11,7 @@ from tools.common.database import ValidationError, package, unpack
 from tools.common.engine import ROOT, load_module, transform, validate_output
 from tools.common.selection import select_database, verify_payloads
 
-MODULES = ('capcom-cps2', 'capcom-cps3')
+MODULES = ('capcom-cps3',)
 FIXTURE = ROOT/'tests/fixtures/jtcores-2026-09-30.db.json.zip'
 
 
@@ -81,13 +81,13 @@ class CpsTests(unittest.TestCase):
     def test_reference_verification_against_authoritative_inventory(self):
         import hashlib
         config,policy=load_module(MODULES[0]);d=self.source();source=select_database(d,config,policy)
-        path=next(iter(source['files']));payload=b'<misterromdescription><rbf>jtcps2</rbf><rom zip="user-supplied.zip"/></misterromdescription>'
+        path=next(iter(source['files']));payload=b'<misterromdescription><rbf>jtcps3</rbf><rom zip="user-supplied.zip"/></misterromdescription>'
         source['files']={path:{**source['files'][path],'hash':hashlib.md5(payload).hexdigest(),'size':len(payload)}}
         seen=[]
         def fetcher(url):seen.append(url);return payload
         verify_payloads(source,fetcher=fetcher,core_database=d,config=config)
         self.assertEqual(len(seen),1);self.assertFalse(any(url.endswith('.rbf') for url in seen))
-        d['files']={p:r for p,r in d['files'].items() if not p.endswith('jtcps2.rbf')}
+        d['files']={p:r for p,r in d['files'].items() if not p.endswith('jtcps3.rbf')}
         with self.assertRaises(ValidationError):verify_payloads(source,fetcher=fetcher,core_database=d,config=config)
 
     def test_malformed_selected_paths_and_collisions_rejected(self):

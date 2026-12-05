@@ -23,7 +23,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | BANPRESTO BP964-BP965 | kuzearcade/kuzecores database selection | `_Arcade/_Arcade Systems/_BANPRESTO BP964-BP965/` | `banpresto-bp964-bp965.json.zip` |
 | CAPCOM CPS1 | Coin-Op database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS1/` | `capcom-cps1.json.zip` |
 | CAPCOM CPS1.5 | Coin-Op database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS1.5/` | `capcom-cps15.json.zip` |
-| CAPCOM CPS2 | JTCORES database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS2/` | `capcom-cps2.json.zip` |
+| CAPCOM CPS2 | Coin-Op database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS2/` | `capcom-cps2.json.zip` |
 | CAPCOM CPS3 | JTCORES database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS3/` | `capcom-cps3.json.zip` |
 | CAPCOM ZN-1 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_CAPCOM ZN-1/` | `capcom-zn1.json.zip` |
 | CAPCOM ZN-2 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_CAPCOM ZN-2/` | `capcom-zn2.json.zip` |
@@ -103,9 +103,9 @@ Current published records, including selective archive members. These are file i
 | Complete record | Count |
 |---|---:|
 | Primary MRAs | 699 |
-| Alternative MRAs | 1371 |
-| RBF records | 145 |
-| Unique file destinations | 2270 |
+| Alternative MRAs | 1318 |
+| RBF records | 185 |
+| Unique file destinations | 2257 |
 
 ## Source and core records
 
@@ -119,7 +119,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `arcade-stg-complete` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-tate` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-yoko` | `Multiple approved sources` | Collection | 0 |
-| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 145 |
+| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 185 |
 | `arcade-systems-reserve` | `DownloaderPLUS` | Reserve | 0 |
 | `atari-system1` | `distribution_mister` | Managed | 1 |
 | `atari-system2` | `distribution_mister` | Managed | 1 |
@@ -127,11 +127,11 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `banpresto-bp964-bp965` | `kuzearcade/kuzecores` | Managed | 1 |
 | `capcom-cps1` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 27 |
 | `capcom-cps15` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 5 |
-| `capcom-cps2` | `jtcores` | Managed | 1 |
+| `capcom-cps2` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 41 |
 | `capcom-cps3` | `jtcores` | Managed | 1 |
 | `capcom-zn1` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `capcom-zn2` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
-| `coinop-collection` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 88 |
+| `coinop-collection` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 129 |
 | `coinop-data-east-deco-16` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 16 |
 | `coinop-data-east-deco-32` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
 | `coinop-data-east-deco-8` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 2 |

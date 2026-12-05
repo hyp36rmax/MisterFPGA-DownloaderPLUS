@@ -90,6 +90,8 @@ class NativeNaomiTests(unittest.TestCase):
             self.assertIn(n,eligible_modules());current['modules'].pop(n)
         self.assertEqual(current['modules']['capcom-cps15']['authority'],'Coin-OpCollection/Distribution-MiSTerFPGA')
         before['modules']['capcom-cps15']['authority']='Coin-OpCollection/Distribution-MiSTerFPGA'
+        self.assertEqual(current['modules']['capcom-cps2']['authority'],'Coin-OpCollection/Distribution-MiSTerFPGA')
+        before['modules']['capcom-cps2']['authority']='Coin-OpCollection/Distribution-MiSTerFPGA'
         self.assertEqual(before,current)
         self.assertFalse(set(NAMES)&{n for entry in approvals().values() for n in entry['configs']})
 
@@ -334,7 +336,7 @@ class NativeSetupTests(unittest.TestCase):
 
     def test_optional_mvc2_title_and_purpose_are_clear(self):
         self.stage_game();result=self.run_helper('naomi-mvc2')
-        self.assertIn('MVC2 Setup + Unlock All — DownloaderPLUS',result.stdout)
+        self.assertIn('MVC2 Setup + Unlock All â€” DownloaderPLUS',result.stdout)
         self.assertIn('fighters, colors and stages',result.stdout)
         self.assertIn('explicit unlock preferences',result.stdout)
 

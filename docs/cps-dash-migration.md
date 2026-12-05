@@ -1,5 +1,7 @@
 # Coin-Op CPS1 and CPS Dash migration
 
+> Current status: CPS2 now uses Coin-Op Collection; CPS3 remains with JTCORES. See the [CPS2 migration report](cps2-migration.md). The original findings below are retained as historical evidence.
+
 ## Verified source
 
 Inspected December 3, 2026. Official database branch revision: `c6f7befde98ef18ce3b6a465b42c793260830964`. The database points to release revision `e10bc9a87b818bcc36424287827dd79f3c008808`. The branch-pinned and live database ZIPs were byte-identical during inspection.
