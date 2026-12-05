@@ -336,7 +336,7 @@ class NativeSetupTests(unittest.TestCase):
 
     def test_optional_mvc2_title_and_purpose_are_clear(self):
         self.stage_game();result=self.run_helper('naomi-mvc2')
-        self.assertIn('MVC2 Setup + Unlock All â€” DownloaderPLUS',result.stdout)
+        self.assertIn('MVC2 Setup + Unlock All — DownloaderPLUS',result.stdout)
         self.assertIn('fighters, colors and stages',result.stdout)
         self.assertIn('explicit unlock preferences',result.stdout)
 
