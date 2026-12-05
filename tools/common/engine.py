@@ -69,7 +69,7 @@ def load_module(name, root=ROOT):
         if set(config)!=fields or config["name"]!=name or config["derived_db_id"]!="hyp36rmax/MisterFPGA-DownloaderPLUS/"+name:
             raise ValidationError("Invalid Arcade Systems configuration")
         if mode=="coinop-family":
-            if name in {"capcom-cps1","capcom-cps15"} and config.get("preserve_source_filter") is not True:
+            if name in {"capcom-cps1","capcom-cps15","capcom-cps2"} and config.get("preserve_source_filter") is not True:
                 raise ValidationError("Licensed CPS modules require source filter preservation")
             from tools.common.coinop_families import AUTHORITY, families
             if config.get('include_required_cores'):

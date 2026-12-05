@@ -35,7 +35,8 @@ class CoinOpCollectionRefreshTests(unittest.TestCase):
         cls.raw = (SOURCE/'coinop-db.json.zip').read_bytes()
         cls.source = unpack(cls.raw)
         cls.previous = unpack((FIXTURE/'previous.json.zip').read_bytes())
-        cls.current = unpack((ROOT/'dist/coinop-collection/coinop-collection.json.zip').read_bytes())
+        # Preserve the December 2 historical contract independently of later releases.
+        cls.current = unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/previous-coinop-collection.json.zip').read_bytes())
         cls.config, cls.policy = load_module('coinop-collection')
         cls.refs = json.loads((SOURCE/'references.json').read_bytes())
         cls.delta = json.loads((FIXTURE/'comparison.json').read_bytes())
@@ -175,7 +176,7 @@ class CoinOpCollectionRefreshTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertTrue(build('coinop-collection',output_root=tmp,source_cache=cache)['changed'])
             target=Path(tmp)/'coinop-collection.json.zip'
-            self.assertEqual(target.read_bytes(),(ROOT/'dist/coinop-collection/coinop-collection.json.zip').read_bytes())
+            self.assertEqual(target.read_bytes(),package(self.current))
             self.assertFalse(build('coinop-collection',output_root=tmp,source_cache=cache)['changed'])
             self.assertEqual(transform(self.current,self.config,self.policy),self.current)
             last=target.read_bytes()

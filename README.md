@@ -89,7 +89,7 @@ Managed systems use approved upstream sources to download and organize supported
 
 Managed arcade MRA modules include their declared required RBF records at `_Arcade/cores/`. Downloads come from the original developers. Native NAOMI games use the official Pinedra installation instead; STG collections own no cores. See [current source and core records](docs/available-modules.md#source-and-core-records).
 
-CPS1 and CPS1.5 / CPS Dash use Coin-Op Collection; CPS2 and CPS3 use JTCORES. Coin-Op filters and account/device authorization remain in effect. The individual CPS1/CPS1.5 defaults exclude their selected inventory; Complete retains its existing user-controlled filter. See the [CPS source report](docs/cps-dash-migration.md).
+CPS1, CPS1.5 / CPS Dash and CPS2 use Coin-Op Collection; CPS3 uses JTCORES. Coin-Op filters and account/device authorization remain in effect. The individual defaults exclude their selected inventory; Complete retains its existing user-controlled filter. See the [CPS2 migration report](docs/cps2-migration.md).
 
 ### Reserve Folders
 
@@ -310,7 +310,7 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 
 ### CAPCOM
 
-CPS1 uses Coin-Op’s licensed implementation and includes its original core records. Follow Coin-Op’s account/device authorization requirements. CPS1.5, CPS2 and CPS3 continue using JTCORES.
+CPS1, CPS1.5 and CPS2 use Coin-Op’s licensed implementations and include their original core records. Follow Coin-Op’s account/device authorization requirements. CPS3 uses JTCORES. See the [CPS2 migration and retained JTCORES variants](docs/cps2-migration.md).
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/capcom-cps1]

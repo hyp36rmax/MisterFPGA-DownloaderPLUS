@@ -68,3 +68,7 @@ Software verification is automated. Actual navigation and game launching on MiST
 ## December source refresh
 
 The dedicated subscription now uses Coin-Op's verified December 2 CP System release. Its original navigation and filters remain intact. Records present in the index may be excluded by your filter; developer authorization and user-supplied keys still apply. See the [source comparison, supported filter configuration and upgrade checks](../../docs/coinop-collection-december-refresh.md). Physical MiSTer acceptance remains outstanding.
+
+## CP System II source refresh
+
+The dedicated view also includes Coin-Op's December 4 CP System II release in its original navigation hierarchy. It does not add a `_CAPCOM CPS2` subfolder. Required cores stay under `_Arcade/cores/`; upstream filters and authorization remain unchanged. See the [CPS2 source, inventory and upgrade report](../../docs/cps2-migration.md).

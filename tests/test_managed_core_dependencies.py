@@ -39,6 +39,9 @@ class ManagedCoreDependencyTests(unittest.TestCase):
         proof=unpack((migration/'mra-evidence.json.zip').read_bytes())
         for path,e in proof.items():
             raw=mra_bytes(e);cls.references[hashlib.md5(raw).hexdigest()]={'reference':mra_reference(raw,path),'size':len(raw)}
+        current_evidence=unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/coinop-mra-evidence.json.zip').read_bytes())
+        for path,e in current_evidence.items():
+            raw=mra_bytes(e);cls.references[hashlib.md5(raw).hexdigest()]={'reference':mra_reference(raw,path),'size':len(raw)}
         cls.databases = {n: unpack((ROOT/'dist'/n/(n+'.json.zip')).read_bytes()) for n in cls.before}
         cls.complete = unpack((ROOT/'dist/arcade-systems-complete/arcade-systems-complete.json.zip').read_bytes())
         cls.official = unpack((ROOT/'tests/fixtures/xelanotpu-zn-2026-11-24/db.json.zip').read_bytes())
@@ -68,12 +71,12 @@ class ManagedCoreDependencyTests(unittest.TestCase):
         self.assertEqual(len(self.databases),73)
         for name, database in self.databases.items():
             with self.subTest(module=name): self.check_dependencies(database)
-        self.assertEqual(len(self.check_dependencies(self.complete)),145)
+        self.assertEqual(len(self.check_dependencies(self.complete)),185)
         inventory=expanded_inventory(self.complete)
         self.assertEqual(sum(is_mra(p) and not any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),699)
-        self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1371)
+        self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1318)
         native={p for n in ('pinedra-gpu','naomi-mvc2','naomi-cvs2') for p in expanded_inventory(verify_one(n,verbose=False)[0])['files']}
-        self.assertEqual(len(set(inventory['files'])-native),2223)
+        self.assertEqual(len(set(inventory['files'])-native),2210)
         self.assertTrue(native<=set(inventory['files']))
 
     def test_multiple_individuals_complete_and_official_subscription_can_share(self):
@@ -99,14 +102,18 @@ class ManagedCoreDependencyTests(unittest.TestCase):
         for name,database in self.databases.items():
             for path,record in database['files'].items():
                 if not path.endswith('.rbf'): continue
-                proof=evidence[path]
-                if name=='coinop-collection':
-                    source=unpack((ROOT/'tests/fixtures/coinop-cps15-2026-12-02/coinop-db.json.zip').read_bytes())
+                proof=evidence.get(path)
+                if name in {'coinop-collection','capcom-cps2'}:
+                    source=unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/coinop-db.json.zip').read_bytes())
                     proof=dict(source['files'][path],url=source['files'][path].get('url',source['base_files_url']+quote(path)))
                 self.assertEqual((record['hash'],record['size']),(proof['hash'],proof['size']))
                 self.assertEqual(record.get('url',database.get('base_files_url','')+quote(path)),proof['url'])
             for oldpath in self.before[name]['before_cores']:
                 if oldpath not in database['files']:
+                    if name=='capcom-cps2':
+                        self.assertEqual(oldpath,'_Arcade/cores/jtcps2.rbf')
+                        self.assertEqual(sum(p.endswith('.rbf') for p in database['files']),41)
+                        continue
                     if name=='capcom-cps15':
                         self.assertEqual(oldpath,'_Arcade/cores/jtcps15.rbf')
                         self.assertEqual({p.rsplit('/',1)[-1].rsplit('_2026',1)[0] for p in database['files'] if p.endswith('.rbf')},{'dino_mister','mbombrd_mister','slammast_mister','punisher_mister','wof_mister'})
@@ -125,8 +132,12 @@ class ManagedCoreDependencyTests(unittest.TestCase):
                 terms={source['tag_dictionary'][t] for t in load_module(name)[0]['core_policy']['identities'] for t in ['arcade'+t.replace('_','')]}
                 expected={'_Arcade/_Arcade Systems/_CAPCOM CPS1.5/'+p[len('_Arcade/'):] for p,r in source['files'].items() if is_mra(p) and terms.intersection(r['tags'])}
                 self.assertEqual(paths,expected)
+            elif name=='capcom-cps2':
+                provenance=json.loads((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/provenance.json').read_bytes())
+                expected={'_Arcade/_Arcade Systems/_CAPCOM CPS2/'+p[len('_Arcade/'):] for p in provenance['cps2_mra_paths']}
+                self.assertEqual(paths,expected)
             elif name=='coinop-collection':
-                source=unpack((ROOT/'tests/fixtures/coinop-cps15-2026-12-02/coinop-db.json.zip').read_bytes())
+                source=unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/coinop-db.json.zip').read_bytes())
                 expected={'_Arcade/_Coin-Op Collection/'+p[len('_Arcade/'):] for p in source['files'] if is_mra(p)}
                 self.assertEqual(paths,expected)
             else:self.assertEqual(paths,set(self.before[name]['references']),name)

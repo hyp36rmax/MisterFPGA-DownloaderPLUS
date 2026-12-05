@@ -1,5 +1,7 @@
 # JTCORES CPS inspection
 
+> Current status: CPS2 now uses Coin-Op Collection; CPS3 remains with JTCORES. See the [CPS2 migration report](cps2-migration.md). The original findings below are retained as historical evidence.
+
 <!-- documentation: historical -->
 > Historical report. Original inspection: September 30, 2026. Scope: the original four JTCORES CPS selectors. Since then, CPS1 and CPS1.5 use Coin-Op; CPS2/CPS3 retain JTCORES and include their cores. Counts, revisions and conclusions below remain evidence from that inspection, not current installation instructions. See [current guidance](cps-dash-migration.md).
 

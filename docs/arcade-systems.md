@@ -10,14 +10,15 @@ The standalone `coinop-collection` subscription installs its published Coin-Op p
 
 Individual Coin-Op hardware-family modules install to their own `_Arcade/_Arcade Systems/_<SYSTEM>/` folders and are included in Complete. They preserve the source authority, metadata and original download URLs. Each manifest records its approved source snapshot; the standalone view and hardware modules need not be pinned to the same revision.
 
-### CAPCOM CPS1 and CPS1.5 / CPS Dash
+### CAPCOM CPS1, CPS1.5 / CPS Dash and CPS2
 
 | Module | Authority | Primaries | Alternatives | Cores |
 |---|---|---:|---:|---:|
 | `capcom-cps1` | Coin-Op Collection | 27 | 111 | 27 |
 | `capcom-cps15` | Coin-Op Collection | 5 | 13 | 5 |
+| `capcom-cps2` | Coin-Op Collection | 40 | 227 | 41 |
 
-These are separate hardware folders and subscriptions. Both preserve Coin-Op's beta-classified records, original source filters and `coinopkey.zip` / `coinop.key` dependencies. Their individual defaults exclude the selected inventory. Complete retains its existing user-controlled `[MiSTer]` default; downloading records does not grant account/device authorization or establish playable compatibility. DownloaderPLUS supplies no keys or access bypass. The distinct CPS Changer variant remains available through normal JTCORES and is excluded from the Coin-Op CPS1.5 view. CPS2 and CPS3 remain JTCORES modules. See the [CPS source and migration report](cps-dash-migration.md).
+These are separate hardware folders and subscriptions. All three preserve Coin-Op's beta-classified records, original source filters and `coinopkey.zip` / `coinop.key` dependencies. Their individual defaults exclude the selected inventory. Complete retains its existing user-controlled `[MiSTer]` default; downloading records does not grant account/device authorization or establish playable compatibility. DownloaderPLUS supplies no keys or access bypass. The distinct CPS Changer variant remains available through normal JTCORES and is excluded from the Coin-Op CPS1.5 view. CPS3 remains with JTCORES. CPS2's unique JTCORES variants remain available through the independent JTCORES subscription. See the [CPS2 migration report](cps2-migration.md) and [earlier CPS Dash report](cps-dash-migration.md).
 
 ### Other Coin-Op family views
 
@@ -73,7 +74,7 @@ Authoritative distributions:
 - [CAPCOM ZN-2](https://github.com/XelaNotPu/XelaNotPu_MiSTer_DB): official database selection; required original core records are included.
 - [SEIBU SPI](https://github.com/zakk4223/Arcade-SeibuSPI_MiSTer): `releases/`.
 - [Official MiSTer Distribution](https://github.com/MiSTer-devel/Distribution_MiSTer): its hardware classifications supply Atari System 1/2, Sega X-Board/System 1/ST-V, IREM M62/M72/M90/M92/M107, TECHNOSOFT, Taito Asuka/F2/System SJ and PSIKYO/PSIKYO SH2, including only their classified archive alternatives.
-- [Jotego JTCORES](https://github.com/jotego/jtcores_mister): its authoritative Downloader database supplies CPS2, CPS3 and SEGA SYSTEM 16/18 navigation modules. CPS1 and CPS1.5 use Coin-Op Collection.
+- [Jotego JTCORES](https://github.com/jotego/jtcores_mister): its authoritative Downloader database supplies CPS3 and SEGA SYSTEM 16/18 navigation modules. CPS1, CPS1.5 and CPS2 use Coin-Op Collection.
 - [Meathax MeatCores](https://github.com/meathax/meatcores): its authoritative [Downloader database](https://raw.githubusercontent.com/meathax/meatcores/db/db.json.zip) feeds SEGA SYSTEM 32, SEGA SYSTEM 32 MULTI, SSV and TAITO F3.
 
 For these modules, MRAs retain their filenames and complete relative structure beneath `_Arcade/_Arcade Systems/_<SYSTEM>/`. Upstream `_alternatives` directories are preserved recursively wherever they appear inside the distribution, including all game/region/revision subfolders. Projects without alternatives receive no artificial alternatives folder. File and folder inventories must match exactly after removing the navigation prefix. RBFs stay in `_Arcade/cores/`; no nested core directory is generated. Each MRA's core reference is checked against its authoritative core family, and MRA contents are never rewritten.
@@ -161,7 +162,7 @@ Existing modules keep their permanent database IDs and artifact URLs during appr
 
 See [alternatives audit](alternatives-audit.md) for current counts, hierarchy verification, and authoritative MeatCores selection. The earlier [repository inspection](repository-modules.md) records the initial three-module snapshots.
 
-CPS1 and CPS1.5 use Coin-Op Collection and preserve its authorization requirements, filter configuration and tags. They include their required game-specific RBFs under `_Arcade/cores/` and remain in separate hardware folders. Their current individual defaults exclude the selected inventory. Complete retains its existing user-controlled filter; record downloads do not imply playable or authorized games. The CPS Changer variant remains available through normal JTCORES rather than the Coin-Op CPS1.5 view. See the [current CPS migration report](cps-dash-migration.md). CPS2 and CPS3 continue to include their original required JTCORES cores. See the [historical CPS inspection](cps-inspection.md). ST-V includes its required original official MiSTer core record. Its alternatives use selective extraction from the unchanged official archive, installing only ST-V members. See [ST-V inspection](stv-inspection.md).
+CPS1, CPS1.5 and CPS2 use Coin-Op Collection and preserve its authorization requirements, filter configuration and tags. They include their required game-specific RBFs under `_Arcade/cores/` and remain in separate hardware folders. Their current individual defaults exclude the selected inventory. Complete retains its existing user-controlled filter; record downloads do not imply playable or authorized games. The CPS Changer variant remains available through normal JTCORES rather than the Coin-Op CPS1.5 view. See the [current CPS migration report](cps-dash-migration.md). CPS2 retains its original Coin-Op cores and access rules; see the [CPS2 migration report](cps2-migration.md). CPS3 continues to include its original required JTCORES core. See the [historical CPS inspection](cps-inspection.md). ST-V includes its required original official MiSTer core record. Its alternatives use selective extraction from the unchanged official archive, installing only ST-V members. See [ST-V inspection](stv-inspection.md).
 
 System 16 combines the authoritative 16 and 16B classifications in one navigation folder. System 18 stays independent. TECHNOSOFT follows the `hyprduel` hardware family, including Magical Error through its classification. These modules include their declared required original RBFs at `_Arcade/cores/`; the corresponding upstream subscription is optional for core installation. System C-2 is not enabled because the current official database has no confirmed authoritative selector. See [batch inspection](next-batch-inspection.md).
 

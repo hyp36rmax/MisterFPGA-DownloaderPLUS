@@ -27,7 +27,7 @@ class NavigationNamesTests(unittest.TestCase):
         with self.assertRaises(ValidationError):validate_system_navigation('_Arcade Systems')
 
     def test_loaders_and_policy_constructors_reject_bad_targets(self):
-        for name in ('capcom-cps2','namco-system11','pgm-ezio-arcade-systems'):
+        for name in ('capcom-cps3','namco-system11','pgm-ezio-arcade-systems'):
             config,policy=load_module(name);bad={**config,'target_folder':'_Arcade Systems/BAD'}
             with self.assertRaises(ValidationError):type(policy)(bad)
             raw=json.loads((ROOT/'modules'/name/'module.json').read_text())
