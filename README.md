@@ -75,6 +75,7 @@ Avoid subscribing to Arcade Systems Complete and individual modules covering the
 | Coin-Op Collection | Dedicated Coin-Op collection | No |
 | PGM (Ezio) | Standalone PGM collection | No |
 | PGM (Ezio) Arcade Systems | PGM inside Arcade Systems | Yes |
+| PGM2 (Ezio) | Preserved PGM2 collection | Yes |
 | Arcade STG (TATE) | Curated vertical arcade shoot 'em ups | No |
 | Arcade STG (YOKO) | Curated horizontal arcade shoot 'em ups | No |
 | Arcade STG (Complete) | Verified TATE and YOKO titles together | No |
@@ -119,6 +120,8 @@ _Arcade/
 │   ├── _NAMCO SYSTEM 21/
 │   ├── _NAMCO SYSTEM 22/
 │   ├── _NAMCO SUPER SYSTEM 22/
+│   ├── _PGM (EZIO)/
+│   ├── _PGM2 (EZIO)/
 │   ├── _SEGA MODEL 1/
 │   ├── _SEGA MODEL 2/
 │   ├── _SEGA MODEL 2A/
@@ -162,7 +165,7 @@ The systems below download from their maintained sources. Reserve Systems provid
 | NAMCO | SYSTEM 11, SYSTEM 12, SYSTEM 21, SYSTEM 22, SUPER SYSTEM 22 |
 | NICHIBUTSU | TERRA CRESTA, TERRA FORCE |
 | NMK | NMK16 |
-| PGM | PGM (EZIO) |
+| PGM | PGM (EZIO), PGM2 (EZIO) |
 | PSIKYO | PSIKYO, SH2 |
 | SEGA | MODEL 1, MODEL 2, MODEL 2A, MODEL 2B, MODEL 2C, NAOMI, ST-V, SYSTEM 1, SYSTEM 16, SYSTEM 18, SYSTEM 32, SYSTEM 32 MULTI, X-BOARD |
 | SEIBU | SEI-8608, SPI |
@@ -191,7 +194,6 @@ Model 2B and Model 2C include their required cores automatically. Model 2B has 2
 - MIDWAY T-UNIT
 - MIDWAY Y-UNIT
 - MIDWAY Z-UNIT
-- PGM2 (EZIO)
 - TECHNOS16
 
 NAMCO SYSTEM 12, SYSTEM 21, SYSTEM 22 and SUPER SYSTEM 22 are Managed through XelaNotPu’s database. Their required core records are included; the normal XelaNotPu installation is optional for its native view. See the [Namco source audit](docs/xelanotpu-namco-inspection.md).
@@ -454,6 +456,9 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/pgm-ezio-arcade-systems]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/pgm-ezio-arcade-systems/pgm-ezio-arcade-systems.json.zip
+
+[hyp36rmax/MisterFPGA-DownloaderPLUS/pgm2-ezio-arcade-systems]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/pgm2-ezio-arcade-systems/pgm2-ezio-arcade-systems.json.zip
 ```
 
 ### PSIKYO
@@ -649,7 +654,7 @@ Overlapping subscriptions can manage the same destinations.
 
 Coin-Op Collection, standalone PGM (Ezio), and all three Arcade STG collections remain separate subscriptions.
 
-PGM (Ezio) Arcade Systems is included in Complete.
+PGM (Ezio) Arcade Systems and PGM2 (Ezio) are included in Complete.
 
 ### Where are FPGA cores installed?
 

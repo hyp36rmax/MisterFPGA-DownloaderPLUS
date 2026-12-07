@@ -115,7 +115,10 @@ class Model2BCIntegrationTests(unittest.TestCase):
         for name in ('capcom-cps1','capcom-cps15'):
             conventional[name]=unpack((migration/('previous-'+name.removeprefix('capcom-')+'.json.zip')).read_bytes())
         conventional['capcom-cps2']=unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/previous-capcom-cps2.json.zip').read_bytes())
-        legacy,_=merge_complete(load_module('arcade-systems-complete')[0],conventional,self.manifest['registry_snapshot'])
+        pgm2=ROOT/'tests/fixtures/pgm2-ezio-2026-12-06'
+        conventional.pop('pgm2-ezio-arcade-systems')
+        conventional['arcade-systems-reserve']=unpack((pgm2/'previous-arcade-systems-reserve.json.zip').read_bytes())
+        legacy,_=merge_complete(load_module('arcade-systems-complete')[0],conventional,json.loads((pgm2/'previous-registry.json').read_bytes())['modules'])
         before=expanded_inventory(self.before);after=expanded_inventory(legacy)
         new={p:r for name in EXPECTED for p,r in verify_one(name,verbose=False)[0]['files'].items()}
         self.assertEqual(set(after['files'])-set(before['files']),set(new))

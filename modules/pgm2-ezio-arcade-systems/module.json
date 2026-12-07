@@ -1,0 +1,16 @@
+{
+  "name": "pgm2-ezio-arcade-systems",
+  "display_name": "PGM2 (Ezio)",
+  "source_mode": "repository",
+  "repository": "hyp36rmax/PGM-Mister-EZIOCHIU",
+  "ref": "main",
+  "distribution_root": "_PGM2",
+  "target_folder": "_Arcade Systems/_PGM2 (EZIO)",
+  "preserve_arcade_cores": true,
+  "allow_external_repository": false,
+  "derived_db_id": "hyp36rmax/MisterFPGA-DownloaderPLUS/pgm2-ezio-arcade-systems",
+  "policy_version": 1,
+  "core_naming": "stable-or-dated",
+  "release_assets": "ignore",
+  "collection_scope": "excluded"
+}

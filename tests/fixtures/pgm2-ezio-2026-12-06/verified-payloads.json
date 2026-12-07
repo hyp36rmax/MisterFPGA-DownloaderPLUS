@@ -1,0 +1,264 @@
+[
+  {
+    "path": "_PGM2/DoDonPachi Dai-Ou-Jou Tamashii (V201, China).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7161bcbe17388c4520d936f53dfd801339c4a1c2",
+    "size": 1701,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/DoDonPachi%20Dai-Ou-Jou%20Tamashii%20%28V201%2C%20China%29.mra",
+    "md5": "818ef2a9586ac6f7f2153dcfab329f45",
+    "sha256": "17c43d146c0e150d8d7ce40babaf4373c7c03c508612399b608bc390c7b8c2aa",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "DoDonPachi Dai-Ou-Jou Tamashii (V201, China)",
+      "setname": "ddpdojt",
+      "rbf": "PGM2",
+      "rotation": "vertical",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/Knights of Valour 2 New Legend (V302, Oversea).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3da56dc370f7100b4eb9e2524a0d1771d671939e",
+    "size": 1689,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/Knights%20of%20Valour%202%20New%20Legend%20%28V302%2C%20Oversea%29.mra",
+    "md5": "83c9d44416a7b9f2d476123f58b4fe97",
+    "sha256": "863fa392e4993724a09152f80fe2f20f9503a8954f2208d7534f26510dc73ff9",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Knights of Valour 2 New Legend (V302, Oversea)",
+      "setname": "kov2nl",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/Knights of Valour 3 (V104, China, Hong Kong, Taiwan).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "65207edd655b7ccab3e1be5b0ed6594303a9b5a7",
+    "size": 1897,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/Knights%20of%20Valour%203%20%28V104%2C%20China%2C%20Hong%20Kong%2C%20Taiwan%29.mra",
+    "md5": "435e94c9afc933e2cee5f11bec650f3a",
+    "sha256": "3cced5d75e2d90a8c4ad0a5c750610822816cc3e00d7d8ff83e0804d9f505153",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Knights of Valour 3 (V104, China, Hong Kong, Taiwan)",
+      "setname": "kov3",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/Oriental Legend 2 (V104, Oversea).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bde7446377339ae3fba4d02861eaff934798e8cb",
+    "size": 1685,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/Oriental%20Legend%202%20%28V104%2C%20Oversea%29.mra",
+    "md5": "31353417763ec2f2f25b3d61f6ca076a",
+    "sha256": "9582b22bfe3bc933185351d7c394e6c99decf69cfa457892cab5a26285bc4c24",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Oriental Legend 2 (V104, Oversea)",
+      "setname": "orleg2",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/The King of Fighters 98 Ultimate Match HERO (China, V100).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "303cdbf14e885ff79fcdf9722076d64ef39fae01",
+    "size": 2069,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/The%20King%20of%20Fighters%2098%20Ultimate%20Match%20HERO%20%28China%2C%20V100%29.mra",
+    "md5": "2554e1a3e04fd975a881b53bbe88e0cf",
+    "sha256": "550d32e2c670ca809a887b74c2301be978bfcf329f135ae415915fd1c5afe2f1",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "The King of Fighters '98: Ultimate Match HERO (China, V100)",
+      "setname": "kof98umh",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/_alternatives/_Knights of Valour 2 New Legend/Knights of Valour 2 New Legend (V300, Oversea).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0cfd72c4038800c46430dd42e2159cbfde8ea191",
+    "size": 1690,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/_alternatives/_Knights%20of%20Valour%202%20New%20Legend/Knights%20of%20Valour%202%20New%20Legend%20%28V300%2C%20Oversea%29.mra",
+    "md5": "c51bb33842a919bb497216d14bd67e59",
+    "sha256": "39926921b05146818c1deceecc9a094bfea3a2f2477bb623a6d4b5bfd685e7b6",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Knights of Valour 2 New Legend (V300, Oversea)",
+      "setname": "kov2nl_300",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/_alternatives/_Knights of Valour 2 New Legend/Knights of Valour 2 New Legend (V301, Oversea).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c5cfd8ef37d114473140fc144e692cded4395237",
+    "size": 1690,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/_alternatives/_Knights%20of%20Valour%202%20New%20Legend/Knights%20of%20Valour%202%20New%20Legend%20%28V301%2C%20Oversea%29.mra",
+    "md5": "82dfee7827bc08edff947687e8099b59",
+    "sha256": "8f147d0c5469ebd53b05e9e979fbab18c51380a4469f73f5ebbc4b73e36b7e80",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Knights of Valour 2 New Legend (V301, Oversea)",
+      "setname": "kov2nl_301",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/_alternatives/_Knights of Valour 3/Knights of Valour 3 (V100, China, Hong Kong, Taiwan).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f0b47a5096238cef808e1c4aa6fb4122631ebc4d",
+    "size": 1940,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/_alternatives/_Knights%20of%20Valour%203/Knights%20of%20Valour%203%20%28V100%2C%20China%2C%20Hong%20Kong%2C%20Taiwan%29.mra",
+    "md5": "4636640bc688ec6ce3d1d3c2d65ce5ed",
+    "sha256": "4cf6455fd865feabdd8641b561b2bd254d8ef4f47efd78618a93c375dafff069",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Knights of Valour 3 (V100, China, Hong Kong, Taiwan)",
+      "setname": "kov3_100",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/_alternatives/_Knights of Valour 3/Knights of Valour 3 (V101, China, Hong Kong, Taiwan).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2d7a42d3aae170ff46c211d2f2d2fe7f14991c7e",
+    "size": 1934,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/_alternatives/_Knights%20of%20Valour%203/Knights%20of%20Valour%203%20%28V101%2C%20China%2C%20Hong%20Kong%2C%20Taiwan%29.mra",
+    "md5": "c1b739151f1a0d9ddba29d672e371c20",
+    "sha256": "9afda2470e8e38682343afc754b554d2e0d86b2f652e13bd58597f0194857521",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Knights of Valour 3 (V101, China, Hong Kong, Taiwan)",
+      "setname": "kov3_101",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/_alternatives/_Knights of Valour 3/Knights of Valour 3 (V102, China, Hong Kong, Taiwan).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2ba8d7ed1a32901eff621f634eb46f5b3d764574",
+    "size": 1940,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/_alternatives/_Knights%20of%20Valour%203/Knights%20of%20Valour%203%20%28V102%2C%20China%2C%20Hong%20Kong%2C%20Taiwan%29.mra",
+    "md5": "330bf7beed78a383f7e4d12faa867110",
+    "sha256": "f3d2ca6ddf200a4a9b2602392d726ece1b04423f849df5d43a989e37c89214ac",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Knights of Valour 3 (V102, China, Hong Kong, Taiwan)",
+      "setname": "kov3_102",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/_alternatives/_Oriental Legend 2/Oriental Legend 2 (V101, Oversea).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1b65d049440e1e77d8b924caf3e1ece44a9e1238",
+    "size": 1663,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/_alternatives/_Oriental%20Legend%202/Oriental%20Legend%202%20%28V101%2C%20Oversea%29.mra",
+    "md5": "38f432b973db5a3edea06c3b41c67566",
+    "sha256": "2ded3aee5629f248aa1633ca49d6f704259e95a9c20d62d11329e769885c8e50",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Oriental Legend 2 (V101, Oversea)",
+      "setname": "orleg2_101",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/_alternatives/_Oriental Legend 2/Oriental Legend 2 (V103, Oversea).mra",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b915d8bdb246056b2c21f18658a25468259b843e",
+    "size": 1663,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/_alternatives/_Oriental%20Legend%202/Oriental%20Legend%202%20%28V103%2C%20Oversea%29.mra",
+    "md5": "afb8dfee0f36466c94df3d0ba9a6eda4",
+    "sha256": "4e535408848bd71ed1725ac65531dfe5cdfbee3ee39788cfbb059c974f5fd209",
+    "rbf": "PGM2",
+    "xml": {
+      "name": "Oriental Legend 2 (V103, Oversea)",
+      "setname": "orleg2_103",
+      "rbf": "PGM2",
+      "rotation": "horizontal",
+      "manufacturer": null,
+      "year": null,
+      "about": null,
+      "platform": null
+    }
+  },
+  {
+    "path": "_PGM2/cores/PGM2.rbf",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9ca0ec63afea7549ec8813787aae2cc09de180ec",
+    "size": 4630728,
+    "url": "https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/_PGM2/cores/PGM2.rbf",
+    "md5": "7dd994f815bce9c4380683963a88eb49",
+    "sha256": "23ebcf3d2c1da0938e2736f9e24b26c61d1f219714fc13f119c8dd2cc13a0fa5"
+  }
+]

@@ -131,12 +131,14 @@ def load_module(name, root=ROOT):
     if config.get("source_mode") == "repository":
         fields = {"name", "display_name", "source_mode", "repository", "ref", "distribution_root",
                   "target_folder", "preserve_arcade_cores", "allow_external_repository", "derived_db_id", "policy_version"}
-        if set(config) - {"core_layout", "core_naming", "release_assets", "source_module"} != fields or config["name"] != name:
+        if set(config) - {"core_layout", "core_naming", "release_assets", "source_module", "collection_scope"} != fields or config["name"] != name:
             raise ValidationError("Unrecognized repository module configuration")
         if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", config["repository"]):
             raise ValidationError("Invalid source repository")
         if config["repository"].split("/")[0].lower() != "hyp36rmax" and config["allow_external_repository"] is not True:
             raise ValidationError("Direct generation from external repositories requires an explicit exception")
+        if "collection_scope" in config and config["collection_scope"] != "excluded":
+            raise ValidationError("Invalid repository collection scope")
         safe_path(config["distribution_root"])
         validate_system_navigation(config["target_folder"])
         if not config["target_folder"].startswith("_"):

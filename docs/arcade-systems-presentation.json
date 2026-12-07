@@ -70,6 +70,11 @@
     "strip_prefix": false
   },
   {
+    "group": "PGM",
+    "prefix": "PGM2",
+    "strip_prefix": false
+  },
+  {
     "group": "PSIKYO",
     "prefix": "PSIKYO",
     "strip_prefix": true

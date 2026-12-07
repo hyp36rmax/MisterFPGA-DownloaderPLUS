@@ -130,7 +130,8 @@ class XelaNotPuNamcoTests(unittest.TestCase):
 
     def test_only_four_namco_guidance_records_are_retired(self):
         before=unpack((FIXTURE/'reserve-before.json.zip').read_bytes())
-        after=unpack((ROOT/'dist/arcade-systems-reserve/arcade-systems-reserve.json.zip').read_bytes())
+        # Preserve the exact four-system Namco delta before the later PGM2 promotion.
+        after=unpack((ROOT/'tests/fixtures/pgm2-ezio-2026-12-06/previous-arcade-systems-reserve.json.zip').read_bytes())
         for category in ('files','folders'):
             roots=['_Arcade/'+load_module(name)[0]['target_folder'] for name in MODULES]
             removed={p for p in before[category] if any(p==root or p.startswith(root+'/') for root in roots)}
