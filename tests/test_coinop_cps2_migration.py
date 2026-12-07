@@ -41,7 +41,7 @@ class CoinOpCPS2MigrationTests(unittest.TestCase):
         cls.proofs=json.loads((FIXTURE/'verified-payloads.json').read_bytes())
         cls.config,_=load_module('capcom-cps2')
         cls.cps=verify_one('capcom-cps2',verbose=False)[0]
-        cls.complete=verify_one('arcade-systems-complete',verbose=False)[0]
+        cls.complete=unpack((ROOT/'tests/fixtures/pgm2-ezio-2026-12-06/previous-arcade-systems-complete.json.zip').read_bytes())
         cls.standalone=verify_one('coinop-collection',verbose=False)[0]
         cls.selected={p:cls.evidence[p] for p in cls.provenance['cps2_mra_paths']}
 

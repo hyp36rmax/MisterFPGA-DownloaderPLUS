@@ -54,6 +54,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | NICHIBUTSU TERRA CRESTA | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA CRESTA/` | `coinop-nichibutsu-terra-cresta.json.zip` |
 | NICHIBUTSU TERRA FORCE | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA FORCE/` | `coinop-nichibutsu-terra-force.json.zip` |
 | NMK16 | Coin-Op database selection | `_Arcade/_Arcade Systems/_NMK16/` | `coinop-nmk16.json.zip` |
+| PGM2 (Ezio) | Repository distribution | `_Arcade/_Arcade Systems/_PGM2 (EZIO)/` | `pgm2-ezio-arcade-systems.json.zip` |
 | Pinedra GPU subscription | Official Pinedra subscription drop-in | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `pinedra-gpu.json.zip` |
 | PSIKYO | Official MiSTer database selection | `_Arcade/_Arcade Systems/_PSIKYO/` | `psikyo.json.zip` |
 | PSIKYO SH2 | Official MiSTer database selection | `_Arcade/_Arcade Systems/_PSIKYO SH2/` | `psikyo-sh2.json.zip` |
@@ -102,10 +103,10 @@ Current published records, including selective archive members. These are file i
 
 | Complete record | Count |
 |---|---:|
-| Primary MRAs | 699 |
-| Alternative MRAs | 1318 |
-| RBF records | 185 |
-| Unique file destinations | 2257 |
+| Primary MRAs | 704 |
+| Alternative MRAs | 1325 |
+| RBF records | 186 |
+| Unique file destinations | 2269 |
 
 ## Source and core records
 
@@ -119,7 +120,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `arcade-stg-complete` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-tate` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-yoko` | `Multiple approved sources` | Collection | 0 |
-| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 185 |
+| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 186 |
 | `arcade-systems-reserve` | `DownloaderPLUS` | Reserve | 0 |
 | `atari-system1` | `distribution_mister` | Managed | 1 |
 | `atari-system2` | `distribution_mister` | Managed | 1 |
@@ -173,6 +174,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `naomi-mvc2` | `gibletto/mvc2-naomi-dc` | Managed | 0 |
 | `pgm-ezio` | `hyp36rmax/PGM-Mister-EZIOCHIU` | Managed | 3 |
 | `pgm-ezio-arcade-systems` | `hyp36rmax/PGM-Mister-EZIOCHIU` | Managed | 3 |
+| `pgm2-ezio-arcade-systems` | `hyp36rmax/PGM-Mister-EZIOCHIU` | Managed | 1 |
 | `pinedra-gpu` | `https://pinedra.ai/install/pinedra_gpu.json.zip` | Managed | 0 |
 | `psikyo` | `distribution_mister` | Managed | 1 |
 | `psikyo-sh2` | `distribution_mister` | Managed | 1 |

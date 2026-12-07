@@ -52,11 +52,22 @@ Configure an individual subscription using its linked database URL and section `
 
 ## Reserve
 
-Reserve installs `_READ ME.txt` only in `_CAVE 68000`, `_CAVE CV1000`, `_KANEKO SUPER NOVA SYSTEM`, `_PGM2 (EZIO)`, and `_TECHNOS16`. These folders are peers of managed systems; no extra navigation category is created. User files remain user-owned. Midway T/Y/Z-Unit Reserve guidance remains under its existing individual subscriptions and Complete, with unchanged database ownership.
+Reserve installs `_READ ME.txt` only in `_CAVE 68000`, `_CAVE CV1000`, `_KANEKO SUPER NOVA SYSTEM`, and `_TECHNOS16`. These folders are peers of managed systems; no extra navigation category is created. User files remain user-owned. Midway T/Y/Z-Unit Reserve guidance remains under its existing individual subscriptions and Complete, with unchanged database ownership.
 
 ## PGM (Ezio)
 
-Both optional views use `hyp36rmax/PGM-Mister-EZIOCHIU`: standalone `_Arcade/_PGM (EZIO)/` and Arcade Systems `_Arcade/_Arcade Systems/_PGM (EZIO)/`. Their primary and alternative inventories are equivalent. PGM2 remains an Ezio-first guidance folder until an approved Ezio distribution is configured.
+Both optional views use `hyp36rmax/PGM-Mister-EZIOCHIU`: standalone `_Arcade/_PGM (EZIO)/` and Arcade Systems `_Arcade/_Arcade Systems/_PGM (EZIO)/`. Their primary and alternative inventories are equivalent.
+
+## PGM2 (Ezio)
+
+The preserved PGM2 release by Eizo Chiu is Managed in `_Arcade/_Arcade Systems/_PGM2 (EZIO)/` and included in Complete. Its five games and seven alternatives use the original `PGM2.rbf` at `_Arcade/cores/`. Original MRA controls, DIP switches, NVRAM, video settings and ROM references are preserved. Both existing PGM1 views stay unchanged. See the [PGM2 module](../modules/pgm2-ezio-arcade-systems/README.md) for game names and requirements.
+
+```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/pgm2-ezio-arcade-systems]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/pgm2-ezio-arcade-systems/pgm2-ezio-arcade-systems.json.zip
+```
+
+The old Reserve guidance follows normal tracked-file cleanup and deletion preferences. STG collections and their master are unchanged.
 
 ## Filters
 

@@ -342,7 +342,6 @@
         "_Arcade/_Arcade Systems/_CAVE 68000",
         "_Arcade/_Arcade Systems/_CAVE CV1000",
         "_Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM",
-        "_Arcade/_Arcade Systems/_PGM2 (EZIO)",
         "_Arcade/_Arcade Systems/_TECHNOS16"
       ],
       "include_required_cores": false
@@ -742,6 +741,15 @@
         "_Arcade/_Arcade Systems/_SEGA NAOMI"
       ],
       "include_required_cores": false
+    },
+    "pgm2-ezio-arcade-systems": {
+      "authority": "hyp36rmax/PGM-Mister-EZIOCHIU",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": true,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_PGM2 (EZIO)"
+      ],
+      "include_required_cores": true
     }
   },
   "reserved_authorities": {

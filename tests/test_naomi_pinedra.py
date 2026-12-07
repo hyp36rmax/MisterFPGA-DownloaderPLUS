@@ -92,6 +92,11 @@ class NativeNaomiTests(unittest.TestCase):
         before['modules']['capcom-cps15']['authority']='Coin-OpCollection/Distribution-MiSTerFPGA'
         self.assertEqual(current['modules']['capcom-cps2']['authority'],'Coin-OpCollection/Distribution-MiSTerFPGA')
         before['modules']['capcom-cps2']['authority']='Coin-OpCollection/Distribution-MiSTerFPGA'
+        promoted=current['modules']['pgm2-ezio-arcade-systems']
+        self.assertEqual(promoted['authority'],'hyp36rmax/PGM-Mister-EZIOCHIU')
+        self.assertEqual(promoted['management_state'],'managed')
+        before['modules']['pgm2-ezio-arcade-systems']=copy.deepcopy(promoted)
+        before['modules']['arcade-systems-reserve']['destination_roots'].remove('_Arcade/_Arcade Systems/_PGM2 (EZIO)')
         self.assertEqual(before,current)
         self.assertFalse(set(NAMES)&{n for entry in approvals().values() for n in entry['configs']})
 

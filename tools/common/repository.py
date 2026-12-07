@@ -73,6 +73,10 @@ def discover(config, tree):
         if entry.get("type") == "tree":
             continue
         require(entry.get("type") == "blob" and entry.get("mode") in {"100644", "100755"}, "Unsupported distribution entry")
+        if PurePosixPath(path).name == ".gitkeep":
+            require(entry.get("size") == 0 and entry.get("sha") == "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+                    "Nonempty or invalid repository placeholder")
+            continue
         suffix = path[len(root) + 1:]
         extension = PurePosixPath(path).suffix.lower()
         if extension not in {".mra", ".rbf"}:

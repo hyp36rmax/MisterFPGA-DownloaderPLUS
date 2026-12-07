@@ -56,13 +56,22 @@ class NamcoReserveTests(unittest.TestCase):
     def test_original_reserve_entries_and_guidance_are_unchanged(self):
         original=unpack((ROOT/'tests/fixtures/reserve-before-namco-2026-10-22.json.zip').read_bytes())
         c=self.config();current,resources=documentation_database(c,c['systems'])
+        pgm2=ROOT/'tests/fixtures/pgm2-ezio-2026-12-06'
+        historical=unpack((pgm2/'previous-arcade-systems-reserve.json.zip').read_bytes())
+        promoted='_Arcade/_Arcade Systems/_PGM2 (EZIO)'
         for cat in ('files','folders'):
             for p,r in original[cat].items():
                 if any(p == '_Arcade/_Arcade Systems/_'+name or p.startswith('_Arcade/_Arcade Systems/_'+name+'/') for name in NAMES|{'NAMCO SYSTEM 12'}):
                     self.assertNotIn(p,current[cat])
+                elif p==promoted or p.startswith(promoted+'/'):
+                    self.assertNotIn(p,current[cat]);self.assertEqual(historical[cat][p],r)
                 else:self.assertEqual(current[cat][p],r)
         for path,record in original['files'].items():
             if any(path.startswith('_Arcade/_Arcade Systems/_'+name+'/') for name in NAMES|{'NAMCO SYSTEM 12'}):continue
+            if path.startswith(promoted+'/'):
+                payload=(pgm2/'previous-pgm2-guidance.txt').read_bytes()
+                self.assertEqual(hashlib.md5(payload).hexdigest(),record['hash']);self.assertEqual(len(payload),record['size'])
+                continue
             relative=unquote(record['url'].split('/main/',1)[1]);payload=resources[relative]
             self.assertEqual(hashlib.md5(payload).hexdigest(),record['hash']);self.assertEqual(len(payload),record['size'])
             self.assertEqual((ROOT/relative).read_bytes(),payload)

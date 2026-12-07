@@ -40,7 +40,12 @@ def registry(root=ROOT):
                 validate_system_navigation(destination[len('_Arcade/'):])
                 system=destination[len(NAMESPACE):].split('/')[0]
                 expected=data['reserved_authorities'].get(system)
-                require(item['management_state']=='reserve' or expected is None or expected==item['authority'], 'Reserved source authority mismatch: '+name)
+                # Keep the existing Ezio collection reservation while approving only
+                # the requested preservation source for this Managed hardware view.
+                preserved_ezio = (name == 'pgm2-ezio-arcade-systems' and system == '_PGM2 (EZIO)'
+                                  and expected == 'ezio' and item['authority'] == 'hyp36rmax/PGM-Mister-EZIOCHIU')
+                require(item['management_state']=='reserve' or expected is None or expected==item['authority'] or preserved_ezio,
+                        'Reserved source authority mismatch: '+name)
     return data
 
 

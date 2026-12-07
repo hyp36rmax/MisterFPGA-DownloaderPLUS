@@ -1,0 +1,6 @@
+Source: https://raw.githubusercontent.com/hyp36rmax/PGM-Mister-EZIOCHIU/15ff7d47e235a80e8877d2d334d315e87154af4f/README.md
+
+The PGM and PGM2 MiSTer FPGA cores were originally developed by Eizo Chiu ([GitHub](https://github.com/eziochiu/)).
+
+This project is licensed under the **GNU General Public License v3.0** — see the
+[LICENSE](LICENSE) file for details.
