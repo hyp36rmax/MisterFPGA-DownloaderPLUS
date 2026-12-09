@@ -179,7 +179,7 @@ class ScheduledPublicationTests(unittest.TestCase):
                 if args[:2] == ('diff', '--cached'):
                     return 'dist/ssv/manifest.json\0'
                 if 'ls-remote' in args:
-                    return 'base refs/heads/main' if args[-1] == 'refs/heads/main' else 'old refs/heads/automation/database-updates'
+                    return 'base refs/heads/main' if args[-1] == 'refs/heads/main' else ('new' if any('push' in c for c in calls) else 'old')+' refs/heads/automation/database-updates'
                 return ''
             def fake_api(endpoint, fields=None):
                 return [existing] if existing and 'state=open' in endpoint else [] if 'state=open' in endpoint else pull()
@@ -187,7 +187,9 @@ class ScheduledPublicationTests(unittest.TestCase):
                  patch.object(updater, 'app_check', return_value={'default_branch': 'main', 'allow_merge_commit': True}), \
                  patch.object(updater, 'git', side_effect=fake_git), patch.object(updater, 'api', side_effect=fake_api) as api, \
                  patch.object(updater, 'description', return_value='Validated update'), \
-                 patch.object(updater, 'run', return_value=__import__('json').dumps(pull())) as run, \
+                 patch.object(updater, 'run', return_value=__import__('json').dumps(
+                     {**pull(), 'head': {**pull()['head'], 'sha': 'old'}} if existing else pull())) as run, \
+                 patch.object(updater.time, 'sleep'), \
                  patch.dict('os.environ', {'GITHUB_OUTPUT': str(Path(tmp) / 'outputs')}), patch.object(updater, 'graphql') as mutation:
                 updater.publish(publication, REPO)
                 output = (Path(tmp) / 'outputs').read_text(encoding='utf-8')
@@ -203,6 +205,40 @@ class ScheduledPublicationTests(unittest.TestCase):
             self.assertEqual(len(pushes), 1)
             self.assertEqual(pushes[0][-1], 'HEAD:refs/heads/' + updater.BRANCH)
             self.assertIn('--force-with-lease=refs/heads/' + updater.BRANCH + ':old', pushes[0])
+
+    def test_previous_pr_head_can_settle_only_to_the_verified_push(self):
+        old=pull();old['head']={**old['head'],'sha':'old'}
+        with patch.object(updater,'git',return_value='new refs/heads/'+updater.BRANCH), \
+             patch.object(updater,'api',return_value=pull()) as api, \
+             patch.object(updater.time,'sleep') as sleep:
+            self.assertEqual(updater.wait_publication_head(REPO,old,'new','old'),pull())
+        sleep.assert_called_once_with(5)
+        api.assert_called_once_with('repos/'+REPO+'/pulls/1')
+
+    def test_pr_head_refresh_rejects_other_commits_identity_changes_and_remote_moves(self):
+        import copy
+        cases=[]
+        for key,value in [('sha','other'),('ref','other-branch'),('repo',{'full_name':'other/repo'})]:
+            pr=copy.deepcopy(pull());pr['head'][key]=value;cases.append(pr)
+        for key,value in [('draft',True),('state','closed'),('base',{'ref':'other-base'})]:
+            pr=copy.deepcopy(pull());pr[key]=value;cases.append(pr)
+        for pr in cases:
+            with self.subTest(pr=pr),patch.object(updater,'git') as git,patch.object(updater.time,'sleep') as sleep:
+                with self.assertRaises(ValidationError):updater.wait_publication_head(REPO,pr,'new','old')
+                git.assert_not_called();sleep.assert_not_called()
+        with patch.object(updater,'git',return_value='other refs/heads/'+updater.BRANCH), \
+             patch.object(updater.time,'sleep') as sleep:
+            with self.assertRaises(ValidationError):updater.wait_publication_head(REPO,pull(),'new','old')
+            sleep.assert_not_called()
+
+    def test_pr_head_refresh_times_out_without_mutations(self):
+        old=pull();old['head']={**old['head'],'sha':'old'}
+        with patch.object(updater,'git',return_value='new refs/heads/'+updater.BRANCH), \
+             patch.object(updater,'api',return_value=old),patch.object(updater,'graphql') as mutation, \
+             patch.object(updater.time,'sleep'),patch.object(updater.time,'monotonic',side_effect=[0,0,61]):
+            with self.assertRaisesRegex(ValidationError,'timed out'):
+                updater.wait_publication_head(REPO,old,'new','old')
+        mutation.assert_not_called()
 
     def test_advanced_main_prevents_branch_or_pr_writes(self):
         p = updater.plan(['dist/ssv/manifest.json'], ['ssv'], True, True)

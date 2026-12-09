@@ -191,6 +191,27 @@ def graphql(query, variables):
     return result['data']
 
 
+def wait_publication_head(repository, pr, head, previous, root=ROOT, credentials=(), timeout=60):
+    """Wait only for the previous PR head to catch up with our verified push."""
+    deadline = time.monotonic() + timeout
+    number = pr['number']
+    while True:
+        if (pr['number'] != number or choose_pr([pr], repository) is None or
+                pr.get('state') != 'open' or pr['head']['sha'] not in {head, previous}):
+            raise ValidationError('Unexpected automation PR/head; protected auto-merge not enabled')
+        remote = git(*credentials, 'ls-remote', 'origin', 'refs/heads/' + BRANCH, root=root).split()
+        if not remote or remote[0] != head:
+            raise ValidationError('Automation branch changed; protected auto-merge not enabled')
+        if pr['head']['sha'] == head:
+            return pr
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ValidationError('Automation PR head refresh timed out; protected auto-merge not enabled')
+        print('Waiting for the pushed automation commit to appear on its PR.', flush=True)
+        time.sleep(min(5, remaining))
+        pr = api('repos/' + repository + '/pulls/' + str(number))
+
+
 def publish(publication, repository, root=ROOT):
     # No credential, branch, commit or PR operation on a successful no-change cycle.
     if not publication['publish']:
@@ -232,8 +253,7 @@ def publish(publication, repository, root=ROOT):
     else:
         pr = api('repos/' + repository + '/pulls',
                  {'title': TITLE, 'body': body, 'head': BRANCH, 'base': 'main', 'draft': False})
-    if pr['head']['sha'] != head:
-        raise ValidationError('Automation PR head changed; protected auto-merge not enabled')
+    pr = wait_publication_head(repository, pr, head, previous, root, credentials)
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
         out.write('pr=' + str(pr['number']) + '\nhead=' + head + '\n')
     print('Protected automation publication: ' + pr['html_url'])
