@@ -122,6 +122,17 @@ class NativeNaomiTests(unittest.TestCase):
             else:files[path.swapcase() if mutation=='case' else 'games/mvc2/mvc2.cfg']=b'bad';modes[next(reversed(files))]=0o644
             with self.assertRaises((ValidationError,ValueError,KeyError)):verify_runtime_zip(runtime_zip(files,modes),s,c)
 
+    def test_title_specific_upstream_update_script_paths(self):
+        from tools.common.native_runtime import allowed_file, managed_destination
+        for name,(game,upper,repo) in GAMES.items():
+            path=f'Scripts/{game}_update.sh'
+            other='cvs2' if game=='mvc2' else 'mvc2'
+            self.assertTrue(allowed_file(path,game,upper))
+            self.assertTrue(managed_destination(path,'files'))
+            for bad in (f'Scripts/{other}_update.sh','Scripts/unknown_update.sh',
+                        f'Scripts/{game}_update.sh.bak',f'games/{game}/{game}.cfg'):
+                self.assertFalse(allowed_file(bad,game,upper))
+
     def test_unsafe_source_members_configs_and_links_fail_closed(self):
         for name,kind in [('../escape','file'),('games/mvc2/mvc2.cfg','file'),('MiSTer_MVC2','link')]:
             buf=io.BytesIO()
