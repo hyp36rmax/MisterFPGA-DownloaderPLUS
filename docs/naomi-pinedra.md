@@ -55,15 +55,15 @@ The configuration is not a Downloader record, archive member or upstream MANIFES
 
 ## Installed setup files
 
-DownloaderPLUS installs game setup files; users execute them. Official Pinedra installs its own setup script after subscription discovery. The table is checked against the published records.
+DownloaderPLUS installs game setup files; users execute them. Official Pinedra installs its own setup script after subscription discovery. The table is checked against the published records. `<version>` is the current official stable MiSTer release, resolved automatically.
 
 | Installer owner | Installed file | Activation |
 |---|---|---|
 | `pinedra-gpu` | `downloader_pinedra_gpu.ini` | Next Update All |
 | `naomi-mvc2` | `Scripts/mvc2_setup.sh` | Manual |
-| `naomi-mvc2` | `Scripts/mvc2-mister-0.7.4.tar.gz` | Package |
+| `naomi-mvc2` | `Scripts/mvc2-mister-<version>.tar.gz` | Package |
 | `naomi-cvs2` | `Scripts/cvs2_setup.sh` | Manual |
-| `naomi-cvs2` | `Scripts/cvs2-mister-0.3.2.tar.gz` | Package |
+| `naomi-cvs2` | `Scripts/cvs2-mister-<version>.tar.gz` | Package |
 | `naomi-mvc2` | `Scripts/downloaderplus_mvc2_setup_unlock_all.sh` | Manual |
 | `pinedra_gpu` | `Scripts/pinedra_setup.sh` | Manual |
 
@@ -81,7 +81,7 @@ ROMs, CHDs, discs, saves, VMU data, game configuration, environment overrides, i
 
 ## Updates and recovery
 
-After explicit initial setup, Update All updates approved runtime files through ordinary Downloader selective ZIP extraction. It does not execute scripts or modify MiSTer.ini or user configurations. The game files remain byte-identical to the upstream release and keep the original manifest. Original tar packages and published checksum files download directly from their GitHub release URLs into `Scripts`, with their original versioned names. Current packages are `mvc2-mister-0.7.4.tar.gz` and `cvs2-mister-0.3.2.tar.gz`, beside their unchanged `mvc2_setup.sh` and `cvs2_setup.sh` scripts.
+After explicit initial setup, Update All updates approved runtime files through ordinary Downloader selective ZIP extraction. It does not execute scripts or modify MiSTer.ini or user configurations. The game files remain byte-identical to the upstream release and keep the original manifest. Original tar packages and published checksum files download directly from their GitHub release URLs into `Scripts`, with their original versioned names. Packages are `mvc2-mister-<version>.tar.gz` and `cvs2-mister-<version>.tar.gz`, beside their unchanged `mvc2_setup.sh` and `cvs2_setup.sh` scripts.
 
 No manual archive copying or archive-path argument is required. The original scripts search beside themselves, the SD-card root and upstream-supported USB locations, choosing the most recently modified matching archive. If extra user-provided versions are present, check which package the installer reports. DownloaderPLUS does not remove untracked archives.
 

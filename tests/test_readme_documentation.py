@@ -122,8 +122,19 @@ class CurrentDocumentationFactsTests(unittest.TestCase):
     def test_complete_counts_are_independently_checked(self):
         for label in ['Primary MRAs','Alternative MRAs','RBF records','Unique file destinations']:
             import re
-            text=re.sub(r'(\| '+label+r' \| )\d+( \|)',r'\g<1>999\2',self.text)
+            text=re.sub(r'(\| '+label+r' \| )[^|]+( \|)',r'\g<1>999\2',self.text)
             self.assertIn('Incorrect current Complete inventory',self.check(text))
+
+    def test_runtime_inventory_reference_remains_current_as_file_counts_change(self):
+        from tools.check_readme_documentation import validate_current_tables
+        facts=self.facts
+        text=self.text.replace('| Unique file destinations | 21 |',
+            '| Unique file destinations | [Complete manifest](../dist/arcade-systems-complete/manifest.json) |')
+        for count in [2277,2300]:
+            facts['arcade-systems-complete']['files']=count
+            self.assertEqual(validate_current_tables(text,facts),[])
+        self.assertTrue(validate_current_tables(text.replace(
+            '../dist/arcade-systems-complete/manifest.json','../dist/naomi-mvc2/manifest.json'),facts))
 
     def test_missing_table_fails_without_a_rewrite(self):
         from tools.common.database import ValidationError
@@ -146,6 +157,23 @@ class CurrentDocumentationFactsTests(unittest.TestCase):
         self.assertEqual(validate_installation_table(text,expected),[])
         for old,new in [('official','derived'),('setup.sh','retired.sh'),('Manual','Automatic')]:
             self.assertTrue(validate_installation_table(text.replace(old,new),expected))
+
+    def test_installer_package_version_slots_preserve_ownership_and_activation(self):
+        from tools.check_readme_documentation import validate_installation_table
+        for game in ['mvc2','cvs2']:
+            owner='naomi-'+game
+            text=('| Installer owner | Installed file | Activation |\n|---|---|---|\n'
+                  f'| `{owner}` | `Scripts/{game}-mister-<version>.tar.gz` | Package |\n')
+            for version in ['0.9','0.9.3','12.34.56']:
+                expected=[(owner,f'Scripts/{game}-mister-{version}.tar.gz','Package')]
+                self.assertEqual(validate_installation_table(text,expected),[])
+                for wrong in [text.replace(owner,'official'),text.replace('Package','Automatic'),
+                              text.replace('<version>',version),text+text.splitlines()[-1]+'\n',
+                              text.replace('.tar.gz','.zip'),text.replace(game+'-mister','other-mister')]:
+                    self.assertTrue(validate_installation_table(wrong,expected))
+            for version in ['nightly','0.9-rc1']:
+                self.assertTrue(validate_installation_table(text,[
+                    (owner,f'Scripts/{game}-mister-{version}.tar.gz','Package')]))
 
     def test_published_current_guidance_matches_actual_records(self):
         from tools.check_readme_documentation import current_documentation_issues

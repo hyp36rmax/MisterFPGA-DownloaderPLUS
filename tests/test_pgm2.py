@@ -112,10 +112,20 @@ class PGM2Tests(unittest.TestCase):
     def test_complete_promotion_exact_delta_and_other_records_unchanged(self):
         old=unpack((FIXTURE/'previous-arcade-systems-complete.json.zip').read_bytes())
         new,manifest=verify_one('arcade-systems-complete',verbose=False)
+        # Compare the promotion outside independently updated native runtimes.
+        # Current native releases are verified independently against their modules.
+        native=set()
+        for name in ('naomi-mvc2','naomi-cvs2'):
+            current=manifest['source_databases'][name]
+            native.update(expanded_inventory(current)['files'])
         before,after=expanded_inventory(old),expanded_inventory(new)
+        native.update(p for p in before['files'] if p.startswith(('games/mvc2/','games/cvs2/','Scripts/mvc2','Scripts/cvs2')))
+        # The promotion must preserve every non-native record as releases advance.
+        before['files']={p:r for p,r in before['files'].items() if p not in native}
+        after['files']={p:r for p,r in after['files'].items() if p not in native}
         self.assertEqual(set(after['files'])-set(before['files']),set(self.database['files']))
         self.assertEqual(set(before['files'])-set(after['files']),{OLD_GUIDANCE})
-        self.assertEqual((len(before['files']),len(after['files'])),(2257,2269))
+        self.assertEqual(len(after['files'])-len(before['files']),12)
         self.assertEqual(manifest['source_databases'][NAME],self.database)
         def tags(d,r):return {k for k,v in d.get('tag_dictionary',{}).items() if v in r.get('tags',[])}
         for path in before['files'].keys()&after['files'].keys():

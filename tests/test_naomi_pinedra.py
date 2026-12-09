@@ -168,13 +168,17 @@ class NativeNaomiTests(unittest.TestCase):
         checksum=(hashlib.sha256(raw).hexdigest()+'  '+asset['name']+'\n').encode()
         check_asset=copy.deepcopy(saved['checksum_asset']);check_asset.update(size=len(checksum),digest='sha256:'+hashlib.sha256(checksum).hexdigest())
         release=copy.deepcopy(saved['release']);release['assets']=[asset,check_asset]
+        nightly=copy.deepcopy(release);nightly.update(prerelease=True,published_at='2099-01-01T00:00:00Z',tag_name='nightly')
+        draft=copy.deepcopy(release);draft.update(draft=True,published_at='2099-01-02T00:00:00Z')
+        older=copy.deepcopy(release);older.update(published_at='2000-01-01T00:00:00Z',tag_name='0.0')
         def fetcher(url):
-            if url.endswith('/releases?per_page=20'):return json.dumps([release]).encode()
+            if url.endswith('/releases?per_page=20'):return json.dumps([nightly,older,release,draft]).encode()
             if '/commits/' in url:return json.dumps({'sha':saved['source_revision']}).encode()
             if url==asset['browser_download_url']:return raw
             if url==check_asset['browser_download_url']:return checksum
             self.fail(url)
         first,first_zip=latest_snapshot(c,fetcher)
+        self.assertEqual(first['release']['tag_name'],saved['release']['tag_name'])
         release['download_count']=900;asset['download_count']=899;check_asset['download_count']=888
         second,second_zip=latest_snapshot(c,fetcher)
         self.assertEqual(first,second);self.assertEqual(first_zip,second_zip)

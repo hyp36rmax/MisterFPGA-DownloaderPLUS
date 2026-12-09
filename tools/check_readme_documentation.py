@@ -208,6 +208,11 @@ def validate_current_tables(text,facts):
     expected_counts={label:str(facts['arcade-systems-complete'][key]) for label,key in
                      [('Primary MRAs','primaries'),('Alternative MRAs','alternatives'),('RBF records','rbfs'),('Unique file destinations','files')]}
     rows=table_rows(text,['Complete record','Count'])
+    # Runtime releases can add approved files without editing public prose.
+    # A live inventory reference must point to the exact verified Complete manifest.
+    inventory_reference='[Complete manifest](../dist/arcade-systems-complete/manifest.json)'
+    if dict(rows).get('Unique file destinations')==inventory_reference:
+        expected_counts['Unique file destinations']=inventory_reference
     if len(rows)!=len(expected_counts) or dict(rows)!=expected_counts:issues.append('Incorrect current Complete inventory')
     return issues
 
@@ -229,7 +234,16 @@ def subscription_issues(text,expected):
 
 def validate_installation_table(text,expected):
     rows=table_rows(text,['Installer owner','Installed file','Activation'])
-    if len(rows)!=len(expected) or {tuple(r) for r in rows}!=set(expected):
+    # Version slots describe release packages, not a second pinned release list.
+    # installer_facts still verifies each exact package against published records.
+    documented=[]
+    for owner,path,activation in expected:
+        game={'naomi-mvc2':'mvc2','naomi-cvs2':'cvs2'}.get(owner)
+        if game and activation=='Package' and re.fullmatch(
+                rf'Scripts/{game}-mister-\d+\.\d+(?:\.\d+)?\.tar\.gz',path):
+            path=f'Scripts/{game}-mister-<version>.tar.gz'
+        documented.append((owner,path,activation))
+    if len(rows)!=len(documented) or {tuple(r) for r in rows}!=set(documented):
         return ['Incorrect current installer ownership or activation']
     return []
 
