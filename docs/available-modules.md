@@ -106,7 +106,7 @@ Current published records, including selective archive members. These are file i
 | Primary MRAs | 704 |
 | Alternative MRAs | 1325 |
 | RBF records | 186 |
-| Unique file destinations | 2269 |
+| Unique file destinations | [Complete manifest](../dist/arcade-systems-complete/manifest.json) |
 
 ## Source and core records
 
