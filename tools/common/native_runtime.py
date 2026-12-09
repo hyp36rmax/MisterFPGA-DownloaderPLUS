@@ -33,7 +33,7 @@ def validate_config(c):
 
 
 def allowed_file(path, game, upper):
-    fixed={f'MiSTer_{upper}',f'Scripts/{game}_setup.sh',f'games/{game}/MANIFEST',
+    fixed={f'MiSTer_{upper}',f'Scripts/{game}_setup.sh',f'Scripts/{game}_update.sh',f'games/{game}/MANIFEST',
            f'games/{game}/README.md',f'games/{game}/VERSION',f'games/{game}/{game}-pinedra',f'games/{game}/bin/{game}-pinedra'}
     if path in fixed:return True
     if re.fullmatch(r'_Other/'+upper+r' [A-Za-z0-9 ()-]+\.mgl',path):return True
