@@ -4,13 +4,13 @@ Generated from the frozen master matrix and pinned approved public inventories. 
 
 | Measure | Count |
 |---|---:|
-| matched rows | 132 |
-| matched distinct designs | 132 |
-| unavailable rows | 72 |
-| authority hold rows | 19 |
-| ambiguous rows | 2 |
-| primary mras | 132 |
-| alternatives | 411 |
+| matched rows | 128 |
+| matched distinct designs | 128 |
+| unavailable rows | 63 |
+| authority hold rows | 30 |
+| ambiguous rows | 4 |
+| primary mras | 128 |
+| alternatives | 386 |
 | missing alternatives | 0 |
 | orphan alternatives | 0 |
 
@@ -20,12 +20,12 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 
 | Authority | Primary MRAs | Alternatives |
 |---|---:|---:|
-| Coin-OpCollection/Distribution-MiSTerFPGA | 23 | 60 |
-| distribution_mister | 63 | 194 |
+| Coin-OpCollection/Distribution-MiSTerFPGA | 21 | 54 |
+| distribution_mister | 64 | 195 |
 | hyp36rmax/PGM-Mister-EZIOCHIU | 4 | 36 |
-| jtcores | 17 | 58 |
+| jtcores | 15 | 40 |
 | kuzearcade/kuzecores | 1 | 0 |
-| meathax/meatcores | 15 | 18 |
+| meathax/meatcores | 14 | 16 |
 | shmupfan | 5 | 9 |
 | zakk4223/Arcade-SeibuSPI_MiSTer | 4 | 36 |
 
@@ -41,11 +41,11 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | CAVE CV1000 | 3 | 0 | 0 | 3 | 0 |
 | CAVE CV1000-B | 6 | 0 | 0 | 6 | 0 |
 | CAVE CV1000-D | 1 | 0 | 0 | 1 | 0 |
-| CPS-1 | 2 | 2 | 0 | 0 | 0 |
-| CPS-2 | 4 | 4 | 0 | 0 | 0 |
+| CPS-1 | 2 | 0 | 0 | 2 | 0 |
+| CPS-2 | 4 | 0 | 0 | 4 | 0 |
 | Capcom | 8 | 7 | 1 | 0 | 0 |
 | Crux/Kyugo family | 1 | 1 | 0 | 0 | 0 |
-| DECO | 9 | 4 | 4 | 0 | 1 |
+| DECO | 9 | 3 | 4 | 0 | 2 |
 | Dedicated | 5 | 0 | 5 | 0 | 0 |
 | Face | 2 | 0 | 2 | 0 | 0 |
 | Galaga | 1 | 1 | 0 | 0 | 0 |
@@ -58,7 +58,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Irem M72 | 2 | 2 | 0 | 0 | 0 |
 | Jaleco | 1 | 1 | 0 | 0 | 0 |
 | Kaneko | 3 | 0 | 3 | 0 | 0 |
-| Konami | 7 | 5 | 1 | 0 | 1 |
+| Konami | 7 | 6 | 0 | 0 | 1 |
 | Konami GX | 1 | 0 | 1 | 0 | 0 |
 | Kyugo family | 1 | 1 | 0 | 0 | 0 |
 | Mega System 1 | 2 | 1 | 1 | 0 | 0 |
@@ -66,8 +66,8 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Metro | 1 | 0 | 1 | 0 | 0 |
 | NA-1 | 1 | 0 | 1 | 0 | 0 |
 | NMK | 1 | 0 | 1 | 0 | 0 |
-| NMK/UPL | 2 | 0 | 1 | 1 | 0 |
-| NMK16 | 8 | 0 | 7 | 1 | 0 |
+| NMK/UPL | 2 | 1 | 0 | 1 | 0 |
+| NMK16 | 8 | 0 | 2 | 6 | 0 |
 | Namco | 4 | 3 | 1 | 0 | 0 |
 | Neo Geo | 1 | 0 | 1 | 0 | 0 |
 | Nichibutsu | 5 | 5 | 0 | 0 | 0 |
@@ -77,7 +77,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Psikyo 68K | 3 | 3 | 0 | 0 | 0 |
 | Psikyo SH-2 | 6 | 6 | 0 | 0 | 0 |
 | Raizing | 5 | 5 | 0 | 0 | 0 |
-| SNK | 7 | 4 | 3 | 0 | 0 |
+| SNK | 7 | 6 | 1 | 0 | 0 |
 | SNK/ADK | 2 | 2 | 0 | 0 | 0 |
 | SSV | 4 | 4 | 0 | 0 | 0 |
 | Sega | 5 | 1 | 4 | 0 | 0 |
@@ -86,7 +86,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Sega/Coreland | 1 | 1 | 0 | 0 | 0 |
 | Seibu | 3 | 3 | 0 | 0 | 0 |
 | Seibu SPI | 4 | 4 | 0 | 0 | 0 |
-| Seta | 5 | 4 | 1 | 0 | 0 |
+| Seta | 5 | 3 | 1 | 0 | 1 |
 | Sony ZN-1 | 2 | 0 | 2 | 0 | 0 |
 | System 1 | 3 | 2 | 1 | 0 | 0 |
 | System 2 | 1 | 0 | 1 | 0 | 0 |
@@ -115,12 +115,12 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Alpha Denshi / ADK | 2 | 2 | 0 | 0 | 0 |
 | Athena | 1 | 0 | 1 | 0 | 0 |
 | Banpresto / Tsuburaya Productions | 1 | 1 | 0 | 0 | 0 |
-| CAVE | 20 | 4 | 1 | 15 | 0 |
+| CAVE | 20 | 3 | 1 | 16 | 0 |
 | CAVE / IGS | 1 | 0 | 0 | 1 | 0 |
-| Capcom | 11 | 10 | 1 | 0 | 0 |
+| Capcom | 11 | 7 | 1 | 3 | 0 |
 | Coreland | 1 | 1 | 0 | 0 | 0 |
 | Crux | 2 | 2 | 0 | 0 | 0 |
-| Data East | 9 | 4 | 4 | 0 | 1 |
+| Data East | 9 | 3 | 4 | 0 | 2 |
 | Eighting | 1 | 0 | 1 | 0 | 0 |
 | Face | 2 | 0 | 2 | 0 | 0 |
 | G.rev | 1 | 0 | 1 | 0 | 0 |
@@ -129,34 +129,34 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Irem | 7 | 5 | 2 | 0 | 0 |
 | Jaleco | 4 | 2 | 2 | 0 | 0 |
 | Kaneko | 3 | 0 | 3 | 0 | 0 |
-| Konami | 8 | 5 | 2 | 0 | 1 |
+| Konami | 8 | 6 | 1 | 0 | 1 |
 | MOSS | 3 | 1 | 2 | 0 | 0 |
 | Metro | 1 | 0 | 1 | 0 | 0 |
 | Milestone | 4 | 0 | 4 | 0 | 0 |
-| NMK | 11 | 0 | 9 | 2 | 0 |
+| NMK | 11 | 1 | 4 | 6 | 0 |
 | Namco | 11 | 7 | 4 | 0 | 0 |
 | Nichibutsu | 7 | 7 | 0 | 0 | 0 |
 | Orca | 2 | 1 | 1 | 0 | 0 |
 | Psikyo | 11 | 10 | 1 | 0 | 0 |
 | Raizing | 6 | 6 | 0 | 0 | 0 |
-| Raizing / Eighting | 1 | 1 | 0 | 0 | 0 |
+| Raizing / Eighting | 1 | 0 | 0 | 1 | 0 |
 | Ryoto Electric | 1 | 0 | 1 | 0 | 0 |
 | SKONEC | 1 | 0 | 1 | 0 | 0 |
-| SNK | 6 | 3 | 3 | 0 | 0 |
+| SNK | 6 | 5 | 1 | 0 | 0 |
 | Sega | 8 | 3 | 5 | 0 | 0 |
 | Seibu Kaihatsu | 7 | 7 | 0 | 0 | 0 |
-| Seta | 5 | 4 | 1 | 0 | 0 |
+| Seta | 5 | 3 | 1 | 0 | 1 |
 | Shoei | 2 | 0 | 2 | 0 | 0 |
 | Success | 2 | 2 | 0 | 0 | 0 |
 | Sunsoft | 1 | 0 | 1 | 0 | 0 |
 | TOSE | 1 | 1 | 0 | 0 | 0 |
 | Taito | 16 | 14 | 2 | 0 | 0 |
-| Takumi | 3 | 3 | 0 | 0 | 0 |
+| Takumi | 3 | 2 | 0 | 1 | 0 |
 | Tecmo | 1 | 1 | 0 | 0 | 0 |
 | Tehkan | 2 | 2 | 0 | 0 | 0 |
 | Toaplan | 14 | 11 | 2 | 1 | 0 |
 | Triangle Service | 3 | 1 | 2 | 0 | 0 |
-| UPL / NMK attribution | 1 | 0 | 1 | 0 | 0 |
+| UPL / NMK attribution | 1 | 0 | 0 | 1 | 0 |
 | Universal | 4 | 4 | 0 | 0 | 0 |
 | Video System | 2 | 0 | 2 | 0 | 0 |
 | Visco | 4 | 3 | 1 | 0 | 0 |
@@ -175,8 +175,10 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 
 ## Excluded uncertain matches
 
-- Liberation: meathax/meatcores:_Arcade/_MeatCores/Dual Assault.mra; meathax/meatcores:_Arcade/_MeatCores/Liberation.mra
+- Liberation: meathax/meatcores:_Arcade/_Meatcores/Dual Assault.mra; meathax/meatcores:_Arcade/_Meatcores/Liberation.mra
 - TwinBee: distribution_mister:_Arcade/TwinBee (Bubble System).mra; distribution_mister:_Arcade/TwinBee.mra
+- Gondomania: meathax/meatcores:_Arcade/_Meatcores/Gondomania.mra; meathax/meatcores:_Arcade/_Meatcores/_AnalogAim/Gondomania (Twin Stick).mra
+- Caliber .50: jtcores:_Arcade/Caliber 50 (Ver. 1.01).mra; meathax/meatcores:_Arcade/_Meatcores/_AnalogAim/Caliber 50 (Twin Stick).mra
 
 ## Frozen Complete title coverage
 
@@ -258,11 +260,11 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Dragon Spirit | System 1 | UNAVAILABLE |  |  |
 | Gemini Wing | Tecmo | MATCHED | distribution_mister | _Arcade/Gemini Wing.mra |
 | 1943: The Battle of Midway | Capcom | MATCHED | jtcores | _Arcade/1943 The Battle of Midway (Euro).mra |
-| Bermuda Triangle | SNK | UNAVAILABLE |  |  |
-| World Wars | SNK | UNAVAILABLE |  |  |
-| SRD: Super Real Darwin | DECO | MATCHED | meathax/meatcores | _Arcade/_MeatCores/SRD - Super Real Darwin.mra |
-| Last Mission | DECO | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Last Mission.mra |
-| Gondomania | DECO | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Gondomania.mra |
+| Bermuda Triangle | SNK | MATCHED | meathax/meatcores | _Arcade/_Meatcores/Bermuda Triangle World.mra |
+| World Wars | SNK | MATCHED | meathax/meatcores | _Arcade/_Meatcores/World Wars World.mra |
+| SRD: Super Real Darwin | DECO | MATCHED | meathax/meatcores | _Arcade/_Meatcores/SRD - Super Real Darwin.mra |
+| Last Mission | DECO | MATCHED | meathax/meatcores | _Arcade/_Meatcores/Last Mission.mra |
+| Gondomania | DECO | AMBIGUOUS |  |  |
 | Legion | Nichibutsu | MATCHED | distribution_mister | _Arcade/Legend.mra |
 | MX5000 | Konami | MATCHED | jtcores | _Arcade/MX5000.mra |
 | Galaga '88 | System 1 | MATCHED | jtcores | _Arcade/Galaga '88.mra |
@@ -284,20 +286,20 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Hellfire | Toaplan | MATCHED | Coin-OpCollection/Distribution-MiSTerFPGA | _Arcade/Hellfire (2P Set).mra |
 | Zero Wing | Toaplan | MATCHED | Coin-OpCollection/Distribution-MiSTerFPGA | _Arcade/Zero Wing (2P Set).mra |
 | Gun Frontier | Taito F2 | MATCHED | distribution_mister | _Arcade/Gun & Frontier (World).mra |
-| 1941: Counter Attack | CPS-1 | MATCHED | Coin-OpCollection/Distribution-MiSTerFPGA | _Arcade/1941 - Counter Attack (World 900227) [CoC].mra |
-| Mercs | CPS-1 | MATCHED | Coin-OpCollection/Distribution-MiSTerFPGA | _Arcade/Mercs (World 900302) [CoC].mra |
+| 1941: Counter Attack | CPS-1 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
+| Mercs | CPS-1 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
 | Air Duel | Irem M72 | MATCHED | distribution_mister | _Arcade/Air Duel (World, M72 hardware).mra |
 | Dragon Saber | System 2 | UNAVAILABLE |  |  |
 | Ashura Blaster | Taito B System | UNAVAILABLE |  |  |
 | Raiden | Seibu | MATCHED | distribution_mister | _Arcade/Raiden (World).mra |
 | Trigon | Konami | MATCHED | jtcores | _Arcade/Lightning Fighters (World).mra |
 | Out Zone | Toaplan | MATCHED | Coin-OpCollection/Distribution-MiSTerFPGA | _Arcade/Out Zone.mra |
-| Detana!! TwinBee | Konami | UNAVAILABLE |  |  |
+| Detana!! TwinBee | Konami | MATCHED | jtcores | _Arcade/Bells & Whistles (World, version L).mra |
 | Vimana | Toaplan | MATCHED | Coin-OpCollection/Distribution-MiSTerFPGA | _Arcade/Vimana (Japan).mra |
 | Thunder Dragon | NMK16 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
-| Hacha Mecha Fighter | NMK16 | UNAVAILABLE | Coin-OpCollection/Distribution-MiSTerFPGA |  |
+| Hacha Mecha Fighter | NMK16 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
 | Lethal Thunder | Irem | MATCHED | distribution_mister | _Arcade/Lethal Thunder (World).mra |
-| Acrobat Mission | NMK16 | UNAVAILABLE | Coin-OpCollection/Distribution-MiSTerFPGA |  |
+| Acrobat Mission | NMK16 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
 | Zing Zing Zip | Allumer | UNAVAILABLE |  |  |
 | Sky Alert | Metro | UNAVAILABLE |  |  |
 | Sand Scorpion | Face | UNAVAILABLE |  |  |
@@ -309,16 +311,16 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | F/A | NA-1 | UNAVAILABLE |  |  |
 | Aero Fighters | Video System | UNAVAILABLE |  |  |
 | Twin Eagle | Seta | UNAVAILABLE |  |  |
-| Arbalester | Seta | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Arbalester.mra |
-| Meta Fox | Seta | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Meta Fox.mra |
-| Caliber .50 | Seta | MATCHED | jtcores | _Arcade/Caliber 50 (Ver. 1.01).mra |
+| Arbalester | Seta | MATCHED | jtcores | _Arcade/Arbalester.mra |
+| Meta Fox | Seta | MATCHED | jtcores | _Arcade/Meta Fox.mra |
+| Caliber .50 | Seta | AMBIGUOUS |  |  |
 | Nostradamus | Face | UNAVAILABLE |  |  |
 | Daioh | Athena | UNAVAILABLE |  |  |
 | Cybattler | Mega System 1 | UNAVAILABLE |  |  |
 | Sengoku Ace | Psikyo 68K | MATCHED | distribution_mister | _Arcade/Samurai Aces (World).mra |
 | Mahou Daisakusen | Raizing | MATCHED | Coin-OpCollection/Distribution-MiSTerFPGA | _Arcade/Mahou Daisakusen (Japan).mra |
-| GunNail | NMK16 | UNAVAILABLE | Coin-OpCollection/Distribution-MiSTerFPGA |  |
-| Thunder Dragon 2 | NMK16 | UNAVAILABLE | Coin-OpCollection/Distribution-MiSTerFPGA |  |
+| GunNail | NMK16 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
+| Thunder Dragon 2 | NMK16 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
 | Super Spacefortress Macross II | NMK16 | UNAVAILABLE | Coin-OpCollection/Distribution-MiSTerFPGA |  |
 | Fire Barrel | Irem | MATCHED | distribution_mister | _Arcade/Air Assault (World).mra |
 | RayForce | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Gunlock.mra |
@@ -326,14 +328,14 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Gunbird | Psikyo 68K | MATCHED | distribution_mister | _Arcade/Gunbird (World).mra |
 | Raiden II | Seibu | MATCHED | distribution_mister | _Arcade/Raiden II (US, set 1).mra |
 | Raiden DX | Seibu | MATCHED | distribution_mister | _Arcade/Raiden DX (UK).mra |
-| Rapid Hero | NMK16 | UNAVAILABLE | Coin-OpCollection/Distribution-MiSTerFPGA |  |
-| Twin Eagle II | Seta | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Twin Eagle II - The Rescue Mission.mra |
+| Rapid Hero | NMK16 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
+| Twin Eagle II | Seta | MATCHED | meathax/meatcores | _Arcade/_Meatcores/Twin Eagle II - The Rescue Mission.mra |
 | Gekirindan | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Gekirindan.mra |
 | DonPachi | CAVE 68000 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
 | Strikers 1945 | Psikyo 68K | MATCHED | distribution_mister | _Arcade/Strikers 1945 (World).mra |
 | Viper Phase 1 | Seibu SPI | MATCHED | zakk4223/Arcade-SeibuSPI_MiSTer | _Arcade/Viper Phase 1 (New Version, World).mra |
 | Game Tengoku | Mega System 32 | UNAVAILABLE |  |  |
-| 19XX: The War Against Destiny | CPS-2 | MATCHED | jtcores | _Arcade/19XX The War Against Destiny (Europe 960104).mra |
+| 19XX: The War Against Destiny | CPS-2 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
 | Battle Garegga | Raizing | MATCHED | Coin-OpCollection/Distribution-MiSTerFPGA | _Arcade/Battle Garegga (Europe - USA - Japan - Asia) (Sat Feb 3 1996).mra |
 | Soukyugurentai | Sega ST-V | MATCHED | distribution_mister | _Arcade/Soukyugurentai - Terra Diver (JUET 960821 V1.000).mra |
 | Air Gallet | Gazelle | MATCHED | distribution_mister | _Arcade/Air Gallet (Europe).mra |
@@ -358,17 +360,17 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Sol Divide | Psikyo | UNAVAILABLE |  |  |
 | P-47 Aces | NMK | UNAVAILABLE |  |  |
 | Zed Blade | Neo Geo | UNAVAILABLE |  |  |
-| Bio-ship Paladin | NMK/UPL | UNAVAILABLE |  |  |
+| Bio-ship Paladin | NMK/UPL | MATCHED | distribution_mister | _Arcade/Bio-ship Paladin [MD].mra |
 | Black Heart | NMK/UPL | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
-| Great Mahou Daisakusen | CPS-2 | MATCHED | jtcores | _Arcade/Dimahoo (Europe 000121).mra |
+| Great Mahou Daisakusen | CPS-2 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
 | Brave Blade | Sony ZN-1 | UNAVAILABLE |  |  |
 | Dragon Blaze | Psikyo SH-2 | MATCHED | distribution_mister | _Arcade/Dragon Blaze.mra |
 | Psyvariar: Medium Unit | Taito G-NET | MATCHED | shmupfan | _Arcade/Psyvariar -Medium Unit- (V2.02O).mra |
 | Psyvariar Revision | Taito G-NET | MATCHED | shmupfan | _Arcade/Psyvariar -Revision- (V2.04J).mra |
-| Vasara | SSV | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Vasara.mra |
-| Mars Matrix | CPS-2 | MATCHED | jtcores | _Arcade/Mars Matrix Hyper Solid Shooting (USA 000412).mra |
-| Progear | CPS-2 | MATCHED | jtcores | _Arcade/Progear (USA 010117).mra |
-| Vasara 2 | SSV | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Vasara 2.mra |
+| Vasara | SSV | MATCHED | meathax/meatcores | _Arcade/_Meatcores/Vasara.mra |
+| Mars Matrix | CPS-2 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
+| Progear | CPS-2 | AUTHORITY HOLD | Coin-OpCollection/Distribution-MiSTerFPGA |  |
+| Vasara 2 | SSV | MATCHED | meathax/meatcores | _Arcade/_Meatcores/Vasara 2.mra |
 | Night Raid | Taito G-NET | MATCHED | shmupfan | _Arcade/Night Raid (V2.03J).mra |
 | Shikigami no Shiro | Taito G-NET | MATCHED | shmupfan | _Arcade/Shikigami no Shiro (V2.03J).mra |
 | Gunbarich | Psikyo SH-2 | MATCHED | distribution_mister | _Arcade/Gunbarich.mra |
@@ -402,8 +404,8 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Deathsmiles II | PC-based CAVE hardware | UNAVAILABLE |  |  |
 | Akai Katana | CAVE CV1000 | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
 | DoDonPachi SaiDaiOuJou | CAVE CV1000-D | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
-| Ultra X Weapons | SSV | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Ultra X Weapons - Ultra Keibitai.mra |
-| Storm Blade | SSV | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Storm Blade.mra |
+| Ultra X Weapons | SSV | MATCHED | meathax/meatcores | _Arcade/_Meatcores/Ultra X Weapons - Ultra Keibitai.mra |
+| Storm Blade | SSV | MATCHED | meathax/meatcores | _Arcade/_Meatcores/Storm Blade.mra |
 | Darius Gaiden | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra |
 | Grid Seeker | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Grid Seeker.mra |
 | Twin Cobra II | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Twin Cobra II.mra |
@@ -416,16 +418,16 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Terra Force | VERIFIED | _Arcade/Terra Force (Japan).mra |
 | Hellfire | VERIFIED | _Arcade/Hellfire (2P Set).mra |
 | Zero Wing | VERIFIED | _Arcade/Zero Wing (2P Set).mra |
-| Super Spacefortress Macross II | BLOCKED | No approved compatible primary MRA and core pair |
+| Super Spacefortress Macross II | NEEDS VALIDATION | Uncertain source or game mapping: distribution_mister:_Arcade/Super Spacefortress Macross II - Chou-Jikuu Yousai Macross II [MD].mra |
 | TwinBee Yahho! | BLOCKED | No approved compatible primary MRA and core pair |
 | Sengoku Blade | VERIFIED | _Arcade/Tengai (World).mra |
 | Sol Divide | NEEDS VALIDATION | Uncertain source or game mapping: distribution_mister:_Arcade/Sol Divide Sword Of Darkness.mra |
 | P-47 Aces | BLOCKED | No approved compatible primary MRA and core pair |
 | Zed Blade | BLOCKED | No approved compatible primary MRA and core pair |
-| Bio-ship Paladin | BLOCKED | No approved compatible primary MRA and core pair |
+| Bio-ship Paladin | VERIFIED | _Arcade/Bio-ship Paladin [MD].mra |
 | Black Heart | BLOCKED | Held authority or source eligibility restriction |
-| Mars Matrix | VERIFIED | _Arcade/Mars Matrix Hyper Solid Shooting (USA 000412).mra |
-| Progear | VERIFIED | _Arcade/Progear (USA 010117).mra |
+| Mars Matrix | BLOCKED | Held authority or source eligibility restriction |
+| Progear | BLOCKED | Held authority or source eligibility restriction |
 | Night Raid | VERIFIED | _Arcade/Night Raid (V2.03J).mra |
 | Deathsmiles | BLOCKED | Held authority or source eligibility restriction |
 | Radirgy Noa | BLOCKED | No approved compatible primary MRA and core pair |
@@ -435,11 +437,18 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 
 ## Latest coverage transitions
 
-- NEW Complete MATCH: Darius Gaiden — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
-- NEW Complete MATCH: Gekirindan — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Gekirindan.mra (UNAVAILABLE → MATCHED). Approved source or master eligibility changed
-- NEW Complete MATCH: Grid Seeker — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Grid Seeker.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
-- NEW Complete MATCH: RayForce — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Gunlock.mra (UNAVAILABLE → MATCHED). Approved source or master eligibility changed
-- NEW Complete MATCH: Twin Cobra II — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Twin Cobra II.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- REMOVED Complete MATCH: 1941: Counter Attack — Coin-OpCollection/Distribution-MiSTerFPGA: _Arcade/1941 - Counter Attack (World 900227) [CoC].mra (MATCHED → AUTHORITY HOLD). Approved source or master eligibility changed
+- REMOVED Complete MATCH: 19XX: The War Against Destiny — jtcores: _Arcade/19XX The War Against Destiny (Europe 960104).mra (MATCHED → AUTHORITY HOLD). Approved source or master eligibility changed
+- NEW Complete MATCH: Bermuda Triangle — meathax/meatcores: _Arcade/_Meatcores/Bermuda Triangle World.mra (UNAVAILABLE → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Bio-ship Paladin — distribution_mister: _Arcade/Bio-ship Paladin [MD].mra (UNAVAILABLE → MATCHED). Approved source or master eligibility changed
+- REMOVED Complete MATCH: Caliber .50 — jtcores: _Arcade/Caliber 50 (Ver. 1.01).mra (MATCHED → AMBIGUOUS). Approved source or master eligibility changed
+- NEW Complete MATCH: Detana!! TwinBee — jtcores: _Arcade/Bells & Whistles (World, version L).mra (UNAVAILABLE → MATCHED). Approved source or master eligibility changed
+- REMOVED Complete MATCH: Gondomania — meathax/meatcores: _Arcade/_MeatCores/Gondomania.mra (MATCHED → AMBIGUOUS). Approved source or master eligibility changed
+- REMOVED Complete MATCH: Great Mahou Daisakusen — jtcores: _Arcade/Dimahoo (Europe 000121).mra (MATCHED → AUTHORITY HOLD). Approved source or master eligibility changed
+- REMOVED Complete MATCH: Mars Matrix — jtcores: _Arcade/Mars Matrix Hyper Solid Shooting (USA 000412).mra (MATCHED → AUTHORITY HOLD). Approved source or master eligibility changed
+- REMOVED Complete MATCH: Mercs — Coin-OpCollection/Distribution-MiSTerFPGA: _Arcade/Mercs (World 900302) [CoC].mra (MATCHED → AUTHORITY HOLD). Approved source or master eligibility changed
+- REMOVED Complete MATCH: Progear — jtcores: _Arcade/Progear (USA 010117).mra (MATCHED → AUTHORITY HOLD). Approved source or master eligibility changed
+- NEW Complete MATCH: World Wars — meathax/meatcores: _Arcade/_Meatcores/World Wars World.mra (UNAVAILABLE → MATCHED). Approved source or master eligibility changed
 
 ## Preservation
 
