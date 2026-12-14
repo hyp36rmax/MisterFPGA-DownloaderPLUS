@@ -41,6 +41,19 @@ DownloaderPLUS delivers only `downloader_pinedra_gpu.ini`, using `overwrite: fal
 
 Normal automatic runtime updates are supported on MiSTer's executable FAT/exFAT `/media/fat` mount. Standard Downloader does not restore Unix execute bits. On a permission-aware filesystem, automatic native updates are not supported: use the original installers and restore permissions through their setup process. The companion setup refuses this profile on `/media/fat`; hardware mount and permission checks remain part of UAT.
 
+## Unified NAOMI subscription
+
+Use `sega-naomi` for both approved native games and the existing Pinedra registration drop-in. It selects approved native-runtime contributors from the Arcade Systems registry, so future supported games can join this subscription without another user configuration entry. Individual `naomi-mvc2` and `naomi-cvs2` subscriptions remain available. Complete already includes their original records; the unified view is not added as a duplicate Complete contributor.
+
+```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/sega-naomi]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/sega-naomi/sega-naomi.json.zip
+```
+
+This integration was verified with MVC2 0.9.7 and CVS2 0.9.6. Published module manifests record the current release versions. Normal future updates resolve official stable MiSTer packages automatically. The unified database references the original standalone payload URLs and archives; it stores no duplicate runtime binaries. All configurations share identical file destinations, hashes, sizes, installer ownership and activation. Standard Update All updates managed files directly and does not execute setup or update scripts. Initial setup, official Pinedra ownership, game data and user configuration remain unchanged.
+
+Physical MiSTer Update All, first-run installation, permissions, launch and gameplay validation are still outstanding. Published metadata checks and isolated installer tests do not constitute hardware acceptance.
+
 ## MVC2 unlock default
 
 The original MVC2 installer alone does not establish this DownloaderPLUS default. The optional `downloaderplus_mvc2_setup_unlock_all` creates `games/mvc2/mvc2.cfg` with:

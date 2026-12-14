@@ -47,7 +47,7 @@
       "include_required_cores": true
     },
     "capcom-cps3": {
-      "authority": "jtcores",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
       "management_state": "managed",
       "include_in_arcade_systems_complete": true,
       "destination_roots": [
@@ -750,6 +750,15 @@
         "_Arcade/_Arcade Systems/_PGM2 (EZIO)"
       ],
       "include_required_cores": true
+    },
+    "sega-naomi": {
+      "authority": "DownloaderPLUS",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": false,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_SEGA NAOMI"
+      ],
+      "include_required_cores": false
     }
   },
   "reserved_authorities": {
@@ -783,7 +792,8 @@
     "_TECHNOS TA-0015 & TA-0017": "Coin-OpCollection/Distribution-MiSTerFPGA",
     "_TOAPLAN MIN16-02": "Coin-OpCollection/Distribution-MiSTerFPGA",
     "_SEIBU SEI-8608": "Coin-OpCollection/Distribution-MiSTerFPGA",
-    "_TAITO A54": "Coin-OpCollection/Distribution-MiSTerFPGA"
+    "_TAITO A54": "Coin-OpCollection/Distribution-MiSTerFPGA",
+    "_CAPCOM CPS3": "Coin-OpCollection/Distribution-MiSTerFPGA"
   },
   "catalog_only_systems": []
 }

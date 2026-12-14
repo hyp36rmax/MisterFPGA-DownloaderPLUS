@@ -65,11 +65,16 @@ def load_module(name, root=ROOT):
             if 'preserve_source_filter' in config:
                 fields.add('preserve_source_filter')
                 if config['preserve_source_filter'] is not True:raise ValidationError('Invalid source filter preservation policy')
+        if mode=="complete" and (name=='sega-naomi' or 'collection_scope' in config):
+            fields.add('collection_scope')
+            if (name!='sega-naomi' or config.get('collection_scope')!='native-runtime'
+                    or config['include_required_cores'] is not False or config['authority']!='DownloaderPLUS'):
+                raise ValidationError('Invalid native aggregation scope')
         if mode=="documentation":fields.add("systems")
         if set(config)!=fields or config["name"]!=name or config["derived_db_id"]!="hyp36rmax/MisterFPGA-DownloaderPLUS/"+name:
             raise ValidationError("Invalid Arcade Systems configuration")
         if mode=="coinop-family":
-            if name in {"capcom-cps1","capcom-cps15","capcom-cps2"} and config.get("preserve_source_filter") is not True:
+            if name in {"capcom-cps1","capcom-cps15","capcom-cps2","capcom-cps3"} and config.get("preserve_source_filter") is not True:
                 raise ValidationError("Licensed CPS modules require source filter preservation")
             from tools.common.coinop_families import AUTHORITY, families
             if config.get('include_required_cores'):

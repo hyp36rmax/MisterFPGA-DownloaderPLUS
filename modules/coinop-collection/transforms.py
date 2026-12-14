@@ -84,6 +84,8 @@ def validate_schema(database, config):
             require(type(record) is dict, f"Invalid record: {path}")
             required = {"hash", "size", "tags"} if category == "files" else {"tags"}
             allowed = required | ({"tangle", "url"} if category == "files" else {"path"})
+            if category == "files" and path == "games/mame/sfiii3_hc.zip":
+                allowed.add("path")
             require(required <= set(record) <= allowed, f"Unrecognized record schema: {path}")
             require(type(record["tags"]) is list and all(type(tag) is int and tag in tag_ids
                     for tag in record["tags"]), f"Malformed tags: {path}")
@@ -97,7 +99,7 @@ def validate_schema(database, config):
                     require(type(record["tangle"]) is list and bool(record["tangle"])
                             and all(isinstance(item, str) and bool(item) for item in record["tangle"]),
                             f"Malformed tangles: {path}")
-            elif "path" in record:
+            if "path" in record:
                 require(record["path"] == "pext", f"Unknown storage classification: {path}")
     files, folders = set(database["files"]), set(database["folders"])
     folded_files = {path.casefold() for path in files}

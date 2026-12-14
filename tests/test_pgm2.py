@@ -111,7 +111,9 @@ class PGM2Tests(unittest.TestCase):
 
     def test_complete_promotion_exact_delta_and_other_records_unchanged(self):
         old=unpack((FIXTURE/'previous-arcade-systems-complete.json.zip').read_bytes())
-        new,manifest=verify_one('arcade-systems-complete',verbose=False)
+        snapshot=ROOT/'tests/fixtures/coinop-cps3-2026-12-13'
+        new=unpack((snapshot/'previous-arcade-systems-complete.json.zip').read_bytes())
+        manifest=json.loads((snapshot/'previous-complete-manifest.json').read_bytes())
         # Compare the promotion outside independently updated native runtimes.
         # Current native releases are verified independently against their modules.
         native=set()

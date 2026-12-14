@@ -45,6 +45,9 @@ class ManagedCoreDependencyTests(unittest.TestCase):
         pgm2=unpack((ROOT/'tests/fixtures/pgm2-ezio-2026-12-06/mra-evidence.json.zip').read_bytes())
         for path,e in pgm2.items():
             raw=mra_bytes(e);cls.references[hashlib.md5(raw).hexdigest()]={'reference':mra_reference(raw,path),'size':len(raw)}
+        cps3=ROOT/'tests/fixtures/coinop-cps3-2026-12-13'
+        for path,e in unpack((cps3/'mra-evidence.json.zip').read_bytes()).items():
+            raw=mra_bytes(e);cls.references[hashlib.md5(raw).hexdigest()]={'reference':mra_reference(raw,path),'size':len(raw)}
         cls.databases = {n: unpack((ROOT/'dist'/n/(n+'.json.zip')).read_bytes()) for n in cls.before}
         cls.databases['pgm2-ezio-arcade-systems']=unpack((ROOT/'dist/pgm2-ezio-arcade-systems/pgm2-ezio-arcade-systems.json.zip').read_bytes())
         cls.complete = unpack((ROOT/'dist/arcade-systems-complete/arcade-systems-complete.json.zip').read_bytes())
@@ -75,12 +78,12 @@ class ManagedCoreDependencyTests(unittest.TestCase):
         self.assertEqual(len(self.databases),74)
         for name, database in self.databases.items():
             with self.subTest(module=name): self.check_dependencies(database)
-        self.assertEqual(len(self.check_dependencies(self.complete)),186)
+        self.assertEqual(len(self.check_dependencies(self.complete)),191)
         inventory=expanded_inventory(self.complete)
         self.assertEqual(sum(is_mra(p) and not any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),704)
-        self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1325)
+        self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1392)
         native={p for n in ('pinedra-gpu','naomi-mvc2','naomi-cvs2') for p in expanded_inventory(verify_one(n,verbose=False)[0])['files']}
-        self.assertEqual(len(set(inventory['files'])-native),2222)
+        self.assertEqual(len(set(inventory['files'])-native),2294)
         self.assertTrue(native<=set(inventory['files']))
 
     def test_multiple_individuals_complete_and_official_subscription_can_share(self):
@@ -109,13 +112,20 @@ class ManagedCoreDependencyTests(unittest.TestCase):
             for path,record in database['files'].items():
                 if not path.endswith('.rbf'): continue
                 proof=evidence.get(path)
-                if name in {'coinop-collection','capcom-cps2'}:
+                if name=='capcom-cps2':
                     source=unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/coinop-db.json.zip').read_bytes())
+                    proof=dict(source['files'][path],url=source['files'][path].get('url',source['base_files_url']+quote(path)))
+                if name in {'coinop-collection','capcom-cps3'}:
+                    source=unpack((ROOT/'tests/fixtures/coinop-cps3-2026-12-13/coinop-db.json.zip').read_bytes())
                     proof=dict(source['files'][path],url=source['files'][path].get('url',source['base_files_url']+quote(path)))
                 self.assertEqual((record['hash'],record['size']),(proof['hash'],proof['size']))
                 self.assertEqual(record.get('url',database.get('base_files_url','')+quote(path)),proof['url'])
             for oldpath in self.before.get(name,{'before_cores':[]})['before_cores']:
                 if oldpath not in database['files']:
+                    if name=='capcom-cps3':
+                        self.assertEqual(oldpath,'_Arcade/cores/jtcps3.rbf')
+                        self.assertEqual(sum(p.endswith('.rbf') for p in database['files']),6)
+                        continue
                     if name=='capcom-cps2':
                         self.assertEqual(oldpath,'_Arcade/cores/jtcps2.rbf')
                         self.assertEqual(sum(p.endswith('.rbf') for p in database['files']),41)
@@ -142,8 +152,11 @@ class ManagedCoreDependencyTests(unittest.TestCase):
                 provenance=json.loads((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/provenance.json').read_bytes())
                 expected={'_Arcade/_Arcade Systems/_CAPCOM CPS2/'+p[len('_Arcade/'):] for p in provenance['cps2_mra_paths']}
                 self.assertEqual(paths,expected)
+            elif name=='capcom-cps3':
+                provenance=json.loads((ROOT/'tests/fixtures/coinop-cps3-2026-12-13/provenance.json').read_bytes())
+                self.assertEqual(paths,{'_Arcade/_Arcade Systems/_CAPCOM CPS3/'+p[len('_Arcade/'):] for p in provenance['cps3_mra_paths']})
             elif name=='coinop-collection':
-                source=unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/coinop-db.json.zip').read_bytes())
+                source=unpack((ROOT/'tests/fixtures/coinop-cps3-2026-12-13/coinop-db.json.zip').read_bytes())
                 expected={'_Arcade/_Coin-Op Collection/'+p[len('_Arcade/'):] for p in source['files'] if is_mra(p)}
                 self.assertEqual(paths,expected)
             elif name=='pgm2-ezio-arcade-systems':

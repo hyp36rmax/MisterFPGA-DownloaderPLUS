@@ -115,6 +115,7 @@ class Model2BCIntegrationTests(unittest.TestCase):
         for name in ('capcom-cps1','capcom-cps15'):
             conventional[name]=unpack((migration/('previous-'+name.removeprefix('capcom-')+'.json.zip')).read_bytes())
         conventional['capcom-cps2']=unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/previous-capcom-cps2.json.zip').read_bytes())
+        conventional['capcom-cps3']=unpack((ROOT/'tests/fixtures/coinop-cps3-2026-12-13/previous-capcom-cps3.json.zip').read_bytes())
         pgm2=ROOT/'tests/fixtures/pgm2-ezio-2026-12-06'
         conventional.pop('pgm2-ezio-arcade-systems')
         conventional['arcade-systems-reserve']=unpack((pgm2/'previous-arcade-systems-reserve.json.zip').read_bytes())

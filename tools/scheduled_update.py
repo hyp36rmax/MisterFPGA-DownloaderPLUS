@@ -120,6 +120,10 @@ def collect(root=ROOT):
         for name in update_group(owner):
             print(canonical_json(build(name, source_cache=cache)).decode('utf-8'), flush=True)
         validate(root)
+    for name in names:
+        config,_=load_module(name)
+        if config.get('source_mode')=='complete' and name!='arcade-systems-complete' and name not in held:
+            build(name,source_cache=cache)
     if 'arcade-systems-complete' not in held:
         build('arcade-systems-complete', source_cache=cache)
     else:
