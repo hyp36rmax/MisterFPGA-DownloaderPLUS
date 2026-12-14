@@ -2,6 +2,8 @@ import copy
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from test_cps import historical_module
 
 from tools.build import build
 from tools.common.database import ValidationError,package,unpack
@@ -14,7 +16,9 @@ FIXTURE=ROOT/'tests/fixtures/cps3-filter-conflict.db.json.zip'
 
 class DerivedFilterTests(unittest.TestCase):
     def setUp(self):
-        self.config,self.policy=load_module('capcom-cps3');self.source=unpack(FIXTURE.read_bytes())
+        mocked=patch('tools.build.load_module',side_effect=historical_module)
+        mocked.start();self.addCleanup(mocked.stop)
+        self.config,self.policy=historical_module('capcom-cps3');self.source=unpack(FIXTURE.read_bytes())
 
     def test_confirmed_cps3_six_to_zero_conflict_then_six_installable(self):
         self.assertEqual(self.source['default_options']['filter'],'[MiSTer] !jtbeta')
@@ -116,12 +120,11 @@ class DerivedFilterTests(unittest.TestCase):
     def test_all_other_purpose_built_modules_preserve_defaults(self):
         rows=audit()
         for r in rows:
-            if r['module'] in {'capcom-cps1','capcom-cps15','capcom-cps2'}:
+            if r['module'] in {'capcom-cps1','capcom-cps15','capcom-cps2','capcom-cps3'}:
                 self.assertFalse(r['derived_policy_applied'])
                 self.assertEqual(r['source_default_filter'],r['generated_default_filter'])
                 continue
-            if r['module']=='capcom-cps3':self.assertTrue(r['derived_policy_applied'])
-            elif r['module'].startswith('coinop-'):
+            if r['module'].startswith('coinop-'):
                 self.assertEqual(r['generated_default_filter'],'[MiSTer]')
                 self.assertTrue(r['derived_policy_applied'])
             else:

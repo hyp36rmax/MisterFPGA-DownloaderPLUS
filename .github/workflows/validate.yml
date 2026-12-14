@@ -67,12 +67,8 @@ jobs:
         run: python tools/audit_coinop_coverage.py
       - name: Audit hardware-module default filters
         run: python tools/audit_filters.py
-      - name: Verify remaining JTCORES CPS selections through both CLIs
-        run: |
-          for module in capcom-cps3; do
-            python tools/build.py --module "$module" --upstream-file tests/fixtures/jtcores-2026-09-30.db.json.zip --output-dir "$RUNNER_TEMP/$module"
-            python tools/validate.py --module "$module" --upstream tests/fixtures/jtcores-2026-09-30.db.json.zip --generated "$RUNNER_TEMP/$module/$module.json.zip"
-          done
+      - name: Verify Coin-Op CPS3 source selection and tracked-file migration
+        run: python -m unittest discover -s tests -p test_coinop_cps3.py -v
       - name: Verify official ST-V selective archive through both CLIs
         run: |
           python tools/build.py --module sega-stv --upstream-file tests/fixtures/mister-2026-09-30.db.json.zip --output-dir "$RUNNER_TEMP/stv"

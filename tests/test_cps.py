@@ -9,13 +9,23 @@ from unittest.mock import patch
 from tools.build import build
 from tools.common.database import ValidationError, package, unpack
 from tools.common.engine import ROOT, load_module, transform, validate_output
-from tools.common.selection import select_database, verify_payloads
+from tools.common.selection import select_database, verify_payloads, DatabasePolicy
+import json
 
 MODULES = ('capcom-cps3',)
 FIXTURE = ROOT/'tests/fixtures/jtcores-2026-09-30.db.json.zip'
 
 
+def historical_module(name):
+    config=json.loads((ROOT/'tests/fixtures/coinop-cps3-2026-12-13/previous-capcom-cps3-module.json').read_bytes())
+    return config,DatabasePolicy(config)
+
+
 class CpsTests(unittest.TestCase):
+    def setUp(self):
+        mocked=patch("tools.build.load_module",side_effect=historical_module)
+        mocked.start();self.addCleanup(mocked.stop)
+
     def source(self):
         return unpack(FIXTURE.read_bytes(), 'jtbindb.json')
 
@@ -23,7 +33,7 @@ class CpsTests(unittest.TestCase):
         database = self.source()
         inventories = []
         for name in MODULES:
-            config, policy = load_module(name)
+            config, policy = historical_module(name)
             selected = select_database(database,config,policy)
             tid = database['tag_dictionary'][config['selection_tags'][0]]
             expected = {p:r for p,r in database['files'].items() if tid in r['tags'] and (p.endswith('.mra') or p.endswith('.rbf'))}
@@ -50,11 +60,11 @@ class CpsTests(unittest.TestCase):
         for category in ('files','folders'):
             for r in changed[category].values(): r['tags']=[t+1000 for t in r['tags']]
         for name in MODULES:
-            config,policy=load_module(name)
+            config,policy=historical_module(name)
             self.assertEqual(set(select_database(original,config,policy)['files']),set(select_database(changed,config,policy)['files']))
 
     def test_missing_or_ambiguous_classification_fails(self):
-        config,policy=load_module(MODULES[0])
+        config,policy=historical_module(MODULES[0])
         for kind in ('missing','alias','mixed'):
             d=self.source(); tag=config['selection_tags'][0]
             if kind=='missing':d['tag_dictionary'].pop(tag)
@@ -65,7 +75,7 @@ class CpsTests(unittest.TestCase):
             with self.subTest(kind=kind),self.assertRaises(ValidationError):select_database(d,config,policy)
 
     def test_normal_additions_removals_and_no_alternatives(self):
-        config,policy=load_module(MODULES[0]);d=self.source()
+        config,policy=historical_module(MODULES[0]);d=self.source()
         selected=select_database(d,config,policy);primary=next(p for p in selected['files'] if '_alternatives' not in p)
         d['files']['_Arcade/New CPS Game.mra']=copy.deepcopy(d['files'][primary]);d['files'].pop(primary)
         tid=d['tag_dictionary'][config['selection_tags'][0]]
@@ -80,7 +90,7 @@ class CpsTests(unittest.TestCase):
 
     def test_reference_verification_against_authoritative_inventory(self):
         import hashlib
-        config,policy=load_module(MODULES[0]);d=self.source();source=select_database(d,config,policy)
+        config,policy=historical_module(MODULES[0]);d=self.source();source=select_database(d,config,policy)
         path=next(iter(source['files']));payload=b'<misterromdescription><rbf>jtcps3</rbf><rom zip="user-supplied.zip"/></misterromdescription>'
         source['files']={path:{**source['files'][path],'hash':hashlib.md5(payload).hexdigest(),'size':len(payload)}}
         seen=[]
@@ -91,7 +101,7 @@ class CpsTests(unittest.TestCase):
         with self.assertRaises(ValidationError):verify_payloads(source,fetcher=fetcher,core_database=d,config=config)
 
     def test_malformed_selected_paths_and_collisions_rejected(self):
-        config,policy=load_module(MODULES[0]);original=self.source()
+        config,policy=historical_module(MODULES[0]);original=self.source()
         p=next(p for p,r in original['files'].items() if original['tag_dictionary'][config['selection_tags'][0]] in r['tags'] and p.endswith('.mra'))
         for bad in ('_Arcade/../Bad.mra','_Arcade/Bad?.mra','_Arcade/Bad./Game.mra',p.upper()):
             d=copy.deepcopy(original);d['files'][bad]=copy.deepcopy(d['files'][p])
@@ -114,7 +124,7 @@ class CpsTests(unittest.TestCase):
             self.assertEqual(fetcher.call_count,1)
 
     def test_filter_folder_and_url_tampering_rejected(self):
-        config,policy=load_module(MODULES[0]);s=select_database(self.source(),config,policy);original=transform(s,config,policy)
+        config,policy=historical_module(MODULES[0]);s=select_database(self.source(),config,policy);original=transform(s,config,policy)
         for field in ('filter','folder','url'):
             g=copy.deepcopy(original)
             if field=='filter':g['default_options']['filter']='changed'
@@ -123,7 +133,7 @@ class CpsTests(unittest.TestCase):
             with self.subTest(field=field),self.assertRaises(ValidationError):validate_output(s,g,config,policy)
 
     def test_failed_selector_update_keeps_last_good(self):
-        config,policy=load_module(MODULES[0])
+        config,policy=historical_module(MODULES[0])
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp);build(MODULES[0],upstream_file=FIXTURE,output_root=out)
             before={p.name:p.read_bytes() for p in out.iterdir()}

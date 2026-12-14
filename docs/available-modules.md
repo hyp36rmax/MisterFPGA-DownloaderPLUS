@@ -1,6 +1,6 @@
 # Available Modules
 
-Managed arcade MRA modules include their declared required original RBF records at `_Arcade/cores/`; Complete aggregates those same records. Native NAOMI games use the official Pinedra installation and STG collections own no cores. STG collections keep their existing core policy. See the [dependency audit](managed-core-dependencies.md). SEGA NAOMI components are also included in Complete with the same managed files as their individual subscriptions. Pinedra stays on its official subscription; initial setup remains manual. See the [NAOMI installation guide](naomi-pinedra.md).
+Managed arcade MRA modules include their declared required original RBF records at `_Arcade/cores/`; Complete aggregates those same records. Native NAOMI games use the official Pinedra installation and STG collections own no cores. STG collections keep their existing core policy. See the [dependency audit](managed-core-dependencies.md). SEGA NAOMI has a unified `sega-naomi` subscription. Its components are also included in Complete with the same managed files as their individual subscriptions. Pinedra stays on its official subscription; initial setup remains manual. See the [NAOMI installation guide](naomi-pinedra.md).
 
 Complete and `pinedra-gpu` deliver the official subscription drop-in at the FAT root. Pinedra installation files arrive from its own database on the next Update All.
 
@@ -24,7 +24,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | CAPCOM CPS1 | Coin-Op database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS1/` | `capcom-cps1.json.zip` |
 | CAPCOM CPS1.5 | Coin-Op database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS1.5/` | `capcom-cps15.json.zip` |
 | CAPCOM CPS2 | Coin-Op database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS2/` | `capcom-cps2.json.zip` |
-| CAPCOM CPS3 | JTCORES database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS3/` | `capcom-cps3.json.zip` |
+| CAPCOM CPS3 | Coin-Op database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS3/` | `capcom-cps3.json.zip` |
 | CAPCOM ZN-1 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_CAPCOM ZN-1/` | `capcom-zn1.json.zip` |
 | CAPCOM ZN-2 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_CAPCOM ZN-2/` | `capcom-zn2.json.zip` |
 | DATA EAST DECO-16 | Coin-Op database selection | `_Arcade/_Arcade Systems/_DATA EAST DECO-16/` | `coinop-data-east-deco-16.json.zip` |
@@ -64,6 +64,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | SEGA MODEL 2A | alphanu1 release distribution | `_Arcade/_Arcade Systems/_SEGA MODEL 2A/` | `sega-model2a.json.zip` |
 | SEGA MODEL 2B | alphanu1 release distribution | `_Arcade/_Arcade Systems/_SEGA MODEL 2B/` | `sega-model2b.json.zip` |
 | SEGA MODEL 2C | alphanu1 release distribution | `_Arcade/_Arcade Systems/_SEGA MODEL 2C/` | `sega-model2c.json.zip` |
+| SEGA NAOMI | Native ARM/Pinedra aggregate | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `sega-naomi.json.zip` |
 | SEGA NAOMI — Capcom vs. SNK 2 | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `naomi-cvs2.json.zip` |
 | SEGA NAOMI — Marvel vs. Capcom 2 | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `naomi-mvc2.json.zip` |
 | SEGA ST-V | Official MiSTer database selection | `_Arcade/_Arcade Systems/_SEGA ST-V/` | `sega-stv.json.zip` |
@@ -104,8 +105,8 @@ Current published records, including selective archive members. These are file i
 | Complete record | Count |
 |---|---:|
 | Primary MRAs | 704 |
-| Alternative MRAs | 1325 |
-| RBF records | 186 |
+| Alternative MRAs | 1392 |
+| RBF records | 191 |
 | Unique file destinations | [Complete manifest](../dist/arcade-systems-complete/manifest.json) |
 
 ## Source and core records
@@ -120,7 +121,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `arcade-stg-complete` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-tate` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-yoko` | `Multiple approved sources` | Collection | 0 |
-| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 186 |
+| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 191 |
 | `arcade-systems-reserve` | `DownloaderPLUS` | Reserve | 0 |
 | `atari-system1` | `distribution_mister` | Managed | 1 |
 | `atari-system2` | `distribution_mister` | Managed | 1 |
@@ -129,10 +130,10 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `capcom-cps1` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 27 |
 | `capcom-cps15` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 5 |
 | `capcom-cps2` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 41 |
-| `capcom-cps3` | `jtcores` | Managed | 1 |
+| `capcom-cps3` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 6 |
 | `capcom-zn1` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `capcom-zn2` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
-| `coinop-collection` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 129 |
+| `coinop-collection` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 135 |
 | `coinop-data-east-deco-16` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 16 |
 | `coinop-data-east-deco-32` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
 | `coinop-data-east-deco-8` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 2 |
@@ -184,6 +185,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `sega-model2a` | `alphanu1` | Managed | 1 |
 | `sega-model2b` | `alphanu1` | Managed | 1 |
 | `sega-model2c` | `alphanu1` | Managed | 1 |
+| `sega-naomi` | `DownloaderPLUS` | Managed | 0 |
 | `sega-stv` | `distribution_mister` | Managed | 1 |
 | `sega-system1` | `distribution_mister` | Managed | 1 |
 | `sega-system16` | `jtcores` | Managed | 2 |

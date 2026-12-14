@@ -115,11 +115,23 @@ def collect(root=ROOT):
     subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], cwd=root, check=True)
     cache = {}
     held, holds = classification_holds(cache, names)
+    refreshed = set()
     for owner in owners:
         if owner in held:continue
         for name in update_group(owner):
             print(canonical_json(build(name, source_cache=cache)).decode('utf-8'), flush=True)
+        # Keep a native view current before whole-distribution validation reads it.
+        if load_module(owner)[0].get('source_mode')=='native-runtime':
+            for name in names:
+                config,_=load_module(name)
+                if config.get('source_mode')=='complete' and config.get('collection_scope')=='native-runtime' and name not in held:
+                    build(name,source_cache=cache)
+                    refreshed.add(name)
         validate(root)
+    for name in names:
+        config,_=load_module(name)
+        if config.get('source_mode')=='complete' and name!='arcade-systems-complete' and name not in held and name not in refreshed:
+            build(name,source_cache=cache)
     if 'arcade-systems-complete' not in held:
         build('arcade-systems-complete', source_cache=cache)
     else:

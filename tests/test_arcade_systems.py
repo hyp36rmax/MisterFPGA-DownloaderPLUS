@@ -166,7 +166,8 @@ class ArcadeSystemsTests(unittest.TestCase):
         self.assertEqual(filter_counts(d)['filtered_primary_mras'],0)
         self.assertEqual(package(d),package(copy.deepcopy(d)))
         cps=unpack((ROOT/'dist/capcom-cps3/capcom-cps3.json.zip').read_bytes())
-        self.assertEqual(cps['default_options']['filter'],'[MiSTer]')
+        source=json.loads((ROOT/'dist/capcom-cps3/manifest.json').read_bytes())['source_database']
+        self.assertEqual(cps['default_options'],source['default_options'])
 
     def test_complete_archive_member_sources_and_hierarchy_are_preserved(self):
         source=unpack((ROOT/'dist/sega-stv/sega-stv.json.zip').read_bytes())

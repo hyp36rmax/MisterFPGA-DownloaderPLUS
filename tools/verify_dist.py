@@ -37,6 +37,13 @@ def verify_assembly(name,root=ROOT):
             raise ValidationError('Reserve contains payloads: '+name)
         if any(manifest['validation'].get(k)!=v for k,v in report.items()):raise ValidationError('Coin-Op validation report mismatch')
     else:
+        if config.get('collection_scope')=='native-runtime':
+            from tools.common.arcade_systems import aggregate_members
+            if set(manifest['source_databases'])!=set(aggregate_members(config,root)):
+                raise ValidationError('Native aggregate contributor inventory mismatch')
+            for member in aggregate_members(config,root):
+                if manifest['source_databases'][member]!=verify_one(member,root,verbose=False)[0]:
+                    raise ValidationError('Native aggregate contributor is stale: '+member)
         contributors=manifest['source_databases']
         fingerprints={n:digest(canonical_json(d)) for n,d in contributors.items()}
         expected,report=merge_complete(config,contributors,manifest['registry_snapshot'],root)

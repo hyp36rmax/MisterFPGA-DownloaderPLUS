@@ -92,6 +92,10 @@ class NativeNaomiTests(unittest.TestCase):
         before['modules']['capcom-cps15']['authority']='Coin-OpCollection/Distribution-MiSTerFPGA'
         self.assertEqual(current['modules']['capcom-cps2']['authority'],'Coin-OpCollection/Distribution-MiSTerFPGA')
         before['modules']['capcom-cps2']['authority']='Coin-OpCollection/Distribution-MiSTerFPGA'
+        self.assertEqual(current['modules'].pop('sega-naomi')['include_in_arcade_systems_complete'],False)
+        self.assertEqual(current['modules']['capcom-cps3']['authority'],'Coin-OpCollection/Distribution-MiSTerFPGA')
+        before['modules']['capcom-cps3']['authority']='Coin-OpCollection/Distribution-MiSTerFPGA'
+        before['reserved_authorities']['_CAPCOM CPS3']='Coin-OpCollection/Distribution-MiSTerFPGA'
         promoted=current['modules']['pgm2-ezio-arcade-systems']
         self.assertEqual(promoted['authority'],'hyp36rmax/PGM-Mister-EZIOCHIU')
         self.assertEqual(promoted['management_state'],'managed')

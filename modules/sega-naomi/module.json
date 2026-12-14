@@ -1,0 +1,10 @@
+{
+  "name": "sega-naomi",
+  "display_name": "SEGA NAOMI",
+  "source_mode": "complete",
+  "authority": "DownloaderPLUS",
+  "derived_db_id": "hyp36rmax/MisterFPGA-DownloaderPLUS/sega-naomi",
+  "policy_version": 1,
+  "include_required_cores": false,
+  "collection_scope": "native-runtime"
+}

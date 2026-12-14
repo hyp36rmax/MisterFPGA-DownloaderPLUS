@@ -299,9 +299,22 @@ def publish_assembly(config,database,basis,report,resources=None,output_root=Non
     return {'module':config['name'],'changed':changed,**report}
 
 
+def aggregate_members(config, root=ROOT):
+    names=eligible_modules(root)
+    if config.get('collection_scope')=='native-runtime':
+        from tools.common.engine import load_module
+        from tools.common.native_runtime import NAV
+        entries=registry(root)['modules']
+        names=[name for name in names if load_module(name,root)[0].get('source_mode')=='native-runtime'
+               and entries[name]['destination_roots']==[NAV]]
+        require('pinedra-gpu' in names and any(n!='pinedra-gpu' for n in names),
+                'Native aggregate requires approved games and official subscription registration')
+    return names
+
+
 def build_complete(config,output_root=None,root=ROOT):
     from tools.verify_dist import verify_one
-    names=eligible_modules(root)
+    names=aggregate_members(config,root)
     require(bool(names),'No eligible Complete contributors')
     contributions={};fingerprints={}
     for name in names:

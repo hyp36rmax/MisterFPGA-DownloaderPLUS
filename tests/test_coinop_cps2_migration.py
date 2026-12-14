@@ -42,7 +42,7 @@ class CoinOpCPS2MigrationTests(unittest.TestCase):
         cls.config,_=load_module('capcom-cps2')
         cls.cps=verify_one('capcom-cps2',verbose=False)[0]
         cls.complete=unpack((ROOT/'tests/fixtures/pgm2-ezio-2026-12-06/previous-arcade-systems-complete.json.zip').read_bytes())
-        cls.standalone=verify_one('coinop-collection',verbose=False)[0]
+        cls.standalone=unpack((ROOT/'tests/fixtures/coinop-cps3-2026-12-13/previous-coinop-collection.json.zip').read_bytes())
         cls.selected={p:cls.evidence[p] for p in cls.provenance['cps2_mra_paths']}
 
     def test_verified_source_revision_payload_proofs_and_identity(self):
@@ -243,7 +243,9 @@ class CoinOpCPS2MigrationTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 self.assertTrue(build(name,output_root=tmp,source_cache=cache)['changed'])
                 baseline={p.name:p.read_bytes() for p in Path(tmp).iterdir() if p.is_file()}
-                self.assertEqual(baseline[name+'.json.zip'],(ROOT/'dist'/name/(name+'.json.zip')).read_bytes())
+                expected=(ROOT/'tests/fixtures/coinop-cps3-2026-12-13/previous-coinop-collection.json.zip'
+                          if name=='coinop-collection' else ROOT/'dist'/name/(name+'.json.zip'))
+                self.assertEqual(baseline[name+'.json.zip'],expected.read_bytes())
                 self.assertFalse(build(name,output_root=tmp,source_cache=cache)['changed'])
                 self.assertEqual(baseline,{p.name:p.read_bytes() for p in Path(tmp).iterdir() if p.is_file()})
         self.assertEqual(before,{p:digest(p.read_bytes()) for p in before})

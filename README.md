@@ -90,7 +90,7 @@ Managed systems use approved upstream sources to download and organize supported
 
 Managed arcade MRA modules include their declared required RBF records at `_Arcade/cores/`. Downloads come from the original developers. Native NAOMI games use the official Pinedra installation instead; STG collections own no cores. See [current source and core records](docs/available-modules.md#source-and-core-records).
 
-CPS1, CPS1.5 / CPS Dash and CPS2 use Coin-Op Collection; CPS3 uses JTCORES. Coin-Op filters and account/device authorization remain in effect. The individual defaults exclude their selected inventory; Complete retains its existing user-controlled filter. See the [CPS2 migration report](docs/cps2-migration.md).
+CPS1, CPS1.5 / CPS Dash and CPS2 use Coin-Op Collection; CPS3 now also uses Coin-Op Collection. Coin-Op filters and account/device authorization remain in effect. The individual defaults exclude their selected inventory; Complete retains its existing user-controlled filter. See the [CPS2 migration report](docs/cps2-migration.md).
 
 ### Reserve Folders
 
@@ -312,7 +312,7 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 
 ### CAPCOM
 
-CPS1, CPS1.5 and CPS2 use Coin-Op’s licensed implementations and include their original core records. Follow Coin-Op’s account/device authorization requirements. CPS3 uses JTCORES. See the [CPS2 migration and retained JTCORES variants](docs/cps2-migration.md).
+CPS1, CPS1.5 and CPS2 use Coin-Op’s licensed implementations and include their original core records. Follow Coin-Op’s account/device authorization requirements. CPS3 now also uses Coin-Op Collection. See the [CPS2 migration and retained JTCORES variants](docs/cps2-migration.md). CPS3 includes six games, 78 regional/revision alternatives and six original cores. This is an upstream beta release using the existing Coin-Op registration and key requirements. See the [CPS3 integration report](docs/cps3-integration.md).
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/capcom-cps1]
@@ -474,6 +474,9 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 ### SEGA
 
 ```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/sega-naomi]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/sega-naomi/sega-naomi.json.zip
+
 [hyp36rmax/MisterFPGA-DownloaderPLUS/sega-xboard]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/sega-xboard/sega-xboard.json.zip
 
@@ -712,7 +715,7 @@ Refer to the original developer for compatibility notes and known issues.
 
 ## SEGA NAOMI on ARM and Pinedra
 
-Marvel vs. Capcom 2 and Capcom vs. SNK 2 run on the ARM processor with the shared Pinedra GPU. Complete includes the same approved files as the individual `naomi-mvc2` and `naomi-cvs2` modules. You supply the game data.
+Marvel vs. Capcom 2 and Capcom vs. SNK 2 run on the ARM processor with the shared Pinedra GPU. Complete and the unified `sega-naomi` subscription include the same approved files as the individual `naomi-mvc2` and `naomi-cvs2` modules, plus the existing Pinedra subscription drop-in. You supply the game data.
 
 Complete installs `downloader_pinedra_gpu.ini` in the FAT root. Run Update All again to discover the official Pinedra subscription and download its installation files. Existing drop-ins are preserved during normal updates. Downloader handles duplicate subscriptions using its normal precedence rules. For individual game subscriptions, add the DownloaderPLUS `pinedra-gpu` module or enable the official database yourself:
 
@@ -727,7 +730,7 @@ Optionally run `downloaderplus_mvc2_setup_unlock_all` for **MVC2 Setup + Unlock 
 
 `_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only the direct MVC2 and CVS2 Arcade MGL launchers. The original `_Other` entries remain available. Pinedra keeps ownership of its GPU, driver, libraries and updates. No setup script runs automatically.
 
-The `pinedra-gpu` module supplies only the subscription drop-in and retains its existing ID and URL. It installs no Pinedra scripts or binaries. See the [final ownership and cleanup audit](docs/pinedra-final-cleanup.md), [installation, updates and cleanup](docs/naomi-pinedra.md), [official Pinedra configuration](docs/pinedra-subscription-registration.md) and the [source audit](docs/naomi-pinedra-audit.md). Physical MiSTer UAT remains outstanding.
+The unified `sega-naomi` subscription is the single entry for current and future approved NAOMI games; the individual game subscriptions remain available. The `pinedra-gpu` module supplies only the subscription drop-in and retains its existing ID and URL. It installs no Pinedra scripts or binaries. See the [final ownership and cleanup audit](docs/pinedra-final-cleanup.md), [installation, updates and cleanup](docs/naomi-pinedra.md), [official Pinedra configuration](docs/pinedra-subscription-registration.md) and the [source audit](docs/naomi-pinedra-audit.md). Physical MiSTer UAT remains outstanding.
 
 ## How Updates Work
 

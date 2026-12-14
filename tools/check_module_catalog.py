@@ -36,7 +36,7 @@ def source_label(config, root):
     if mode == 'transformation':
         return 'Authoritative database transformation'
     if mode == 'complete':
-        return 'Approved Arcade Systems aggregate'
+        return 'Native ARM/Pinedra aggregate' if config.get('collection_scope')=='native-runtime' else 'Approved Arcade Systems aggregate'
     if mode == 'documentation':
         return 'Navigation guidance'
     if mode == 'coinop-family':
@@ -79,6 +79,9 @@ def published_inventory(root=ROOT):
         mode = config.get('source_mode')
         if mode == 'collection':
             destination = config['destination']
+        elif mode=='complete' and config.get('collection_scope')=='native-runtime':
+            from tools.common.native_runtime import NAV
+            destination=NAV
         elif mode in {'complete', 'documentation'}:
             destination = NAMESPACE.rstrip('/')
         elif name in approved:
