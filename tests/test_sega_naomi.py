@@ -106,16 +106,21 @@ class SegaNaomiTests(unittest.TestCase):
     def test_scheduled_cycle_refreshes_the_unified_view_after_native_sources(self):
         from tools import scheduled_update as updater
         names=['naomi-mvc2','sega-naomi','arcade-systems-complete']
-        def config(name):return ({'source_mode':'native-runtime' if name=='naomi-mvc2' else 'complete'},None)
+        def config(name):
+            c={'source_mode':'native-runtime' if name=='naomi-mvc2' else 'complete'}
+            if name=='sega-naomi':c['collection_scope']='native-runtime'
+            return c,None
+        events=[]
         def git(*args,**kwargs):
             return 'dist/sega-naomi/manifest.json\0' if args[:2]==('diff','--name-only') else ''
         with patch.object(updater,'discover_modules',return_value=names), \
              patch.object(updater,'load_module',side_effect=config),patch.object(updater,'git',side_effect=git), \
              patch.object(updater,'classification_holds',return_value=(set(),[])), \
-             patch.object(updater.subprocess,'run'),patch.object(updater,'validate'), \
-             patch.object(updater,'update_group',side_effect=lambda name:[name]),patch.object(updater,'build',return_value={}) as build:
+             patch.object(updater.subprocess,'run'),patch.object(updater,'validate',side_effect=lambda *a:events.append('validate')), \
+             patch.object(updater,'update_group',side_effect=lambda name:[name]),patch.object(updater,'build',side_effect=lambda name,**kw:(events.append(name) or {})) as build:
             publication=updater.collect()
         self.assertEqual([c.args[0] for c in build.call_args_list],names)
+        self.assertLess(events.index('sega-naomi'),events.index('validate'))
         self.assertEqual(publication['modules'],['sega-naomi'])
 
     def test_missing_or_stale_sources_fail_and_repeat_generation_is_unchanged(self):
