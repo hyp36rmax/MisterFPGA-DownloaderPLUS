@@ -1,0 +1,8 @@
+{
+  "name": "arcade-fgc",
+  "display_name": "Arcade FGC",
+  "source_mode": "collection",
+  "derived_db_id": "hyp36rmax/MisterFPGA-DownloaderPLUS/arcade-fgc",
+  "policy_version": 1,
+  "destination": "_@rcade FGC"
+}

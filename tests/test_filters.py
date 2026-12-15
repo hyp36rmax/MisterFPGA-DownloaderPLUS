@@ -120,7 +120,7 @@ class DerivedFilterTests(unittest.TestCase):
     def test_all_other_purpose_built_modules_preserve_defaults(self):
         rows=audit()
         for r in rows:
-            if r['module'] in {'capcom-cps1','capcom-cps15','capcom-cps2','capcom-cps3'}:
+            if r['module'] in {'capcom-cps1','capcom-cps15','capcom-cps2','capcom-cps3','arcade-fgc'}:
                 self.assertFalse(r['derived_policy_applied'])
                 self.assertEqual(r['source_default_filter'],r['generated_default_filter'])
                 continue

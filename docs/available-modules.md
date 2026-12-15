@@ -14,6 +14,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | Arcade Systems Reserve | Navigation guidance | `_Arcade/_Arcade Systems/` | `arcade-systems-reserve.json.zip` |
 | PGM (Ezio) — Arcade Systems | Shared PGM presentation | `_Arcade/_Arcade Systems/_PGM (EZIO)/` | `pgm-ezio-arcade-systems.json.zip` |
 | ACCLAIM ZN | XelaNotPu database selection | `_Arcade/_Arcade Systems/_ACCLAIM ZN/` | `acclaim-zn.json.zip` |
+| Arcade FGC | Approved multi-source collection | `_@rcade FGC/` | `arcade-fgc.json.zip` |
 | Arcade STG (Complete) | Approved multi-source collection | `_Arcade/_Arcade STG (Complete)/` | `arcade-stg-complete.json.zip` |
 | Arcade STG (TATE) | Approved multi-source collection | `_Arcade/_Arcade STG (TATE)/` | `arcade-stg-tate.json.zip` |
 | Arcade STG (YOKO) | Approved multi-source collection | `_Arcade/_Arcade STG (YOKO)/` | `arcade-stg-yoko.json.zip` |
@@ -98,6 +99,8 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | TOAPLAN MIN16-02 | Coin-Op database selection | `_Arcade/_Arcade Systems/_TOAPLAN MIN16-02/` | `coinop-toaplan-min16-02.json.zip` |
 
 
+Arcade FGC is independent of Complete. It installs original Coin-Op cores in `_@rcade FGC/cores/` for root-level launching and reuses existing native NAOMI destinations. See [FGC installation](arcade-fgc.md) and [generated inventory](../dist/arcade-fgc/coverage.md).
+
 ## Complete inventory
 
 Current published records, including selective archive members. These are file inventories, not gameplay or authorization guarantees. The [Complete manifest](../dist/arcade-systems-complete/manifest.json) records the verified contributors and source snapshots.
@@ -118,6 +121,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | Module | Authority | Status | RBF records |
 |---|---|---|---:|
 | `acclaim-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 2 |
+| `arcade-fgc` | `Multiple approved sources` | Collection | 31 |
 | `arcade-stg-complete` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-tate` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-yoko` | `Multiple approved sources` | Collection | 0 |

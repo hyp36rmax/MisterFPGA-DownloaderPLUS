@@ -22,6 +22,11 @@ def build(name, upstream_file=None, output_root=None, source_cache=None):
         if upstream_file:
             raise ValidationError('Public distribution builds require the approved release source')
         return build_public(config, output_root, source_cache)
+    if name == 'arcade-fgc':
+        from tools.common.fgc_collection import build_collection
+        if upstream_file:
+            raise ValidationError('FGC requires verified Coin-Op and native sources')
+        return build_collection(config, output_root, source_cache=source_cache)
     if config.get('source_mode') == 'collection':
         from tools.common.stg_collection import build_collection
         if upstream_file:

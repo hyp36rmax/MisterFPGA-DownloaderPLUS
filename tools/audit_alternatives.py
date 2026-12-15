@@ -17,11 +17,11 @@ def audit(live=False):
     source_cache = {}
     for name in discover_modules():
         config, policy = load_module(name)
-        if config.get('source_mode') in {'coinop-family','public-distribution','native-runtime'}:
+        if config.get('source_mode') in {'coinop-family','public-distribution','native-runtime'} or name=='arcade-fgc':
             from tools.verify_dist import verify_one
             generated,manifest=verify_one(name,verbose=False)
             report=manifest['validation']
-            rows.append({'module':name,'display_name':config['display_name'],'repository':config['authority'],
+            rows.append({'module':name,'display_name':config['display_name'],'repository':config.get('authority','approved collection sources'),
                          'source_commit':None,'status':'PASS',**report})
             continue
         if config.get('source_mode') not in {'repository', 'database'}:
