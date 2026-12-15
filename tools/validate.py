@@ -22,6 +22,21 @@ def main():
     args = parser.parse_args()
     try:
         config, policy = load_module(args.module)
+        if args.module == 'arcade-fgc':
+            from tools.common.fgc_collection import master, generate
+            from tools.common.database import digest
+            if not args.manifest:
+                raise ValueError('FGC validation requires its source manifest')
+            manifest=parse_json(args.manifest.read_bytes())
+            if manifest['master_sha256']!=digest(canonical_json(master())):
+                raise ValueError('FGC master fingerprint mismatch')
+            if manifest['source_semantic_sha256']!=digest(canonical_json(manifest['source_inventory'])):
+                raise ValueError('FGC source fingerprint mismatch')
+            expected,_,matches,report=generate(config,master(),manifest['source_inventory'])
+            if unpack(args.generated.read_bytes())!=expected or manifest['matches']!=matches or manifest['validation']!=report:
+                raise ValueError('FGC output differs from approved sources')
+            print(canonical_json(report).decode(),end='')
+            return
         if config.get('source_mode') == 'collection':
             from tools.common.stg_collection import checked_matrix, generate
             from tools.common.database import digest

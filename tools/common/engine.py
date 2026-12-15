@@ -50,6 +50,13 @@ def load_module(name, root=ROOT):
         if config['name'] != name:
             raise ValidationError('Public distribution module identity mismatch')
         return config, AssemblyPolicy()
+    if config.get('source_mode') == 'collection' and name == 'arcade-fgc':
+        from tools.common.fgc_collection import FGCPolicy, DESTINATION
+        if config != {'name':name,'display_name':'Arcade FGC','source_mode':'collection',
+                      'derived_db_id':'hyp36rmax/MisterFPGA-DownloaderPLUS/'+name,
+                      'policy_version':1,'destination':DESTINATION}:
+            raise ValidationError('Invalid FGC collection configuration')
+        return config, FGCPolicy()
     if config.get('source_mode') == 'collection':
         from tools.common.stg_collection import CollectionPolicy, COLLECTIONS
         if set(config) != {'name', 'display_name', 'source_mode', 'derived_db_id', 'policy_version', 'destination'} or config['name'] != name or name not in COLLECTIONS or config['destination'] != COLLECTIONS[name][0] or config['derived_db_id'] != 'hyp36rmax/MisterFPGA-DownloaderPLUS/' + name or config['policy_version'] != 1:

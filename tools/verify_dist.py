@@ -68,6 +68,11 @@ def verify_one(name,root=ROOT,verbose=True):
         result=verify(config,root)
         print('Verified '+name+': native release integrity and user-data boundary')
         return result
+    if name == 'arcade-fgc':
+        from tools.common.fgc_collection import verify_collection
+        result=verify_collection(config,root)
+        print('Verified arcade-fgc: approved games, source bytes and shared native ownership')
+        return result
     if config.get('source_mode') == 'collection':
         from tools.common.stg_collection import verify_collection
         result = verify_collection(config, root)

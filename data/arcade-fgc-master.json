@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "id": "sf2",
+      "canonical_title": "Street Fighter II: The World Warrior",
+      "hardware_system": "CAPCOM CPS1",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sf2_mister",
+      "primary_filename": "Street Fighter II - The World Warrior (World 910522) [CoC].mra"
+    },
+    {
+      "id": "sf2ce",
+      "canonical_title": "Street Fighter II: Champion Edition",
+      "hardware_system": "CAPCOM CPS1",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sf2ce_mister",
+      "primary_filename": "Street Fighter II - Champion Edition (World 920513) [CoC].mra"
+    },
+    {
+      "id": "sf2hf",
+      "canonical_title": "Street Fighter II: Hyper Fighting",
+      "hardware_system": "CAPCOM CPS1",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sf2hf_mister",
+      "primary_filename": "Street Fighter II - Hyper Fighting (World 921209) [CoC].mra"
+    },
+    {
+      "id": "slammast",
+      "canonical_title": "Saturday Night Slam Masters",
+      "hardware_system": "CAPCOM CPS1.5",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "slammast_mister",
+      "primary_filename": "Saturday Night Slam Masters (World 930713) [CoC].mra"
+    },
+    {
+      "id": "mbombrd",
+      "canonical_title": "Muscle Bomber Duo: Ultimate Team Battle",
+      "hardware_system": "CAPCOM CPS1.5",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "mbombrd_mister",
+      "primary_filename": "Muscle Bomber Duo - Ultimate Team Battle (World 931206) [CoC].mra"
+    },
+    {
+      "id": "ssf2",
+      "canonical_title": "Super Street Fighter II: The New Challengers",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "ssf2_mister",
+      "primary_filename": "Super Street Fighter II - The New Challengers (World 931005) [CoC].mra"
+    },
+    {
+      "id": "ssf2t",
+      "canonical_title": "Super Street Fighter II Turbo",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "ssf2t_mister",
+      "primary_filename": "Super Street Fighter II Turbo (World 940223) [CoC].mra"
+    },
+    {
+      "id": "hsf2",
+      "canonical_title": "Hyper Street Fighter II: The Anniversary Edition",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "hsf2_mister",
+      "primary_filename": "Hyper Street Fighter II - The Anniversary Edition (USA 040202) [CoC].mra"
+    },
+    {
+      "id": "sfa",
+      "canonical_title": "Street Fighter Alpha",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sfa_mister",
+      "primary_filename": "Street Fighter Alpha - Warriors' Dreams (Europe 950727) [CoC].mra"
+    },
+    {
+      "id": "sfa2",
+      "canonical_title": "Street Fighter Alpha 2",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sfa2_mister",
+      "primary_filename": "Street Fighter Alpha 2 (Europe 960229) [CoC].mra"
+    },
+    {
+      "id": "sfz2al",
+      "canonical_title": "Street Fighter Zero 2 Alpha",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sfz2al_mister",
+      "primary_filename": "Street Fighter Zero 2 Alpha (Asia 960826) [CoC].mra"
+    },
+    {
+      "id": "sfa3",
+      "canonical_title": "Street Fighter Alpha 3",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sfa3_mister",
+      "primary_filename": "Street Fighter Alpha 3 (Europe 980904) [CoC].mra"
+    },
+    {
+      "id": "dstlk",
+      "canonical_title": "Darkstalkers: The Night Warriors",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "dstlk_mister",
+      "primary_filename": "Darkstalkers - The Night Warriors (Europe 940705) [CoC].mra"
+    },
+    {
+      "id": "nwarr",
+      "canonical_title": "Night Warriors: Darkstalkers' Revenge",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "nwarr_mister",
+      "primary_filename": "Night Warriors - Darkstalkers' Revenge (Europe 950316) [CoC].mra"
+    },
+    {
+      "id": "vsav",
+      "canonical_title": "Vampire Savior",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "vsav_mister",
+      "primary_filename": "Vampire Savior - The Lord of Vampire (Europe 970519) [CoC].mra"
+    },
+    {
+      "id": "vhunt2",
+      "canonical_title": "Vampire Hunter 2",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "vhunt2_mister",
+      "primary_filename": "Vampire Hunter 2 - Darkstalkers Revenge (Japan 970929) [CoC].mra"
+    },
+    {
+      "id": "vsav2",
+      "canonical_title": "Vampire Savior 2",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "vsav2_mister",
+      "primary_filename": "Vampire Savior 2 - The Lord of Vampire (Japan 970913) [CoC].mra"
+    },
+    {
+      "id": "xmcota",
+      "canonical_title": "X-Men: Children of the Atom",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "xmcota_mister",
+      "primary_filename": "X-Men - Children of the Atom (Europe 950331) [CoC].mra"
+    },
+    {
+      "id": "msh",
+      "canonical_title": "Marvel Super Heroes",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "msh_mister",
+      "primary_filename": "Marvel Super Heroes (Europe 951024) [CoC].mra"
+    },
+    {
+      "id": "xmvsf",
+      "canonical_title": "X-Men vs. Street Fighter",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "xmvsf_mister",
+      "primary_filename": "X-Men Vs. Street Fighter (Europe 961004) [CoC].mra"
+    },
+    {
+      "id": "mshvsf",
+      "canonical_title": "Marvel Super Heroes vs. Street Fighter",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "mshvsf_mister",
+      "primary_filename": "Marvel Super Heroes Vs. Street Fighter (Europe 970625) [CoC].mra"
+    },
+    {
+      "id": "mvsc",
+      "canonical_title": "Marvel vs. Capcom: Clash of Super Heroes",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "mvsc_mister",
+      "primary_filename": "Marvel Vs. Capcom - Clash of Super Heroes (Europe 980123) [CoC].mra"
+    },
+    {
+      "id": "cybots",
+      "canonical_title": "Cyberbots: Fullmetal Madness",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "cybots_mister",
+      "primary_filename": "Cyberbots - Fullmetal Madness (Europe 950424) [CoC].mra"
+    },
+    {
+      "id": "sgemf",
+      "canonical_title": "Super Gem Fighter: Mini Mix",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sgemf_mister",
+      "primary_filename": "Super Gem Fighter - Mini Mix (USA 970904) [CoC].mra"
+    },
+    {
+      "id": "ringdest",
+      "canonical_title": "Ring of Destruction: Slammasters II",
+      "hardware_system": "CAPCOM CPS2",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "ringdest_mister",
+      "primary_filename": "Ring of Destruction - Slammasters II (Europe 940902) [CoC].mra"
+    },
+    {
+      "id": "redearth",
+      "canonical_title": "Red Earth / Warzard",
+      "hardware_system": "CAPCOM CPS3",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "redearth_mister",
+      "primary_filename": "Red Earth (Europe 961121, NO CD) [CoC].mra"
+    },
+    {
+      "id": "jojo",
+      "canonical_title": "JoJo's Venture",
+      "hardware_system": "CAPCOM CPS3",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "jojo_mister",
+      "primary_filename": "JoJo's Venture (Europe 990128, NO CD) [CoC].mra"
+    },
+    {
+      "id": "jojoba",
+      "canonical_title": "JoJo's Bizarre Adventure",
+      "hardware_system": "CAPCOM CPS3",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "jojoba_mister",
+      "primary_filename": "JoJo's Bizarre Adventure (Europe 991015, NO CD) [CoC].mra"
+    },
+    {
+      "id": "sfiii",
+      "canonical_title": "Street Fighter III: New Generation",
+      "hardware_system": "CAPCOM CPS3",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sfiii_mister",
+      "primary_filename": "Street Fighter III - New Generation (Europe 970204, NO CD) [CoC].mra"
+    },
+    {
+      "id": "sfiii2",
+      "canonical_title": "Street Fighter III: 2nd Impact",
+      "hardware_system": "CAPCOM CPS3",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sfiii2_mister",
+      "primary_filename": "Street Fighter III 2nd Impact - Giant Attack (Europe 970930, NO CD) [CoC].mra"
+    },
+    {
+      "id": "sfiii3",
+      "canonical_title": "Street Fighter III: 3rd Strike",
+      "hardware_system": "CAPCOM CPS3",
+      "authority": "Coin-OpCollection/Distribution-MiSTerFPGA",
+      "core_reference": "sfiii3_mister",
+      "primary_filename": "Street Fighter III 3rd Strike - Fight for the Future (Europe 990608, NO CD) [CoC].mra"
+    },
+    {
+      "id": "mvc2",
+      "canonical_title": "Marvel vs. Capcom 2",
+      "hardware_system": "SEGA NAOMI",
+      "authority": "gibletto/mvc2-naomi-dc",
+      "core_reference": "Pinedra Collection",
+      "primary_filename": "MVC2 Arcade (Pinedra).mgl"
+    },
+    {
+      "id": "cvs2",
+      "canonical_title": "Capcom vs. SNK 2",
+      "hardware_system": "SEGA NAOMI",
+      "authority": "gibletto/cvs2-naomi-dc",
+      "core_reference": "Pinedra Collection",
+      "primary_filename": "CVS2 Arcade (Pinedra).mgl"
+    }
+  ]
+}

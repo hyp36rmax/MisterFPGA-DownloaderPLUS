@@ -79,6 +79,7 @@ Avoid subscribing to Arcade Systems Complete and individual modules covering the
 | Arcade STG (TATE) | Curated vertical arcade shoot 'em ups | No |
 | Arcade STG (YOKO) | Curated horizontal arcade shoot 'em ups | No |
 | Arcade STG (Complete) | Verified TATE and YOKO titles together | No |
+| Arcade FGC | Curated fighting games with original upstream implementations | No |
 
 ## Available modules
 
@@ -286,6 +287,19 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 ```
 
 Choose Arcade STG Complete or the individual orientations you want to avoid duplicate installations. Each uses its own folder and database identity. All three remain separate from Arcade Systems Complete and rely on normal upstream core installations. See [STG coverage and source rules](docs/arcade-stg-collections.md).
+
+#### Arcade FGC
+
+Built for the FGC. Focused on arcade accuracy.
+
+An independent 33-game fighting collection at `_@rcade FGC/`, alongside `_Arcade/`. It keeps original game filenames, regional alternatives and source requirements. Required Coin-Op cores are also installed in `_@rcade FGC/cores/`; existing Arcade cores remain untouched. NAOMI reuses its existing installation.
+
+```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/arcade-fgc]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/arcade-fgc/arcade-fgc.json.zip
+```
+
+See the [FGC master](docs/arcade-fgc-master.md), [installation and source rules](docs/arcade-fgc.md), and [current inventory](dist/arcade-fgc/coverage.md). Physical MiSTer and competitive-use validation remain pending.
 
 ## Individual Arcade Systems
 
@@ -663,6 +677,8 @@ PGM (Ezio) Arcade Systems and PGM2 (Ezio) are included in Complete.
 
 Arcade cores use `_Arcade/cores/`.
 
+Arcade FGC also needs its own original core copies in `_@rcade FGC/cores/` because its MRAs live at the MiSTer root.
+
 Original upstream subscriptions continue managing required cores where applicable.
 
 ### What happens to alternative game versions?
@@ -767,6 +783,9 @@ Sega Model 2B and Model 2C: [alphanu1](https://github.com/alphanu1/sega-model2-m
 Original licenses and distribution conditions remain in effect. DownloaderPLUS is independent and does not claim affiliation or ownership of upstream projects.
 
 ## Project Documentation
+
+- [Arcade FGC installation and validation](docs/arcade-fgc.md)
+- [Arcade FGC master](docs/arcade-fgc-master.md)
 
 - [Arcade STG collections and coverage](docs/arcade-stg-collections.md)
 

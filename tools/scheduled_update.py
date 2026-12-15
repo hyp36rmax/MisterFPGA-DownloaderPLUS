@@ -124,7 +124,8 @@ def collect(root=ROOT):
         if load_module(owner)[0].get('source_mode')=='native-runtime':
             for name in names:
                 config,_=load_module(name)
-                if config.get('source_mode')=='complete' and config.get('collection_scope')=='native-runtime' and name not in held:
+                if ((config.get('source_mode')=='complete' and config.get('collection_scope')=='native-runtime')
+                        or name=='arcade-fgc') and name not in held:
                     build(name,source_cache=cache)
                     refreshed.add(name)
         validate(root)
