@@ -127,7 +127,10 @@ class ArcadeFGCTests(unittest.TestCase):
         parsed=parse_filter(self.db['default_options']['filter'],self.db['tag_dictionary'])
         for p,r in self.files.items():
             if not p.startswith(DESTINATION+'/') or p.endswith('.mgl'):self.assertTrue(installable(r,parsed),p)
-            elif p.endswith(('.mra','.rbf')):self.assertFalse(installable(r,parsed),p)
+            elif p.endswith(('.mra','.rbf')):
+                source=self.source['database'];original='_Arcade'+p[len(DESTINATION):]
+                source_filter=parse_filter(source['default_options']['filter'],source['tag_dictionary'])
+                self.assertEqual(installable(r,parsed),installable(source['files'][original],source_filter),p)
         enabled=parse_filter('[MiSTer]',self.db['tag_dictionary'])
         self.assertTrue(all(installable(r,enabled) for r in self.files.values()))
 
