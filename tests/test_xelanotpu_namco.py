@@ -11,6 +11,7 @@ from urllib.parse import quote
 from unittest.mock import patch
 
 from tools.build import build
+from approved_stg_curation import assert_approved_stg_change
 from tools.common.database import ValidationError,parse_json,unpack,digest
 from tools.common.engine import ROOT,load_module,transform,validate_output
 from tools.common.selection import select_database,verify_payloads
@@ -200,6 +201,7 @@ class XelaNotPuNamcoTests(unittest.TestCase):
                 self.assertEqual(load_module(name)[0]['core_ownership'], 'included')
                 continue
             for path,fingerprint in files.items():
+                if assert_approved_stg_change(self,path,fingerprint):continue
                 if path.startswith('dist/') and name in {'taito-gnet','sega-system32','sega-system32-multi','ssv'}:
                     verify_one(name,verbose=False)
                     continue

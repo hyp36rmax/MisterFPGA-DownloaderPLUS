@@ -10,6 +10,7 @@ from urllib.parse import quote
 from types import SimpleNamespace
 
 from tools.build import build
+from approved_stg_curation import assert_approved_stg_change
 from tools.common.database import ValidationError, package, unpack
 from tools.common.engine import ROOT, load_module, validate_module_collisions
 from tools.common.arcade_systems import registry
@@ -294,6 +295,7 @@ class ManagedCoreDependencyTests(unittest.TestCase):
                   'dist/arcade-systems-reserve/manifest.json':'previous-reserve-manifest.json',
                   'dist/arcade-systems-reserve/readmes/_PGM2 (EZIO)/_READ ME.txt':'previous-pgm2-guidance.txt'}
         for path,expected in json.loads((FIXTURE/'protected-files.json').read_bytes()).items():
+            if assert_approved_stg_change(self,path,expected):continue
             target=historical/promoted[path] if path in promoted else ROOT/path
             self.assertEqual(hashlib.sha256(target.read_bytes()).hexdigest(),expected,path)
 

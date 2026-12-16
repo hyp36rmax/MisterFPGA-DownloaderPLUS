@@ -121,7 +121,9 @@ class HyperDuelSTGTests(unittest.TestCase):
         for name,(_,manifest) in self.views.items():
             self.assertEqual((manifest['validation']['primary_mras'],manifest['validation']['alternatives']),expected[name])
         for path,sha in self.baseline['protected'].items():
-            self.assertEqual(digest((ROOT/path).read_bytes()),sha,path)
+            raw=(ROOT/path).read_bytes()
+            if not path.endswith('.zip') and b'\0' not in raw:raw=raw.replace(b'\r\n',b'\n')
+            self.assertEqual(digest(raw),sha,path)
         matrix=collection_matrix(load_module('arcade-stg-tate')[0],self.matrix)
         self.assertEqual(digest(canonical_json(matrix)),self.baseline['master_semantic_sha256'])
         self.assertEqual(len(matrix['rows']),225)

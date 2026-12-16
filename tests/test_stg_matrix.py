@@ -46,7 +46,7 @@ class STGMatrixTests(unittest.TestCase):
                          ('IGS PGM2', 'TATE', 'T2', 'DoDonPachi DaiOuJou'))
         self.assertEqual(rows['DoDonPachi II: Bee Storm']['year'], 2001)
         self.assertIn('attribution', rows['DoDonPachi II: Bee Storm']['notes'])
-        self.assertTrue(all(r['year'] is None for title, r in rows.items() if title not in {'DoDonPachi II: Bee Storm','Darius Gaiden','Grid Seeker','Twin Cobra II'}))
+        self.assertTrue(all(r['year'] is None for title, r in rows.items() if title not in {'DoDonPachi II: Bee Storm','Darius Gaiden','Grid Seeker','Twin Cobra II','Hyper Duel'}))
 
     def test_invalid_orientation_type_and_missing_fields(self):
         for field, value in [('orientation', 'VERTICAL'), ('type', 'T7'), ('canonical_title', ''),

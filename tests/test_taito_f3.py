@@ -109,6 +109,9 @@ class TaitoF3Tests(unittest.TestCase):
                     self.assertEqual(row['match_state'],'MATCHED')
                     self.assertEqual((row['orientation'],row['alternative_count']),expected[title])
                     self.assertEqual(row['authority'],'meathax/meatcores')
+                elif title == 'Hyper Duel':
+                    self.assertEqual((row['orientation'],row['match_state'],row['authority'],row['alternative_count']),
+                                     ('YOKO','MATCHED','distribution_mister',1))
                 else:
                     self.assertEqual(row,old[title],title)
             self.assertEqual(sum(r['canonical_title'] in expected for r in rows),
