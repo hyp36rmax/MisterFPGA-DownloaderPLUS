@@ -12,7 +12,7 @@ class STGMatrixTests(unittest.TestCase):
     def test_approved_baseline_counts_and_parent(self):
         counts = matrix_counts(self.data)
         self.assertEqual((counts['total_rows'], counts['distinct_designs'], counts['tate_rows'],
-                          counts['distinct_tate_designs'], counts['yoko_rows']), (225, 224, 205, 204, 20))
+                          counts['distinct_tate_designs'], counts['yoko_rows']), (226, 225, 205, 204, 21))
         self.assertEqual(counts['tate_types'], {'T1': 35, 'T2': 147, 'T3': 7, 'T4': 8, 'T5': 3, 'T6': 5})
         self.assertEqual(counts['canonical_parent_rows'], 1)
 

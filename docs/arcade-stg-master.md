@@ -8,10 +8,10 @@ Generated from the [canonical structured master](../data/arcade-stg-master.json)
 
 | Measure | Count |
 |---|---:|
-| Hardware/release rows | 225 |
+| Hardware/release rows | 226 |
 | TATE | 205 |
-| YOKO | 20 |
-| Distinct canonical designs | 224 |
+| YOKO | 21 |
+| Distinct canonical designs | 225 |
 | Distinct TATE designs | 204 |
 
 ## TATE type legend
@@ -221,6 +221,7 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | Takumi | Capcom | Mars Matrix | Hyper Solid Shooting | CPS-2 | YOKO | — | — |
 | Takumi | Taito | Night Raid | — | Taito G-NET | YOKO | — | — |
 | Takumi | Taito | Twin Cobra II | — | Taito F3 | TATE | T2 | — |
+| Technosoft | Taito | Hyper Duel | — | Technosoft TEC442-A | YOKO | — | — |
 | Tecmo | Tecmo | Gemini Wing | — | Tecmo | TATE | T2 | — |
 | Tehkan | Tehkan | Pleiads | Pleiades | Tehkan | TATE | T1 | — |
 | Tehkan | Tehkan | Star Force | — | Tehkan | TATE | T2 | — |
@@ -267,6 +268,7 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | Darius Gaiden | Taito F3 | 1994 | — |
 | Grid Seeker | Taito F3 | 1992 | — |
 | Twin Cobra II | Taito F3 | 1995 | — |
+| Hyper Duel | Technosoft TEC442-A | 1993 | — |
 
 ## Maintenance
 

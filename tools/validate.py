@@ -38,15 +38,19 @@ def main():
             print(canonical_json(report).decode(),end='')
             return
         if config.get('source_mode') == 'collection':
-            from tools.common.stg_collection import checked_matrix, generate
+            from tools.common.stg_collection import checked_matrix, collection_matrix, generate, match_changes, collection_label
             from tools.common.database import digest
             if not args.manifest:
                 raise ValueError('Collection validation requires its multi-source manifest')
             manifest = parse_json(args.manifest.read_bytes())
-            matrix = checked_matrix()
+            matrix = collection_matrix(config, checked_matrix())
             if manifest['matrix_sha256'] != digest(canonical_json(matrix)):
                 raise ValueError('Collection matrix provenance mismatch')
             expected, matches, report, _ = generate(config, matrix, manifest['source_inventories'])
+            history = manifest['coverage_changes']
+            if history['events'] != match_changes(history['previous_matches'], matches['matches'], collection_label(config)):
+                raise ValueError('Collection coverage transition differs from authoritative selection')
+            matches['coverage_changes'] = history['events']
             if unpack(args.generated.read_bytes()) != expected or manifest['match_manifest'] != matches or manifest['validation'] != report:
                 raise ValueError('Collection output/coverage differs from authoritative selection')
             print(canonical_json(report).decode(), end='')

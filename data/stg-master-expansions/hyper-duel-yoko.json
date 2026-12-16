@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "expansion": "hyper-duel-yoko",
+  "status": "approved",
+  "baseline_commit": "1069e62ed95d4d7f31e74258f4cfffc06f4f6f29",
+  "baseline_file_sha256": "92829a5c3ab2bd26ef063d391cabf0eb0e34fddbe097d331f1f03c7404be25e5",
+  "baseline_master_sha256": "5547e51554a3b7304fd56bf2f5ed5e57d29419c02cd212675bf75b84d7fd4e45",
+  "baseline_rows_sha256": "4b03faa00fd7802ece96a4c3586037d7026d4e1c24da4a31fd576908658d3c8b",
+  "baseline_counts": {
+    "rows": 225,
+    "tate": 205,
+    "yoko": 20,
+    "designs": 224,
+    "tate_designs": 204
+  },
+  "rows": [
+    {
+      "developer": "Technosoft",
+      "publisher": "Taito",
+      "canonical_title": "Hyper Duel",
+      "alternate_titles": [],
+      "hardware_system": "Technosoft TEC442-A",
+      "orientation": "YOKO",
+      "type": null,
+      "canonical_parent": null,
+      "year": 1993,
+      "notes": null
+    }
+  ],
+  "unchanged_collections": [
+    "arcade-stg-tate"
+  ],
+  "evidence": [
+    "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/main/db.json.zip",
+    "https://github.com/mamedev/mame/blob/master/src/mame/metro/hyprduel.cpp",
+    "https://www.arcade-museum.com/Videogame/hyper-duel",
+    "https://en.wikipedia.org/wiki/Hyper_Duel"
+  ],
+  "approval": "Maintainer requested Hyper Duel only in YOKO and Complete; existing TATE, TECHNOSOFT and core ownership remain unchanged.",
+  "baseline_artifacts": {
+    "dist/arcade-stg-complete/arcade-stg-complete.json.zip": "500dc596a14e86354a0c3b8d851633e6c90af35162eb10fc886158446d1c94c7",
+    "dist/arcade-stg-complete/coverage.md": "7a3c2df5b4255d1d2f470500c0d799c86a61ec98abb7f4e70da79ed6173a8d6f",
+    "dist/arcade-stg-complete/manifest.json": "3493d43c41b73c64f1fdd955322a73ea594f8e47e88a8875b68b41e041567c5e",
+    "dist/arcade-stg-complete/matches.json": "81156da94bc4873f4aa43313735c4b419e727241724421de8f6a41e237f73c9b",
+    "dist/arcade-stg-yoko/arcade-stg-yoko.json.zip": "deb0dac3218cea36bfbf40a36fb45dc77bba0ec969cdb1f54dd75dd1fbfd84d3",
+    "dist/arcade-stg-yoko/coverage.md": "969d32832832ca0e5205c34e9f0bc936e65aaba4232c374ea0b245367c0bb163",
+    "dist/arcade-stg-yoko/manifest.json": "7da28395c840dd8d5a3a91dc2d769d27bacd60350d524119f602f85ab4f76bd6",
+    "dist/arcade-stg-yoko/matches.json": "3af21ee11c3c58c6570622b1ab2a4f31358be513cf33e3d9ba73e6d7e0a024b7"
+  }
+}

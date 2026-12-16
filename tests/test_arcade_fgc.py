@@ -136,7 +136,21 @@ class ArcadeFGCTests(unittest.TestCase):
 
     def test_existing_artifacts_master_and_complete_are_unchanged(self):
         protected=json.loads((ROOT/'tests/fixtures/arcade-fgc-2026-12-14/protected.json').read_bytes())
-        for p,sha in protected.items():self.assertEqual(digest((ROOT/p).read_bytes()),sha,p)
+        for p,sha in protected.items():
+            if p == 'data/arcade-stg-master.json':
+                expansion=json.loads((ROOT/'data/stg-master-expansions/hyper-duel-yoko.json').read_bytes())
+                current=json.loads((ROOT/p).read_bytes())
+                self.assertEqual(expansion['status'],'approved')
+                self.assertEqual(expansion['baseline_file_sha256'],sha)
+                self.assertEqual(current['rows'][225:],expansion['rows'])
+                self.assertEqual(digest(canonical_json({**current,'rows':current['rows'][:225]})),expansion['baseline_master_sha256'])
+            elif p.startswith(('dist/arcade-stg-yoko/','dist/arcade-stg-complete/')):
+                expansion=json.loads((ROOT/'data/stg-master-expansions/hyper-duel-yoko.json').read_bytes())
+                self.assertEqual(expansion['status'],'approved')
+                self.assertEqual(expansion['baseline_artifacts'][p],sha,p)
+                name=p.split('/')[1]
+                self.assertEqual(verify_one(name,verbose=False)[1]['module'],name)
+            else:self.assertEqual(digest((ROOT/p).read_bytes()),sha,p)
         from tools.common.arcade_systems import registry
         self.assertNotIn('arcade-fgc',registry()['modules'])
         complete=verify_one('arcade-systems-complete',verbose=False)[0]

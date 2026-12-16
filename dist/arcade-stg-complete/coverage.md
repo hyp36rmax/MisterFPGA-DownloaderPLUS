@@ -4,13 +4,13 @@ Generated from the frozen master matrix and pinned approved public inventories. 
 
 | Measure | Count |
 |---|---:|
-| matched rows | 132 |
-| matched distinct designs | 132 |
+| matched rows | 133 |
+| matched distinct designs | 133 |
 | unavailable rows | 72 |
 | authority hold rows | 19 |
 | ambiguous rows | 2 |
-| primary mras | 132 |
-| alternatives | 411 |
+| primary mras | 133 |
+| alternatives | 412 |
 | missing alternatives | 0 |
 | orphan alternatives | 0 |
 
@@ -21,7 +21,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Authority | Primary MRAs | Alternatives |
 |---|---:|---:|
 | Coin-OpCollection/Distribution-MiSTerFPGA | 23 | 60 |
-| distribution_mister | 63 | 194 |
+| distribution_mister | 64 | 195 |
 | hyp36rmax/PGM-Mister-EZIOCHIU | 4 | 36 |
 | jtcores | 17 | 58 |
 | kuzearcade/kuzecores | 1 | 0 |
@@ -97,6 +97,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Taito F3 | 5 | 5 | 0 | 0 | 0 |
 | Taito G-NET | 5 | 5 | 0 | 0 | 0 |
 | Taito Type X | 3 | 0 | 3 | 0 | 0 |
+| Technosoft TEC442-A | 1 | 1 | 0 | 0 | 0 |
 | Tecmo | 1 | 1 | 0 | 0 | 0 |
 | Tehkan | 2 | 2 | 0 | 0 | 0 |
 | Toaplan | 14 | 11 | 2 | 1 | 0 |
@@ -152,6 +153,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | TOSE | 1 | 1 | 0 | 0 | 0 |
 | Taito | 16 | 14 | 2 | 0 | 0 |
 | Takumi | 3 | 3 | 0 | 0 | 0 |
+| Technosoft | 1 | 1 | 0 | 0 | 0 |
 | Tecmo | 1 | 1 | 0 | 0 | 0 |
 | Tehkan | 2 | 2 | 0 | 0 | 0 |
 | Toaplan | 14 | 11 | 2 | 1 | 0 |
@@ -407,6 +409,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Darius Gaiden | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra |
 | Grid Seeker | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Grid Seeker.mra |
 | Twin Cobra II | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Twin Cobra II.mra |
+| Hyper Duel | Technosoft TEC442-A | MATCHED | distribution_mister | _Arcade/Hyper Duel.mra |
 
 ## YOKO availability
 
@@ -432,14 +435,11 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Deathsmiles II | BLOCKED | No approved compatible primary MRA and core pair |
 | Akai Katana | BLOCKED | Held authority or source eligibility restriction |
 | Darius Gaiden | VERIFIED | _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra |
+| Hyper Duel | VERIFIED | _Arcade/Hyper Duel.mra |
 
 ## Latest coverage transitions
 
-- NEW Complete MATCH: Darius Gaiden — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
-- NEW Complete MATCH: Gekirindan — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Gekirindan.mra (UNAVAILABLE → MATCHED). Approved source or master eligibility changed
-- NEW Complete MATCH: Grid Seeker — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Grid Seeker.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
-- NEW Complete MATCH: RayForce — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Gunlock.mra (UNAVAILABLE → MATCHED). Approved source or master eligibility changed
-- NEW Complete MATCH: Twin Cobra II — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Twin Cobra II.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Hyper Duel — distribution_mister: _Arcade/Hyper Duel.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
 
 ## Preservation
 

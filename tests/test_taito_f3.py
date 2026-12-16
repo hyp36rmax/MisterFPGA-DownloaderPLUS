@@ -50,8 +50,8 @@ class TaitoF3Tests(unittest.TestCase):
         expansion=json.loads((ROOT/'data/stg-master-expansions/taito-f3-2026-11-05.json').read_bytes())
         self.assertEqual(hashlib.sha256(canonical_json(data['rows'][:222])).hexdigest(),expansion['baseline_rows_sha256'])
         self.assertEqual(expansion['status'],'approved')
-        self.assertEqual(data['rows'][222:],expansion['rows'])
-        self.assertEqual(len(data['rows']),225)
+        self.assertEqual(data['rows'][222:225],expansion['rows'])
+        self.assertEqual(len(data['rows']),226)
         self.assertEqual([(r['canonical_title'],r['orientation']) for r in expansion['rows']],
                          [('Darius Gaiden','YOKO'),('Grid Seeker','TATE'),('Twin Cobra II','TATE')])
 

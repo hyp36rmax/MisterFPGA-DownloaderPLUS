@@ -4,12 +4,12 @@ The approved three-part matrix replaces the earlier incomplete matrix. The appro
 
 | Measure | Count |
 |---|---:|
-| Total rows | 225 |
-| Distinct designs | 224 |
+| Total rows | 226 |
+| Distinct designs | 225 |
 | Tate rows | 205 |
 | Distinct tate designs | 204 |
-| Yoko rows | 20 |
-| Hardware resolved rows | 225 |
+| Yoko rows | 21 |
+| Hardware resolved rows | 226 |
 | Hardware unresolved rows | 0 |
 | Canonical parent rows | 1 |
 
@@ -73,6 +73,7 @@ Hardware values are supplied classifications, including broad family labels. A p
 | TOSE | 1 | 1 | 0 | 1 |
 | Taito | 16 | 15 | 1 | 15 |
 | Takumi | 3 | 1 | 2 | 1 |
+| Technosoft | 1 | 0 | 1 | 0 |
 | Tecmo | 1 | 1 | 0 | 1 |
 | Tehkan | 2 | 2 | 0 | 2 |
 | Toaplan | 14 | 12 | 2 | 12 |
@@ -152,6 +153,7 @@ Hardware values are supplied classifications, including broad family labels. A p
 | Taito F3 | 5 | 4 | 1 | 4 |
 | Taito G-NET | 5 | 4 | 1 | 4 |
 | Taito Type X | 3 | 3 | 0 | 3 |
+| Technosoft TEC442-A | 1 | 0 | 1 | 0 |
 | Tecmo | 1 | 1 | 0 | 1 |
 | Tehkan | 2 | 2 | 0 | 2 |
 | Toaplan | 14 | 12 | 2 | 12 |
