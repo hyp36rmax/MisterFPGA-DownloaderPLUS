@@ -10,6 +10,7 @@ from urllib.parse import quote
 from unittest.mock import patch
 
 from tools.build import build
+from approved_stg_curation import assert_approved_stg_change
 from tools.common.database import ValidationError, unpack, package
 from tools.common.engine import ROOT, load_module, transform, validate_output
 from tools.common.selection import select_database, verify_payloads
@@ -149,6 +150,7 @@ class UnifiedZNTests(unittest.TestCase):
 
     def test_protected_gnet_stg_and_historical_authorities(self):
         for file,expected in json.loads((FIXTURE/'protected-files.json').read_bytes()).items():
+            if assert_approved_stg_change(self,file,expected):continue
             if file.startswith('dist/taito-gnet/'):
                 config,_=load_module('taito-gnet')
                 self.assertEqual(config['authority'],'shmupfan')

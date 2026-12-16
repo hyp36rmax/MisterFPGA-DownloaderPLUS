@@ -4,13 +4,13 @@ Generated from the frozen master matrix and pinned approved public inventories. 
 
 | Measure | Count |
 |---|---:|
-| matched rows | 8 |
-| matched distinct designs | 8 |
+| matched rows | 9 |
+| matched distinct designs | 9 |
 | unavailable rows | 9 |
 | authority hold rows | 3 |
 | ambiguous rows | 0 |
-| primary mras | 8 |
-| alternatives | 20 |
+| primary mras | 9 |
+| alternatives | 21 |
 | missing alternatives | 0 |
 | orphan alternatives | 0 |
 
@@ -21,7 +21,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Authority | Primary MRAs | Alternatives |
 |---|---:|---:|
 | Coin-OpCollection/Distribution-MiSTerFPGA | 3 | 7 |
-| distribution_mister | 1 | 1 |
+| distribution_mister | 2 | 2 |
 | jtcores | 2 | 8 |
 | meathax/meatcores | 1 | 3 |
 | shmupfan | 1 | 1 |
@@ -44,6 +44,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Sega NAOMI | 1 | 0 | 1 | 0 | 0 |
 | Taito F3 | 1 | 1 | 0 | 0 | 0 |
 | Taito G-NET | 1 | 1 | 0 | 0 | 0 |
+| Technosoft TEC442-A | 1 | 1 | 0 | 0 | 0 |
 | Toaplan | 2 | 2 | 0 | 0 | 0 |
 
 ## Developer
@@ -59,6 +60,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Psikyo | 2 | 1 | 1 | 0 | 0 |
 | Taito | 1 | 1 | 0 | 0 | 0 |
 | Takumi | 2 | 2 | 0 | 0 | 0 |
+| Technosoft | 1 | 1 | 0 | 0 | 0 |
 | Toaplan | 2 | 2 | 0 | 0 | 0 |
 
 ## PGM and PGM2
@@ -93,6 +95,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Deathsmiles II | PC-based CAVE hardware | UNAVAILABLE |  |  |
 | Akai Katana | CAVE CV1000 | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
 | Darius Gaiden | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra |
+| Hyper Duel | Technosoft TEC442-A | MATCHED | distribution_mister | _Arcade/Hyper Duel.mra |
 
 ## YOKO availability
 
@@ -118,10 +121,11 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Deathsmiles II | BLOCKED | No approved compatible primary MRA and core pair |
 | Akai Katana | BLOCKED | Held authority or source eligibility restriction |
 | Darius Gaiden | VERIFIED | _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra |
+| Hyper Duel | VERIFIED | _Arcade/Hyper Duel.mra |
 
 ## Latest coverage transitions
 
-- NEW YOKO MATCH: Darius Gaiden — meathax/meatcores: _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW YOKO MATCH: Hyper Duel — distribution_mister: _Arcade/Hyper Duel.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
 
 ## Preservation
 

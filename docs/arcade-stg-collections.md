@@ -1,6 +1,6 @@
 # Arcade STG collections
 
-Three independent subscriptions use the same 225-row master, including the approved versioned F3 expansion and approved source authorities. TATE selects vertical titles, YOKO selects horizontal titles, and Complete selects the verified union. The master is a historical reference, not a claim that every title has a compatible MiSTer implementation.
+Three independent subscriptions use the maintained master and approved source authorities. The current 226-row master includes the approved F3 expansion and Hyper Duel YOKO correction; TATE retains its unchanged 225-row snapshot. TATE selects vertical titles, YOKO selects horizontal titles, and Complete selects the verified union. The master is a historical reference, not a claim that every title has a compatible MiSTer implementation.
 
 | Collection | Destination | Coverage |
 |---|---|---|
@@ -31,3 +31,7 @@ The original 222 canonical rows retain their order and field values. Three appro
 The [F3 inspection](taito-f3-inspection.md) records five verified shooter identities and the approved versioned expansion. Gekirindan, RayForce / Gunlock, Grid Seeker and Twin Cobra II enter TATE; Darius Gaiden enters YOKO. Complete includes all five. Keep MeatCores enabled for the upstream-owned F3 core.
 
 F3 destination alternatives use `_alternatives/`; source paths and URLs stay unchanged. Other systems retain their existing paths. See [F3 correction and cleanup](taito-f3-alternatives.md).
+
+## Hyper Duel
+
+The [Hyper Duel curation correction](hyper-duel-stg.md) adds one official MiSTer primary and its Set 2 alternative to YOKO and Complete. The TECHNOSOFT module and original hyprduel core ownership remain unchanged. Magical Error wo Sagase is excluded from STG. TATE outputs remain byte-for-byte unchanged, and CAVE 68000 and Ikaruga remain deferred.

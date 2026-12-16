@@ -21,7 +21,7 @@ COLLECTIONS = {
     'arcade-stg-yoko': ('_Arcade/_Arcade STG (YOKO)', ('YOKO',)),
     'arcade-stg-complete': ('_Arcade/_Arcade STG (Complete)', ('TATE', 'YOKO')),
 }
-BASELINE = (225, 205, 20, 224, 204)
+BASELINE = (226, 205, 21, 225, 204)
 
 
 def checked_matrix(root=ROOT):
@@ -30,6 +30,24 @@ def checked_matrix(root=ROOT):
     require(tuple(counts[k] for k in ('total_rows', 'tate_rows', 'yoko_rows', 'distinct_designs', 'distinct_tate_designs')) == BASELINE,
             'Frozen matrix baseline changed; stop collection publication')
     return matrix
+
+
+
+def collection_matrix(config, matrix, root=ROOT):
+    # A YOKO-only curation correction must not rewrite the frozen TATE snapshot.
+    if config['name'] != 'arcade-stg-tate':
+        return matrix
+    expansion = parse_json((Path(root)/'data/stg-master-expansions/hyper-duel-yoko.json').read_bytes())
+    count = expansion['baseline_counts']['rows']
+    if len(matrix['rows']) <= count:
+        return matrix
+    require(expansion['status'] == 'approved' and expansion['unchanged_collections'] == ['arcade-stg-tate']
+            and all(row['orientation'] == 'YOKO' for row in expansion['rows']),
+            'Unapproved TATE snapshot preservation')
+    require(digest(canonical_json(matrix['rows'][:count])) == expansion['baseline_rows_sha256']
+            and matrix['rows'][count:count+len(expansion['rows'])] == expansion['rows'],
+            'TATE historical master prefix changed')
+    return {**matrix, 'rows': matrix['rows'][:count] + matrix['rows'][count+len(expansion['rows']):]}
 
 
 def comparable(value):
@@ -320,6 +338,7 @@ class CollectionPolicy:
 
 
 def generate(config, matrix, sources, root=ROOT, require_payloads=True):
+    matrix = collection_matrix(config, matrix, root)
     target_root, orientations = COLLECTIONS[config['name']]
     ownership = {a: alternative_ownership(s, matrix) for a, s in sources.items()}
     matches, selected, unknown = match_rows(matrix, sources, root, ownership, orientations)
@@ -473,7 +492,7 @@ def guard_coverage(previous, current):
 
 
 def build_collection(config, output_root=None, root=ROOT, sources=None):
-    matrix = checked_matrix(root)
+    matrix = collection_matrix(config, checked_matrix(root), root)
     directory = Path(output_root) if output_root else Path(root) / 'dist' / config['name']
     prior_path = directory / 'manifest.json'
     prior = parse_json(prior_path.read_bytes()) if prior_path.exists() else None
@@ -523,7 +542,7 @@ def verify_collection(config, root=ROOT):
     from tools.common.database import parse_json
     directory = Path(root) / 'dist' / config['name']
     manifest = parse_json((directory / 'manifest.json').read_bytes())
-    matrix = checked_matrix(root)
+    matrix = collection_matrix(config, checked_matrix(root), root)
     require(manifest['matrix_sha256'] == digest(canonical_json(matrix)), 'Collection matrix provenance mismatch')
     expected, matches, report, _ = generate(config, matrix, manifest['source_inventories'], root)
     history = manifest['coverage_changes']

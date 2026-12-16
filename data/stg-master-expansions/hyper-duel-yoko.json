@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "expansion": "hyper-duel-yoko",
+  "status": "approved",
+  "baseline_commit": "1069e62ed95d4d7f31e74258f4cfffc06f4f6f29",
+  "baseline_file_sha256": "92829a5c3ab2bd26ef063d391cabf0eb0e34fddbe097d331f1f03c7404be25e5",
+  "baseline_master_sha256": "5547e51554a3b7304fd56bf2f5ed5e57d29419c02cd212675bf75b84d7fd4e45",
+  "baseline_rows_sha256": "4b03faa00fd7802ece96a4c3586037d7026d4e1c24da4a31fd576908658d3c8b",
+  "baseline_counts": {
+    "rows": 225,
+    "tate": 205,
+    "yoko": 20,
+    "designs": 224,
+    "tate_designs": 204
+  },
+  "rows": [
+    {
+      "developer": "Technosoft",
+      "publisher": "Taito",
+      "canonical_title": "Hyper Duel",
+      "alternate_titles": [],
+      "hardware_system": "Technosoft TEC442-A",
+      "orientation": "YOKO",
+      "type": null,
+      "canonical_parent": null,
+      "year": 1993,
+      "notes": null
+    }
+  ],
+  "unchanged_collections": [
+    "arcade-stg-tate"
+  ],
+  "evidence": [
+    "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/main/db.json.zip",
+    "https://github.com/mamedev/mame/blob/master/src/mame/metro/hyprduel.cpp",
+    "https://www.arcade-museum.com/Videogame/hyper-duel",
+    "https://en.wikipedia.org/wiki/Hyper_Duel"
+  ],
+  "approval": "Maintainer requested Hyper Duel only in YOKO and Complete; existing TATE, TECHNOSOFT and core ownership remain unchanged.",
+  "baseline_artifacts": {
+    "dist/arcade-stg-complete/arcade-stg-complete.json.zip": "500dc596a14e86354a0c3b8d851633e6c90af35162eb10fc886158446d1c94c7",
+    "dist/arcade-stg-complete/coverage.md": "7a3c2df5b4255d1d2f470500c0d799c86a61ec98abb7f4e70da79ed6173a8d6f",
+    "dist/arcade-stg-complete/manifest.json": "3493d43c41b73c64f1fdd955322a73ea594f8e47e88a8875b68b41e041567c5e",
+    "dist/arcade-stg-complete/matches.json": "81156da94bc4873f4aa43313735c4b419e727241724421de8f6a41e237f73c9b",
+    "dist/arcade-stg-yoko/arcade-stg-yoko.json.zip": "deb0dac3218cea36bfbf40a36fb45dc77bba0ec969cdb1f54dd75dd1fbfd84d3",
+    "dist/arcade-stg-yoko/coverage.md": "969d32832832ca0e5205c34e9f0bc936e65aaba4232c374ea0b245367c0bb163",
+    "dist/arcade-stg-yoko/manifest.json": "7da28395c840dd8d5a3a91dc2d769d27bacd60350d524119f602f85ab4f76bd6",
+    "dist/arcade-stg-yoko/matches.json": "3af21ee11c3c58c6570622b1ab2a4f31358be513cf33e3d9ba73e6d7e0a024b7",
+    "data/arcade-stg-master.json": "92829a5c3ab2bd26ef063d391cabf0eb0e34fddbe097d331f1f03c7404be25e5",
+    "docs/arcade-stg-master.md": "72219eafd4236dce1f5b87789bd2094b99d8add4428e45cc7aface94af857a09",
+    "docs/arcade-stg-matrix.md": "2b5d99bc5dea94536ba79eb87377c1c32e8a313909fcfca9eee7210f997c9060",
+    "docs/arcade-stg-collections.md": "45b4083d42ef3cc4b481277cbc1c711829f30bdd44288e3e4efd4805dec3e732"
+  },
+  "approved_artifacts": {
+    "dist/arcade-stg-complete/arcade-stg-complete.json.zip": "cc4380b7509c64d548eeea7f903b8cbda1f32bfebb1caf9d6b35fdb9b66f0d70",
+    "dist/arcade-stg-complete/coverage.md": "9892f8e62580bf74c1990ff790b1708d1b681bbe2951e924b7d02fa331cac961",
+    "dist/arcade-stg-complete/manifest.json": "5dda4c38e8cfcecb36baced8239eb8f713731bcfde87eae9ba6cf3ad4931a869",
+    "dist/arcade-stg-complete/matches.json": "882e6241be0822dbba21d9d86d6f1b24dec958e873ab7ec7f31ae142c22c0688",
+    "dist/arcade-stg-yoko/arcade-stg-yoko.json.zip": "db2e090f9807292ee2467fdd302689ab7bce4ecaa7a8fef5f5afda4efb2d7312",
+    "dist/arcade-stg-yoko/coverage.md": "e0f7c222c4c545967f8f1b9b27c8d5435873a917ad32ad72551ea0c3c7aebf1a",
+    "dist/arcade-stg-yoko/manifest.json": "f2ce150a94e66923ad8bf8a24503063a84264f5ccbf8f30fdb1a3aaab54c13b9",
+    "dist/arcade-stg-yoko/matches.json": "92d95ecfe2e172373d1730b423e865f28e856799981e7dae8d872173cad827c6",
+    "data/arcade-stg-master.json": "0ca4ee030fba6c5f6c61791713cbe3331558049ed1747dc9c545bb8d8c9bc35f",
+    "docs/arcade-stg-master.md": "a00359f0946db78d18a5d99f0b7b9f3ecbe6e997404a6dec9f6515726dcd6813",
+    "docs/arcade-stg-matrix.md": "b13e2e9d2f57d7f163f5df8b6ce792ae36e289d95313d0a967c3e862734472c2",
+    "docs/arcade-stg-collections.md": "db1eb3ef45d5b5f54d9df0e3a0a93a48e63a936b359996931e8452a62d199a2e"
+  }
+}

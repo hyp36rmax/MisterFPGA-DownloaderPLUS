@@ -2842,6 +2842,18 @@
       "canonical_parent": null,
       "year": 1995,
       "notes": null
+    },
+    {
+      "developer": "Technosoft",
+      "publisher": "Taito",
+      "canonical_title": "Hyper Duel",
+      "alternate_titles": [],
+      "hardware_system": "Technosoft TEC442-A",
+      "orientation": "YOKO",
+      "type": null,
+      "canonical_parent": null,
+      "year": 1993,
+      "notes": null
     }
   ]
 }
