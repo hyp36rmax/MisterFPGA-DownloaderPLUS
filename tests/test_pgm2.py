@@ -138,7 +138,8 @@ class PGM2Tests(unittest.TestCase):
         counts=filter_counts(new)
         self.assertEqual((counts['selected_primary_mras'],counts['selected_alternative_mras'],sum(p.endswith('.rbf') for p in after['files'])),(704,1325,186))
         old_reserve=unpack((FIXTURE/'previous-arcade-systems-reserve.json.zip').read_bytes())
-        reserve=verify_one('arcade-systems-reserve',verbose=False)[0]
+        # The PGM2 promotion precedes the independent CV1000/SKNS activation.
+        reserve=unpack((ROOT/'tests/fixtures/asset-activation-20261222/arcade-systems-reserve-before.json.zip').read_bytes())
         self.assertEqual(set(old_reserve['files'])-set(reserve['files']),{OLD_GUIDANCE})
         self.assertFalse(set(reserve['files'])-set(old_reserve['files']))
         for path,record in reserve['files'].items():self.assertEqual(record,old_reserve['files'][path])

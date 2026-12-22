@@ -117,6 +117,17 @@ class AssetProductionTests(unittest.TestCase):
         urls[url]=b'changed'
         with self.assertRaisesRegex(ValueError,'compliance document differs'):assets.generate(config,records,fetcher=urls.__getitem__)
 
+    def test_unrelated_registry_changes_preserve_native_manifest_and_owner_checks(self):
+        from tools.build import build
+        path=ROOT/'dist/sega-naomi/manifest.json'
+        before=path.read_bytes()
+        self.assertFalse(build('sega-naomi')['changed'])
+        self.assertEqual(path.read_bytes(),before)
+        bad=json.loads(before)
+        bad['registry_snapshot']['naomi-cvs2']['authority']='other/source'
+        with patch('tools.verify_dist.parse_json',return_value=bad),self.assertRaisesRegex(ValueError,'ownership is stale'):
+            verify_one('sega-naomi',verbose=False)
+
     def test_scoped_workflow_cannot_refresh_unrelated_sources(self):
         names=['unrelated','cave-cv1000','kaneko-super-nova-system','arcade-systems-reserve','arcade-systems-complete']
         configs={name:{'source_mode':'asset-backed' if name in NAMES else 'complete' if name=='arcade-systems-complete' else 'documentation' if name=='arcade-systems-reserve' else 'database'} for name in names}

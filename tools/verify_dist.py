@@ -50,6 +50,8 @@ def verify_assembly(name,root=ROOT):
             if set(manifest['source_databases'])!=set(aggregate_members(config,root)):
                 raise ValidationError('Native aggregate contributor inventory mismatch')
             for member in aggregate_members(config,root):
+                if manifest['registry_snapshot'].get(member)!=registry(root)['modules'][member]:
+                    raise ValidationError('Native aggregate ownership is stale: '+member)
                 if manifest['source_databases'][member]!=verify_one(member,root,verbose=False)[0]:
                     raise ValidationError('Native aggregate contributor is stale: '+member)
         contributors=manifest['source_databases']
