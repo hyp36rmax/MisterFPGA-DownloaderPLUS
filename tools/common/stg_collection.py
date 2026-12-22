@@ -92,6 +92,10 @@ def required_authority(row, root=ROOT):
         if '_CAVE CV1000' in rules:
             return rules['_CAVE CV1000']
         registered = registry(root)['modules']
+        if 'cave-cv1000' in registered and load_module('cave-cv1000', root)[0].get('collection_scope') == 'excluded':
+            # Hardware activation does not approve a new STG source or change
+            # the frozen collection authority/coverage records.
+            return 'reserve:CAVE CV1000'
         approved = {e['authority'] for e in registered.values() if e['management_state'] == 'managed' and any(p.endswith('/_CAVE CV1000') for p in e['destination_roots'])}
         if len(approved) == 1:
             return next(iter(approved))

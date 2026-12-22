@@ -1,0 +1,432 @@
+{
+  "cave-cv1000": {
+    "Akai Katana (Japan, 2010-8-13 MASTER VER.).mra": {
+      "sha256": "de0fde87b35b76f252959871dd9c6e33574c43f473dd5cdf7bfc635456817c95",
+      "md5": "4581e5747d0459170f62db15ed27af05",
+      "size": 1529,
+      "git_blob_sha1": "11cea58406b06660b7e1fecf01d929df37e24d0e"
+    },
+    "Deathsmiles (Japan, 2007-10-09 MASTER VER).mra": {
+      "sha256": "5852efcace879e7636ac60292caaa4aac4facbce8e5ce5348f915351398cf31c",
+      "md5": "ea9e8172957c1fdc4f389f73db55a5ed",
+      "size": 1576,
+      "git_blob_sha1": "d6bf50f4c5d3fa8b29c4ae7b9d264f60fd486735"
+    },
+    "Deathsmiles MegaBlack Label (Japan, 2008-10-06 MEGABLACK LABEL VER).mra": {
+      "sha256": "464b30c500d46783edee8167733157b4a28c6662aa52626a36d65bdcf8dbc9b4",
+      "md5": "e822680b84c0b5305eb9a8466bd25d74",
+      "size": 1571,
+      "git_blob_sha1": "3df12eef7363f0e2aa53c5ce153b7a311d795a25"
+    },
+    "DoDonPachi Dai-Fukkatsu Black Label (Japan, 2010-1-18 BLACK LABEL).mra": {
+      "sha256": "a060353013740767444a32ae2c107d9c41727ce82942cd35e22fa12ec134860a",
+      "md5": "410223ea51c358aa7df06b55ffd6c634",
+      "size": 2486,
+      "git_blob_sha1": "4a8d4673910732d9ba856e644a270a688744bf66"
+    },
+    "DoDonPachi Dai-Fukkatsu Ver 1.5 (Japan, 2008-06-23 MASTER VER 1.5).mra": {
+      "sha256": "fb3a7b642fba6ede21cce06a032be6578587307fa51c670dbc27a01f14843d2f",
+      "md5": "a66380a989188697aa261fd244dfd80a",
+      "size": 1594,
+      "git_blob_sha1": "6ae12f7cfa5581f652e1f2140de6cc359f9ba420"
+    },
+    "DoDonPachi SaiDaiOuJou (Japan, 2012-4-20).mra": {
+      "sha256": "18effa22f956d3c2e3e36c0bb32fb8a86f4f7796647d22af73a95fadb74795da",
+      "md5": "1c5b6cbb163423c706880b242339cfe5",
+      "size": 1620,
+      "git_blob_sha1": "e575a7d1f7e56df5ce68728aa07f72bbfa71acf3"
+    },
+    "Espgaluda II (Japan, 2005-11-14.MASTER VER.).mra": {
+      "sha256": "b0e21fd31af2ce3654d9ad97280fbf364f82ed0fe563bd75542bc4cb7f296d72",
+      "md5": "08b0a46874fb23e490da4df268d4e09f",
+      "size": 1592,
+      "git_blob_sha1": "a204c1b21a8df0777adbcc0d226938baa2b9cccc"
+    },
+    "Ibara (Japan, 2005-03-22 MASTER VER.., '06. 3. 7 ver.).mra": {
+      "sha256": "eb9ea54c780db8d040698a86d06b03203f82d5c5862304171871e168bd696d08",
+      "md5": "91ea02338a581f968eb79beaf5374c2e",
+      "size": 1600,
+      "git_blob_sha1": "2f62ee43fb57c9ac158b14d5c1ded735ad8067e4"
+    },
+    "Ibara Kuro Black Label (Japan, 2006-02-06. MASTER VER.).mra": {
+      "sha256": "2948210d077fc130240666b5e78f9952cf7b6723653fc7a80c22646463f398c7",
+      "md5": "787d29d829b0aa0a871053e82b9f8630",
+      "size": 1638,
+      "git_blob_sha1": "a79e613c46828abe7d955b47b0cb5108e5c54f39"
+    },
+    "Medal Mahjong Moukari Bancho (Japan, 2007-06-05 MASTER VER.).mra": {
+      "sha256": "09fd0612dd7bb7ddc5873e72a172bd62b18edab5fae648a5b9d56f69c9f3dcec",
+      "md5": "3c4075cbead14bc9e0b36e3a9aa8322a",
+      "size": 1608,
+      "git_blob_sha1": "768f4e84908bdd1c92f145e40ef0d6104a47a023"
+    },
+    "Muchi Muchi Pork! (Japan, 2007-4-17 MASTER VER.).mra": {
+      "sha256": "e580ccc00659f91aec4364b69d5ec8fe7f09bfaedc362f6403e3004689264667",
+      "md5": "9c007a59bf0439619d2376407afbd652",
+      "size": 1580,
+      "git_blob_sha1": "6824683cca75f7caec120eedfea564121c9a8a31"
+    },
+    "Mushihime-Sama (Japan, 2004-10-12.MASTER VER.).mra": {
+      "sha256": "4ec78fed67cf84bdca1c6f0a3bcb22928fee136bc3c8b7e2703b8bde7eb69490",
+      "md5": "567b412246aa82ddeb468cb261c351f1",
+      "size": 2475,
+      "git_blob_sha1": "a980521dfcb17769065561cd74c98f8f1e54b17f"
+    },
+    "Mushihime-Sama Futari Black Label - Another Ver (World, 2009-11-27 INTERNATIONAL BL).mra": {
+      "sha256": "3e844b4285f31a93bfb44abd22c96e27dffdf1a8497bbc6ca45b1ff0f4175383",
+      "md5": "7f2a7db1390d41338678118f16b36b92",
+      "size": 1700,
+      "git_blob_sha1": "ff8e212ee717c82214f8b6099796ae1d4f5d2f90"
+    },
+    "Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8.MASTER VER. 1.54.).mra": {
+      "sha256": "abb424fde1a75f86e726cf65647090e4a6dd4b0664ebd11f214b7aa65d18a693",
+      "md5": "1cbc302b4671c7e56d5389686c514a3d",
+      "size": 1660,
+      "git_blob_sha1": "06a9ddf63f90a08463ec2a49337e2f026c9f7b51"
+    },
+    "Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER....).mra": {
+      "sha256": "0e6f39221d597b71defa7e3923450e58b6ac5108d0ae293b064160c975534f55",
+      "md5": "3246512748d82ad74cc998353b5cb674",
+      "size": 1652,
+      "git_blob_sha1": "26f9bd8f9f2e8d8116dae6572174bdbfe621aebf"
+    },
+    "Puzzle! Mushihime-Tama (Japan, 2005-09-09.MASTER VER).mra": {
+      "sha256": "bdca464e6293b47258a1c9fb6bd1342b81e0cded1fa04f2433d71a935a042ad3",
+      "md5": "62bb9013e02333c341f0c4151f16f713",
+      "size": 1633,
+      "git_blob_sha1": "ad98120e6e2e1e338fc6cc69161e918f2cea41b3"
+    },
+    "_alternatives/_DoDonPachi Dai-Fukkatsu/DoDonPachi Dai-Fukkatsu Ver 1.0 (Japan, 2008-05-16 MASTER VER).mra": {
+      "sha256": "de31e267ccda8ff37d8cc12efe316d1c9ffc83b44ec23a2459747da737ee31c4",
+      "md5": "09a7f41b5b7f09c3b98bf241a08c4990",
+      "size": 1633,
+      "git_blob_sha1": "e8a3d4a744d3cd8d2a0afc9820ea7dfc291e4826"
+    },
+    "_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, newer CV1000-B PCB).mra": {
+      "sha256": "db0c49b3615ccfaaeb2da8fff9b86a8719c14e7935b5ed0ac15f5d0b6d0bcbd3",
+      "md5": "13e0d1a2e6e55a95bb38302732a08621",
+      "size": 1672,
+      "git_blob_sha1": "2301fa45bf74f18d5405602edd211be169483e4d"
+    },
+    "_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, original CV1000-B PCB).mra": {
+      "sha256": "66531ab42615e3c8409dbb84673dd137e76e00026221e093e00c5a73cdd9f546",
+      "md5": "20c99f297df58d1874efef88845379d2",
+      "size": 1678,
+      "git_blob_sha1": "717df5f4384d543f2e0dcbb889ec5f335f29c93e"
+    },
+    "_alternatives/_Ibara Kuro Black Label/Ibara Kuro Black Label (Japan, 2006-02-06 MASTER VER.).mra": {
+      "sha256": "822991d800b47152a34e8d244b912f5e2febc03f29c424e6252e2cad83175c19",
+      "md5": "578f0422d2db22c7f18d47a52ba8c4d8",
+      "size": 1683,
+      "git_blob_sha1": "a4eaff1a3922138c36370b0602cc977ecb1ff107"
+    },
+    "_alternatives/_Ibara/Ibara (Japan, 2005-03-22 MASTER VER..).mra": {
+      "sha256": "35926d2a9d47f19920e72132e944d869fe89e5c2e2adc5b8517622fba15bd539",
+      "md5": "6d64665dec0e6bfb172850416e2f17cc",
+      "size": 2518,
+      "git_blob_sha1": "2ecf3b94830d9cdc817a8187c6e086dba528c34b"
+    },
+    "_alternatives/_Mushihime-Sama Futari Black Label/Mushihime-Sama Futari Black Label (Japan, 2007-12-11 BLACK LABEL VER).mra": {
+      "sha256": "fe130375e75cc094d69a27f8129dfa4b11bb006094f91744f8eb76bd8b25a181",
+      "md5": "a43c8ae62c9fd535f256cbba78c09866",
+      "size": 1713,
+      "git_blob_sha1": "11a780120bf70f0bc328254317cf9d19c3f0e8cd"
+    },
+    "_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.0 (Japan, 2006-10-23 MASTER VER.).mra": {
+      "sha256": "31f16776df3e2540839ce80839626cc46a33d01fe116d2bfeb3e77bc4a24138d",
+      "md5": "1622c7d54f89db37b923dfed99464cff",
+      "size": 1689,
+      "git_blob_sha1": "58eab13474efed1f15db78685eca8282539c254e"
+    },
+    "_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8 MASTER VER 1.54).mra": {
+      "sha256": "40ac98c145b2b72e2ae4502b67282356ae90986e1d01ede64f06d2e952bb5a9e",
+      "md5": "b4446be3cbd19b347ded2cc14a3bd111",
+      "size": 1701,
+      "git_blob_sha1": "dfc733ce30ba71b4cc818a7cef7d559b53667364"
+    },
+    "_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER).mra": {
+      "sha256": "3cff35e390d1afcc6e96082a95a22abdb242af7e471a5d17d8a5058f5240ef91",
+      "md5": "e5d7abe3820dad3216c60e2e7929aa43",
+      "size": 1663,
+      "git_blob_sha1": "9873422c8ef190cba6de4bab61f7b7c673297066"
+    },
+    "_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER.).mra": {
+      "sha256": "301aa1964af2c041e3b8461590bcfec9f8874d01b366bdefc7617d4359b9a7b6",
+      "md5": "8b52caa9682d28bac0c1a4c638363cfd",
+      "size": 1665,
+      "git_blob_sha1": "9c005994302fb6cef42f01bc6beab9ee9ae42f0f"
+    },
+    "_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER.).mra": {
+      "sha256": "fbb14a7ca86950fd8b46806b851c4de2e7385789bd7b903ff327a336dba21166",
+      "md5": "0ac3a97bbeb6c10c284771127e5b36f0",
+      "size": 1731,
+      "git_blob_sha1": "db9193cc7d85f7b6e3e1194ae9134083f9ae3cd6"
+    },
+    "_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER...).mra": {
+      "sha256": "740714ae234b593e4fa738dafb69ad1f5944f251ec8e00a897cffdbad18e0a98",
+      "md5": "d7d818bba4d515bd8c918b9d4e5e575e",
+      "size": 2051,
+      "git_blob_sha1": "0b8d0e160dd9f0165e7b74543fed833e8b114016"
+    },
+    "_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-xx-xx MASTER VER.).mra": {
+      "sha256": "47ef740077419792a72d513a5524b92b1da7bf7425a42b9e99df20a40f6a8922",
+      "md5": "3702a4b3630ab21103668981cb3c3db2",
+      "size": 1689,
+      "git_blob_sha1": "f679b6306a5e0cfeb0953d042388e499c8c69625"
+    },
+    "_alternatives/_Puzzle! Mushihime-Tama/Puzzle! Mushihime-Tama (Japan, 2005-09-09 MASTER VER).mra": {
+      "sha256": "32c4ab3ee138e7c2f7cfb7490cf28057cec794d1f5bc8b60a7ac563c0c12b7c6",
+      "md5": "8526f3ee8297b614420c556c8ed3ca33",
+      "size": 1678,
+      "git_blob_sha1": "a7f0fce3c121b69283bc8aa3d98395d9d0e9ec7b"
+    }
+  },
+  "kaneko-super-nova-system": {
+    "core/Arcade-SKNS_20260918.rbf": {
+      "sha256": "6cf3f54684177ba04ea8ccfb4aaf0287645fdc3d5d66b9cbe1916cb8677fd4dd",
+      "md5": "738711b7dcff907fe4ab8a37b9062121",
+      "size": 3980196,
+      "git_blob_sha1": "f7eace6844a86b561330b27f854cbd8c926888c3"
+    },
+    "Cyvern - The Dragon Weapons (US).mra": {
+      "sha256": "e2f8567c5fcce44a66b3a28440d0c8032f9e118a090a3393c8bd40b98cf362f7",
+      "md5": "91a173353ecdaf2794fd3836279c52d7",
+      "size": 1816,
+      "git_blob_sha1": "dd175f504ed6a72def8e54e2eb941c6dd7f14d6d"
+    },
+    "Gals Panic 4 (Europe).mra": {
+      "sha256": "d40990c6438603e7f8080b9523a633651e51e314a59e63d1c8f47b7d40c99c9e",
+      "md5": "24cf619114eeb65c755cb6c6f58c3568",
+      "size": 1819,
+      "git_blob_sha1": "18e4470e1f78cba7200cbdede4b78c13f9350e61"
+    },
+    "Gals Panic S - Extra Edition (Europe, revision 1).mra": {
+      "sha256": "07899943734e7a409b020988582cfa586180c843c319da50aff4bd3d71770fa1",
+      "md5": "894292b1089de1edf9005b855324be0f",
+      "size": 1803,
+      "git_blob_sha1": "45faa22c1494c02d8a08fd21fec049c548d5ec51"
+    },
+    "Gals Panic S2 (Europe, version 3).mra": {
+      "sha256": "1aa503a3874a8a2ae96936721cb92b506e42acdce8e3f18c464ce14f15cc2c70",
+      "md5": "bef2941c1fc30a5717cd52e719b904c5",
+      "size": 1990,
+      "git_blob_sha1": "ba02c2de14a044a998819ad5a54fa54ddca8a8a1"
+    },
+    "Gals Panic S3 (Japan).mra": {
+      "sha256": "5e945c087b7e48d8896aa4aa5f4d5e9ca8ae6cac8a776877f14ba4a9a2571646",
+      "md5": "bcce1a7519be227c298053b3e296beb5",
+      "size": 1423,
+      "git_blob_sha1": "fc76b21cfdb368641a55550f2adc379ce1a585ad"
+    },
+    "Guts'n (Japan).mra": {
+      "sha256": "235a74059d0a6940e8edbad8cc7396a1304deb303c832403f53aec2c976d8b11",
+      "md5": "3ed0e9533a176ba62f38542da66520e4",
+      "size": 1484,
+      "git_blob_sha1": "8a261fa5d6f7bd0115bc5cb09a1a12e8e69cc1ee"
+    },
+    "Jan Jan Paradise 2.mra": {
+      "sha256": "bb0ec96a75cf6191be2b5b49458d0f1622675188c215f5419446e29b4721aa25",
+      "md5": "31696b51d3ff4c25ddfe5d5cd84c30d8",
+      "size": 1806,
+      "git_blob_sha1": "dad1c8686ba8b423eca09b702a8c0ad8b2bb8410"
+    },
+    "Jan Jan Paradise.mra": {
+      "sha256": "034a97a9be067fe973e3dc24c40f315c0cf3c06fc7f235b6d306e9db17024690",
+      "md5": "f774fc025d7021c0474cfad7ea987f0f",
+      "size": 1696,
+      "git_blob_sha1": "112d53e05a23399b63be7a47e715f16aa7f1c790"
+    },
+    "Panic Street (Japan).mra": {
+      "sha256": "3c4449eb2dcb93c15c6d5d75f7223015f8f232c5db179db7e78a7b75ce7098db",
+      "md5": "d9a8aaa1c44fc7891fc7c53de6365a1e",
+      "size": 1548,
+      "git_blob_sha1": "c5e59c394bc9dc04a71dc805a49b78d87a8d506d"
+    },
+    "Puzz Loop (Europe, v0.94).mra": {
+      "sha256": "b58d9611fe268dd5fa3a5b079216f6ed57ed7962ac487fbfd99c91fc888483da",
+      "md5": "0d01948ca49227d574653109fd7d52fc",
+      "size": 1630,
+      "git_blob_sha1": "6fb873d60817cbc3ba4a2d593692660499b0b4b2"
+    },
+    "Sen-Know (Japan).mra": {
+      "sha256": "2447228a8d0a9a8aefbeb8969e1deaf8f0bd70a7b74cd8b2665b2495d4966db1",
+      "md5": "71eaea9aae9c472370557e77edaa1698",
+      "size": 1838,
+      "git_blob_sha1": "3bb1d3b275bd60778fddee69afa0c1aac5dee3cb"
+    },
+    "Sengeki Striker (Asia).mra": {
+      "sha256": "266c3b2dff8cc6437e8a7038addee1408fa0b560007e98ea844bb7e70b5edf90",
+      "md5": "c73d66d2ca9dceef03a104c8350d71e0",
+      "size": 2025,
+      "git_blob_sha1": "8d8cf5bea3d2aa9e7caa48b2e4826cf7e1e61f39"
+    },
+    "Tel Jan.mra": {
+      "sha256": "99528b5b59ddf95dfe14c69fb8b57de2cf3a3ced56214c3b0e092661bf2bd4ee",
+      "md5": "2221ffd5a711a4e2fca63a019e49df30",
+      "size": 1683,
+      "git_blob_sha1": "2624e5ec4069274c06f29515803dd03df5181ca4"
+    },
+    "VS Block Breaker (Europe).mra": {
+      "sha256": "d021cdfaba0f32fcb2b80382aec206a483fad9657affea6907b57602d2e58154",
+      "md5": "a768e283d8755289bc5c85465bffe642",
+      "size": 1609,
+      "git_blob_sha1": "cb6e2534ca6b1f8712b8b09cfb39118198277ec7"
+    },
+    "VS Mahjong Otome Ryouran (revision 2).mra": {
+      "sha256": "bee8c619bb38edd61cd349bf2d55df203059724d9963652bdf6072b89e43f003",
+      "md5": "7f7ed453f07aa68b8c261e63fecee897",
+      "size": 1828,
+      "git_blob_sha1": "f7e50766962c74dc8ea8f3af6ae7106ff57c6a19"
+    },
+    "_alternatives/_Cyvern - The Dragon Weapons/Cyvern - The Dragon Weapons (Japan).mra": {
+      "sha256": "95858b1400a87ad6be9fe1b93a5e6839b11d6691093e3249f54e366f72736bb6",
+      "md5": "899ddd3c2495ac279d7adb3fa7ce8b1d",
+      "size": 1823,
+      "git_blob_sha1": "9db2c7d9964c8e1b41894e18e83000bcd2d5ae43"
+    },
+    "_alternatives/_Gals Panic 4/Gals Panic 4 (Asia).mra": {
+      "sha256": "7b54cf2056587f7542cb80da89b1455e3a3c3882997419a0facd40302be33b2b",
+      "md5": "13a67b7d6b0dd3ffd495b852a4afad4f",
+      "size": 1829,
+      "git_blob_sha1": "27504af25b620ed4cb3db57fbb158c183a382907"
+    },
+    "_alternatives/_Gals Panic 4/Gals Panic 4 (Japan).mra": {
+      "sha256": "7fd143de1dd5732cc2545cb966ab2a38c3d47c103112736777b720b117749574",
+      "md5": "46fc4e7dfe36e8b07d9d4daf7ee89337",
+      "size": 1823,
+      "git_blob_sha1": "980926e4f7875df375946899daaa8dbab344b098"
+    },
+    "_alternatives/_Gals Panic 4/Gals Panic 4 (Korea).mra": {
+      "sha256": "dc994bcec65a28a4d3c7fa0bb07da83dd981e3167652ce8e93e54944305fd944",
+      "md5": "1f1fd4b586aa108a8443a08448a70f85",
+      "size": 1823,
+      "git_blob_sha1": "9ed9adf63a7f0d0596c9c78e8007fb33bf6c5433"
+    },
+    "_alternatives/_Gals Panic 4/Gals Panic DX (Asia).mra": {
+      "sha256": "57ef245ca5b4afd5c87ba450b19187bf1ad38334bf0ff28474c473e725637772",
+      "md5": "72e941963ae90967f42835a5b492f85c",
+      "size": 1785,
+      "git_blob_sha1": "239a3a3740a35005e5a811d1fb04dabafccfb2ef"
+    },
+    "_alternatives/_Gals Panic 4/Gals Panic EX (Korea).mra": {
+      "sha256": "c6ee2fc2e566cc0b7b512387e4c289829db50afe8aa5168ffb279228e4974055",
+      "md5": "449d897f05eb18b158ec04a8ee3b9eab",
+      "size": 1830,
+      "git_blob_sha1": "0f9cca27824f23e61315d7ec5b5ff3129255da95"
+    },
+    "_alternatives/_Gals Panic 4/Gals Panic SU (Korea, Gals Panic 4 re-release).mra": {
+      "sha256": "8ea5077795949532ce5036978565e4671123f8016de1de4d591ccbf552f67ea3",
+      "md5": "6c9074bf51ff74fd932c1d643ba7dfff",
+      "size": 1839,
+      "git_blob_sha1": "51825a80f678c423010bb66298aa04eed67c4a1e"
+    },
+    "_alternatives/_Gals Panic S - Extra Edition/Gals Panic S - Extra Edition (Asia).mra": {
+      "sha256": "2394bd2a202ff551675d595aca63c9acf0c2a103c2abbfb49741772d5671883c",
+      "md5": "bc215af383ea4709d8daf632c47baaa3",
+      "size": 1814,
+      "git_blob_sha1": "25f5f9394e340da872a13e48abee8874d477bcc3"
+    },
+    "_alternatives/_Gals Panic S - Extra Edition/Gals Panic S - Extra Edition (Europe, set 2).mra": {
+      "sha256": "921d092ffed2c1146f1a2687f119b687b6eed030e73b0dfdf2fd6ac57af987ff",
+      "md5": "e52ef45c3623c99be05ae737aa5ba063",
+      "size": 1791,
+      "git_blob_sha1": "27926b7f004e592f9b550aa7522cf93faf6f6f06"
+    },
+    "_alternatives/_Gals Panic S - Extra Edition/Gals Panic S - Extra Edition (Japan, revision 1).mra": {
+      "sha256": "d29b968d7d0b62aaf651ebca5d92b94c5e535d18a736491071f87b70aca65750",
+      "md5": "ea25b7faa0ca5a92f2fc193026103bb5",
+      "size": 1817,
+      "git_blob_sha1": "3771df47157a8190cb8b2db0886f3dec41607b09"
+    },
+    "_alternatives/_Gals Panic S - Extra Edition/Gals Panic S - Extra Edition (Korea).mra": {
+      "sha256": "cd70673e974272f4e49e51b0060c0bd4cd198c9052b0d2adbd855af704c72e3d",
+      "md5": "dc4ad055929b2665994105a37bd7f60e",
+      "size": 1807,
+      "git_blob_sha1": "298f62b3322c5c5590feae611e146b8e0b62fde9"
+    },
+    "_alternatives/_Gals Panic S - Extra Edition/Gals Panic S - Extra Edition (Korea, revision 1).mra": {
+      "sha256": "8857c8341cccabd4a6d15b25536830e904c95ff40db9cf190ba9cd87599fa9e0",
+      "md5": "fc20af39774cf991e971ef57a3102567",
+      "size": 1817,
+      "git_blob_sha1": "9482489b831fc060b5877fe015d9432bd63e6d02"
+    },
+    "_alternatives/_Gals Panic S2/Gals Panic S2 (Asia, version 1.1).mra": {
+      "sha256": "7015bbcf33a690e71f54ab6da3326f29ca83be5a5d19db5daab8127be645d5d0",
+      "md5": "42d99c044f47214f22e3b2e90c454e86",
+      "size": 1991,
+      "git_blob_sha1": "34792731558aa63661c069202e31cbb0f6b71f1e"
+    },
+    "_alternatives/_Gals Panic S2/Gals Panic S2 (Japan).mra": {
+      "sha256": "ef7b35fad5feda9a00b98112f41750145ed36ebc2f546d217c259c34605b2d56",
+      "md5": "e18a51dc33e42cf0f5a5993feadf6a2e",
+      "size": 1973,
+      "git_blob_sha1": "241005af7024346b14ae822b84d2856df7374a62"
+    },
+    "_alternatives/_Gals Panic S2/Gals Panic SU (Korea).mra": {
+      "sha256": "652487f3291276530ee8a6a0988a6ee9fb544dd9c8ef4e28f1bd4f95a9857167",
+      "md5": "2dfb4d82ff4e58e6eb1271de7d2ff9bd",
+      "size": 1890,
+      "git_blob_sha1": "849c8d0572cc15693adbb102d4343f0f2c7bfafd"
+    },
+    "_alternatives/_Gals Panic S2/Gals Panic SU (Korea, version 5).mra": {
+      "sha256": "38a5821f8a64a6e24cf0928326c5e634ac056ac0110e71511d3ccf6e18682bfb",
+      "md5": "bce2ccbd775c9ed73597b52e6984d53a",
+      "size": 2000,
+      "git_blob_sha1": "303661d9f07c38c1c18b5cd898592636ece11d24"
+    },
+    "_alternatives/_Puzz Loop/Puzz Loop (Asia).mra": {
+      "sha256": "2e27fa2cc58b58e7c0e69ec31ec27a34d2cc5036d2f5947ad420989b15118518",
+      "md5": "9e4f9b34276a44209e83a9d3948eb6df",
+      "size": 1634,
+      "git_blob_sha1": "994b6e5198958a5e1231f52400be158352dbf1df"
+    },
+    "_alternatives/_Puzz Loop/Puzz Loop (Europe, v0.93).mra": {
+      "sha256": "b4572b0474a72d6e3345c94e646d37c46f25f2c8c906585fff266635247d892f",
+      "md5": "cd3a66d861db4613fa7caf7cfca52a82",
+      "size": 1645,
+      "git_blob_sha1": "ff6fb268e94d9a157a19df926d718c46c5a39d22"
+    },
+    "_alternatives/_Puzz Loop/Puzz Loop (Japan).mra": {
+      "sha256": "b58c7796866f3292c17d293f5164fcdc22df9172eb855a4f513d4e708e31daf0",
+      "md5": "516a5a19d070cf508f8d493d07ac2102",
+      "size": 1635,
+      "git_blob_sha1": "ebbdfade10774043d9736fd0473b845acf901e40"
+    },
+    "_alternatives/_Puzz Loop/Puzz Loop (Korea).mra": {
+      "sha256": "cff9b437a9b16088660232dd139b287f03483efafb9147b949aa92569b64e41c",
+      "md5": "374f37aab31518d161e84f196148d3a9",
+      "size": 1635,
+      "git_blob_sha1": "dab3bd775ab5d7546f127131354716057785ddc2"
+    },
+    "_alternatives/_Puzz Loop/Puzz Loop (USA).mra": {
+      "sha256": "ce2d6e4abf80ff1611e6adea9b19f82c5c032188027d0e10e3986ada006534ef",
+      "md5": "f680dcf76eb494ae1cdb06826112cdd2",
+      "size": 1633,
+      "git_blob_sha1": "a11aa4cc41526567f71811f6353a3444e9473e20"
+    },
+    "_alternatives/_Sengeki Striker/Sengeki Striker (Japan).mra": {
+      "sha256": "c20f33abf2cfadb6c5b62af4df60cac49c42c018cfa4ef83ce64660e75b78db0",
+      "md5": "82a35c099f6034b3b3f077586983b3f7",
+      "size": 2027,
+      "git_blob_sha1": "52a744a7c1eb156932e392cdcae7fbb4cc0ed396"
+    },
+    "_alternatives/_VS Block Breaker/Saru-Kani-Hamu-Zou (Japan).mra": {
+      "sha256": "d4603ef7f295c8605238996041e071c3376959c8f9fe5eb217088a36c0e41c8a",
+      "md5": "8ce528de52cc68645c5b57fa803068ff",
+      "size": 1616,
+      "git_blob_sha1": "26214d465c0c5c158aea3392ef9975a9e859e109"
+    },
+    "_alternatives/_VS Block Breaker/VS Block Breaker (Asia).mra": {
+      "sha256": "b0b50e139fc5d6b4f74abfd6743b78640d0e81f6db36f497be0e564560595300",
+      "md5": "e23adf8b6a2f4669ff549b36be875bf6",
+      "size": 1615,
+      "git_blob_sha1": "e2c08f9a3ac40ec76a8d8f25a148533916051c3a"
+    },
+    "_alternatives/_VS Mahjong Otome Ryouran/VS Mahjong Otome Ryouran (revision 1).mra": {
+      "sha256": "6a4eac68d3b2064e9fa983e2f454f27855f3e0dce3f085713269d453f256ad04",
+      "md5": "bfc43af1cf2c085a9b7fb950c3b4afaa",
+      "size": 1838,
+      "git_blob_sha1": "e8381670186dd0566881c0184b2cf486709c012a"
+    }
+  }
+}

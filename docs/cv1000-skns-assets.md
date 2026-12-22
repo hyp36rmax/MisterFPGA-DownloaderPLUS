@@ -1,13 +1,13 @@
-# CV1000 and SKNS experimental asset review
+# CV1000 and SKNS experimental distributions
 
-This draft prepares two asset-backed system subscriptions. They are not published yet. Existing Reserve guidance and production databases remain in place until the assets pass redistribution review and their public downloads are verified. Do not add unpublished subscription URLs to a MiSTer configuration.
+Both experimental subscriptions are enabled individually and in Arcade Systems Complete. The maintainer approved distribution subject to preserving upstream licenses, notices and corresponding-source obligations. Required assets and compliance material are publicly available without credentials at the [experimental asset release](https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/tag/arcade-assets-20261222-cv1000-skns).
 
-| Candidate | Classification | Core source | MRA inventory | Destination |
+| Module | Classification | Core source | MRA inventory | Destination |
 |---|---|---|---|---|
 | `cave-cv1000` | Managed / Hybrid, experimental | ika-musume directly, approved exception to Main-only core sourcing | 16 primary, 14 alternative | `_Arcade/_Arcade Systems/_CAVE CV1000/` |
 | `kaneko-super-nova-system` | Reserve / Assets | Reviewed Assets delivery | 15 primary, 25 alternative | `_Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/` |
 
-Both candidate identities are `hyp36rmax/MisterFPGA-DownloaderPLUS/<module>`. On activation they use the normal `dist/<module>/<module>.json.zip` convention and the existing Complete registry/merger. No new installer is involved. STG, FGC, G-NET and other systems stay unchanged.
+Both subscription identities are `hyp36rmax/MisterFPGA-DownloaderPLUS/<module>`. They use the normal `dist/<module>/<module>.json.zip` convention and the existing Complete registry/merger. No new installer is involved. STG, FGC, G-NET and other systems stay unchanged.
 
 ## CV1000
 
@@ -33,7 +33,7 @@ Requires a single SDRAM module of at least 64 MB. Gals Panic 4 has inaccurate sp
 
 ## Review and delivery gates
 
-`data/asset-module-review.json` records the proposed configurations and per-file provenance, not raw MRA or RBF payloads. The original files remain in the private Assets repository. Source SHA-256, MD5, Git blob identity, upstream revision, original path, compatibility and classification are recorded. A private staging commit is not redistribution approval.
+`data/asset-module-review.json` records the proposed configurations and per-file provenance, not raw MRA or RBF payloads. The original files remain in the private Assets repository. Source SHA-256, MD5, Git blob identity, upstream revision, original path, compatibility and classification are recorded. Maintainer approvals are recorded at CV1000 commit `853279f0c828da776f4a7958fae1bd42becdd292` and SKNS commit `dcfd99418dc599ed131ffde594041c30a6f4f471`. They authorize experimental distribution while preserving third-party obligations.
 
 `tools/common/asset_sources.py` extends the existing build and assembly path. Pending review blocks generation before a database or payload is written, including custom-output and offline builds. There is no override for unreviewed publication. After recorded authorization, every public asset URL must use a reviewed DownloaderPLUS release endpoint and its actual downloaded bytes must match the manifest. SKNS RBF delivery also requires recorded component notices and corresponding-source review. CV1000's GPL-2.0 and SH3 BSD-2-Clause notices remain applicable; SKNS top-level RTL grants GPL-2.0-or-later. Preserve component and MRA notices.
 
@@ -41,14 +41,15 @@ Main-first resolution compares destination, full-file SHA-256 and a complete run
 
 Current approved Main inventory for these systems is empty. If matching Main paths/tags appear, production generation holds for an authoritative selection/tag audit instead of ignoring them. The shared duplicate resolver is tested independently; accepting a new Main view and graduating either system require a reviewed selection mapping and full functional equivalence. Counts alone cannot graduate a system or delete Assets files.
 
-Private access is build-side only. The manual review workflow uses a separately scoped read-only `ASSETS_READ_TOKEN`, disables credential persistence and never uploads or prints asset contents. No private credentials or private download URLs enter user databases. Public distribution remains blocked while review is pending or downloads are unavailable.
+Private staging remains private. Production builds replay the approved public manifests and verify public bytes directly; neither scheduled builds nor MiSTer users need private repository access. Optional private review uses a separately scoped read-only connection. No private credentials or private download URLs enter user databases. Missing authorization, inaccessible downloads or changed bytes stop publication.
 
-## Activation after review
+## Installation and publication
 
-1. Review supplemental MRA provenance, licenses, notices and SKNS corresponding-source delivery. Record the reviewer and authorization in the private manifest and matching public review configuration.
-2. Publish only approved payloads to a stable public release endpoint. Fill each reviewed public URL and checksum-verify it without credentials. Do not mirror the CV1000 core.
-3. Pin the reviewed private commit. Install the two reviewed module configurations under `modules/`, apply the registry result from `activation_registry`, and remove only their two system entries from the guidance module configuration. Complete continues to use its existing merger.
-4. Add the individual installation commands and catalog rows only after artifacts exist. Rebuild the two modules, remaining Reserve guidance and Complete. Run all regressions, all 11 audits, collision/ownership checks and repeat builds before publishing databases through the existing protected process.
+Use the individual configuration sections in the main README or Arcade Systems Complete. No additional user credentials or source configuration are needed. All 71 original payloads were anonymously size/SHA-256 verified before activation. The release also supplies compliance documents, a source archive and checksums. GitHub normalizes special characters in upload names, so release download identifiers are collision-safe; installed MRA filenames and original bytes are unchanged.
+
+Each system installs `_LICENSE.txt` with its notices and source links. SKNS corresponding source is supplied at the same release alongside the original binary, with original source/build files, component headers, GNU GPL license texts and BSD attribution. Vendor IP retains its original device-use terms. Compiled release binaries and the unused EEPROM initializer are excluded from the source-only archive. No game ROM archives, BIOS or authorization keys are redistributed.
+
+The existing protected updater supports an asset-only manual verification/publication cycle to avoid refreshing unrelated systems during this activation. Its default scheduled behavior is unchanged. Standard publication still requires the full regression suite, all 11 audits and normal PR validation/protected merge handling.
 
 The two obsolete `_READ ME.txt` records retire through normal Downloader tracked-file reconciliation and existing deletion/ownership preferences. No cleanup script, wildcard deletion or recursive removal is introduced. User-created files remain untracked and untouched. If deletion is disabled, an obsolete guidance file may remain and can be removed manually after checking its contents. Independent subscriptions retain their normal ownership protection.
 
@@ -61,6 +62,6 @@ python tools/audit_assets.py --assets-directory ../MisterFPGA-DownloaderPLUS-Ass
 python -m unittest discover -s tests -p test_asset_sources.py -v
 ```
 
-The audit verifies all 71 private payloads, inventories and prospective destination collisions against current Complete without changing production state. It repeats the calculation to check determinism. It reports a publication hold separately from successful staging validation. Existing production audits continue to validate the published inventory.
+The audit can verify the private pinned staging checkout or use `--public` to verify production downloads without credentials. It checks all 71 original payloads, source/notices, individual databases and Complete ownership without changing production state. Repeat generation remains deterministic.
 
 Hardware UAT still needs a clean installation and an upgrade, primary and alternative launch coverage, video/audio/controls and save checks, Medal Mahjong control testing, tracked-guidance retirement with deletion enabled/disabled, and Update All ownership behavior. Maintainer-reported testing is retained as evidence; it is not substituted for these recorded acceptance results.

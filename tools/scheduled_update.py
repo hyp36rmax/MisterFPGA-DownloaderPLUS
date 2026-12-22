@@ -106,15 +106,19 @@ def validate_held_aggregate(root=ROOT):
     merge_complete(config, contributors, registry(root)['modules'])
 
 
-def collect(root=ROOT):
+def collect(root=ROOT, asset_modules_only=False):
     if git('status', '--porcelain', root=root).strip():
         raise ValidationError('Scheduled cycle requires a clean checkout of current main')
     names = discover_modules()
     owners = [n for n in names if 'source_module' not in load_module(n)[0]
               and load_module(n)[0].get('source_mode') != 'complete']
+    if asset_modules_only:
+        owners = [n for n in owners if load_module(n)[0].get('source_mode')=='asset-backed' or n=='arcade-systems-reserve']
+        if not any(load_module(n)[0].get('source_mode')=='asset-backed' for n in owners):
+            raise ValidationError('No approved asset modules available for scoped publication')
     subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], cwd=root, check=True)
     cache = {}
-    held, holds = classification_holds(cache, names)
+    held, holds = (set(), []) if asset_modules_only else classification_holds(cache, names)
     refreshed = set()
     for owner in owners:
         if owner in held:continue
@@ -131,7 +135,7 @@ def collect(root=ROOT):
         validate(root)
     for name in names:
         config,_=load_module(name)
-        if config.get('source_mode')=='complete' and name!='arcade-systems-complete' and name not in held and name not in refreshed:
+        if not asset_modules_only and config.get('source_mode')=='complete' and name!='arcade-systems-complete' and name not in held and name not in refreshed:
             build(name,source_cache=cache)
     if 'arcade-systems-complete' not in held:
         build('arcade-systems-complete', source_cache=cache)
@@ -144,6 +148,7 @@ def collect(root=ROOT):
     if any(p.startswith('dist/'+n+'/') for p in paths for n in held):
         raise ValidationError('Held dependency artifacts changed; unsafe partial publication')
     publication = plan(paths, names, validated=True, large_loss_passed=True)
+    publication['asset_modules_only'] = asset_modules_only
     publication['classification_holds'] = holds
     publication['held_modules'] = sorted(held)
     return publication
@@ -344,6 +349,7 @@ def main():
     parser.add_argument('--plan', type=Path)
     parser.add_argument('--pr', type=int)
     parser.add_argument('--head')
+    parser.add_argument('--asset-modules-only', action='store_true', help='Rebuild only approved asset modules, their guidance owner and Complete')
     args = parser.parse_args()
     repository = os.environ.get('GITHUB_REPOSITORY', '')
     try:
@@ -354,7 +360,7 @@ def main():
         elif args.mode == 'enable-auto-merge':
             enable_auto_merge(repository, args.pr, args.head)
         elif args.mode == 'collect':
-            publication = collect()
+            publication = collect(asset_modules_only=args.asset_modules_only)
             args.plan.write_bytes(canonical_json(publication))
             with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
                 out.write('changed=' + str(publication['publish']).lower() + '\n')

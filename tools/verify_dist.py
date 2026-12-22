@@ -21,6 +21,8 @@ def verify_assembly(name,root=ROOT):
         from tools.common.asset_sources import generate, replay_records
         plan=parse_json((Path(root)/'data/asset-module-review.json').read_bytes())
         if manifest['assets_revision']!=plan['assets_revision']:raise ValidationError('Asset staging pin differs from review')
+        fingerprint=digest(canonical_json({'assets_revision':manifest['assets_revision'],'provenance':config['provenance']}))
+        if manifest.get('source_semantic_sha256')!=fingerprint:raise ValidationError('Asset source fingerprint differs')
         expected,report=generate(config,replay_records(manifest['asset_snapshot']),fetcher=None)
         if any(manifest['validation'].get(k)!=v for k,v in report.items()):raise ValidationError('Asset validation report mismatch')
     elif mode=='public-distribution':

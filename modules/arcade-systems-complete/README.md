@@ -5,3 +5,5 @@ Installs all approved DownloaderPLUS Arcade Systems presentations, including Res
 Includes both SEGA NAOMI games with the same managed files as their individual subscriptions. Complete includes the root Pinedra subscription drop-in. Run Update All again to discover the official Pinedra database, then run its original setup yourself. Pinedra retains all installation-file ownership. See the [NAOMI installation guide](../../docs/naomi-pinedra.md).
 
 Includes [PGM2 (Ezio)](../pgm2-ezio-arcade-systems/README.md), its original MRAs, alternatives and required `PGM2.rbf` at `_Arcade/cores/`. Existing PGM1 presentations stay unchanged.
+
+Includes experimental [CV1000](../cave-cv1000/README.md) and [SKNS](../kaneko-super-nova-system/README.md). CV1000 is Managed / Hybrid; SKNS remains Reserve / Assets. Both include their required standard-location cores and license/source notices. Original upstream limitations and formal hardware UAT remain outstanding.

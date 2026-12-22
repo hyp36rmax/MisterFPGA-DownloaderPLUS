@@ -53,7 +53,7 @@ Configure an individual subscription using its linked database URL and section `
 
 ## Reserve
 
-Reserve installs `_READ ME.txt` only in `_CAVE 68000`, `_CAVE CV1000`, `_KANEKO SUPER NOVA SYSTEM`, and `_TECHNOS16`. These folders are peers of managed systems; no extra navigation category is created. User files remain user-owned. Midway T/Y/Z-Unit Reserve guidance remains under its existing individual subscriptions and Complete, with unchanged database ownership.
+The guidance-only Reserve subscription installs `_READ ME.txt` in `_CAVE 68000` and `_TECHNOS16`. SKNS remains Reserve / Assets through its individual subscription and Complete; CV1000 is Managed / Hybrid. These folders are peers of managed systems; no extra navigation category is created. User files remain user-owned. Midway T/Y/Z-Unit Reserve guidance remains under its existing individual subscriptions and Complete, with unchanged database ownership.
 
 ## PGM (Ezio)
 
@@ -324,6 +324,6 @@ Complete includes `pinedra-gpu`, `naomi-mvc2` and `naomi-cvs2` through the same 
 
 Pinedra binaries remain owned by the official `pinedra_gpu` subscription. Complete installs no Pinedra registration helper or GPU binaries. Complete and `pinedra-gpu` carry only the root `downloader_pinedra_gpu.ini` enrollment record with `overwrite: false`. The next Downloader run discovers the official subscription. Users run the original setup processes explicitly. MVC2 configuration remains user-owned; the optional `downloaderplus_mvc2_setup_unlock_all` adds `unlock = all` only when absent. No installation scripts run automatically. STG and G-NET are unchanged. See the [NAOMI installation guide](naomi-pinedra.md) for setup and outstanding hardware validation.
 
-## CV1000 and SKNS asset review
+## CV1000 and SKNS experimental distributions
 
-The experimental CV1000 Managed / Hybrid and SKNS Reserve / Assets integration is prepared for review. Production registry entries, guidance and databases remain unchanged until asset redistribution and public delivery are approved. See the [review and activation gates](cv1000-skns-assets.md).
+CV1000 is Managed / Hybrid with 16 primary MRAs, 14 alternatives and the original ika-musume core. SKNS stays Reserve / Assets with 15 primary MRAs, 25 alternatives and its original core. Both are included in Complete and available individually. Required cores stay under `_Arcade/cores/`; licenses and source references install as `_LICENSE.txt` inside each system folder. See [sources, approval, installation and limitations](cv1000-skns-assets.md).

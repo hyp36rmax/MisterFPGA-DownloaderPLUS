@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 from unittest.mock import patch
 from tools.build import build
 from approved_stg_curation import assert_approved_stg_change
+from approved_asset_activation import assert_approved_asset_change
 from tools.common.database import ValidationError, digest, unpack, package
 from tools.common.engine import ROOT, effective_url, load_module, transform, validate_module_collisions, validate_output
 from tools.common.coinop_families import URL, family_database, require_approved_inventory
@@ -144,7 +145,7 @@ class CoinOpCPS3Tests(unittest.TestCase):
                 self.assertFalse(build(n,source_cache=cache)['changed'])
         protected=json.loads((FIXTURE/'protected-files.json').read_bytes())
         for path,sha in protected.items():
-            if not assert_approved_stg_change(self,path,sha):
+            if not assert_approved_asset_change(self,path,sha) and not assert_approved_stg_change(self,path,sha):
                 self.assertEqual(digest((ROOT/path).read_bytes()),sha,path)
 
     def test_original_downloader_retires_only_obsolete_owned_records(self):

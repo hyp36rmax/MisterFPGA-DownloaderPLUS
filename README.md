@@ -95,7 +95,7 @@ CPS1, CPS1.5 / CPS Dash and CPS2 use Coin-Op Collection; CPS3 now also uses Coin
 
 ### Reserve Folders
 
-Reserve folders provide organized navigation and installation guidance for hardware without an approved automatic download source.
+Most Reserve entries provide navigation and placement guidance. SKNS remains Reserve / Assets and supplies its approved experimental core and MRAs through its individual subscription or Complete.
 
 Reserve status does not imply that a playable FPGA core or compatible MRA collection is available through DownloaderPLUS.
 
@@ -114,8 +114,10 @@ _Arcade/
 │   ├── _BANPRESTO BP964-BP965/
 │   ├── _CAPCOM CPS1/
 │   ├── _CAPCOM CPS2/
+│   ├── _CAVE CV1000/
 │   ├── _DATA EAST DECO-16/
 │   ├── _IREM M92/
+│   ├── _KANEKO SUPER NOVA SYSTEM/
 │   ├── _MIDWAY T-UNIT/
 │   ├── _NAMCO SYSTEM 11/
 │   ├── _NAMCO SYSTEM 21/
@@ -148,7 +150,7 @@ Game ROMs and required firmware remain separate from DownloaderPLUS.
 
 ## Available Arcade Systems
 
-The systems below download from their maintained sources. Reserve Systems provide folders and placement guidance; see the [module catalog](docs/arcade-systems.md) for details.
+The systems below download from their maintained sources. Reserve includes guidance folders and the experimental SKNS Assets distribution; see the [module catalog](docs/arcade-systems.md) for details.
 
 | Manufacturer or family | Systems |
 |---|---|
@@ -157,6 +159,7 @@ The systems below download from their maintained sources. Reserve Systems provid
 | ATARI | SYSTEM 1, SYSTEM 2 |
 | BANPRESTO | BP964-BP965 |
 | CAPCOM | CPS1, CPS1.5, CPS2, CPS3, ZN-1, ZN-2 |
+| CAVE | CV1000 |
 | DATA EAST | DECO-8, DECO-16, DECO-32 |
 | EIGHTING / RAIZING | EIGHTING RAIZING, ZN |
 | IREM | M107, M62, M72, M90, M92 |
@@ -189,8 +192,9 @@ Model 2B and Model 2C include their required cores automatically. Model 2B has 2
 
 ### Reserve Systems
 
+CV1000 is experimental. SKNS remains Reserve / Assets with an experimental core and MRA distribution; other Reserve entries retain their guidance-only behavior. Formal hardware acceptance remains outstanding.
+
 - CAVE 68000
-- CAVE CV1000
 - KANEKO SUPER NOVA SYSTEM
 - MIDWAY T-UNIT
 - MIDWAY Y-UNIT
@@ -348,6 +352,13 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/capcom-zn2/capcom-zn2.json.zip
 ```
 
+### CAVE
+
+```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/cave-cv1000]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/cave-cv1000/cave-cv1000.json.zip
+```
+
 ### DATA EAST
 
 ```ini
@@ -395,6 +406,13 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/coinop-jaleco-mega-system-1]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/coinop-jaleco-mega-system-1/coinop-jaleco-mega-system-1.json.zip
+```
+
+### KANEKO
+
+```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/kaneko-super-nova-system]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/kaneko-super-nova-system/kaneko-super-nova-system.json.zip
 ```
 
 ### KONAMI
@@ -779,6 +797,8 @@ TAITO G-NET: [shmupfan](https://github.com/shmupfan/Arcade-TaitoGNET_MiSTer).
 Sega Model 1: [alphanu1](https://github.com/alphanu1/sega-model1-mister). Sega Model 2 and Model 2A: [alphanu1](https://github.com/alphanu1/sega-model2-mister).
 
 Sega Model 2B and Model 2C: [alphanu1](https://github.com/alphanu1/sega-model2-mister).
+
+CV1000: [ika-musume / Raki](https://github.com/ika-musume/ikacore_CV1k). SKNS: [srg320](https://github.com/srg320/Arcade-SKNS_MiSTer). Original implementation and component notices are included with these experimental distributions.
 
 Original licenses and distribution conditions remain in effect. DownloaderPLUS is independent and does not claim affiliation or ownership of upstream projects.
 

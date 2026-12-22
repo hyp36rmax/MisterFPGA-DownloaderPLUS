@@ -101,6 +101,9 @@ class NativeNaomiTests(unittest.TestCase):
         self.assertEqual(promoted['management_state'],'managed')
         before['modules']['pgm2-ezio-arcade-systems']=copy.deepcopy(promoted)
         before['modules']['arcade-systems-reserve']['destination_roots'].remove('_Arcade/_Arcade Systems/_PGM2 (EZIO)')
+        from tools.common.asset_sources import activation_registry
+        plan=json.loads((ROOT/'data/asset-module-review.json').read_bytes())
+        before=activation_registry(plan['modules'],before)
         self.assertEqual(before,current)
         self.assertFalse(set(NAMES)&{n for entry in approvals().values() for n in entry['configs']})
 

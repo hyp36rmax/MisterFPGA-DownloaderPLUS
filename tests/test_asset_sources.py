@@ -97,7 +97,7 @@ class PrecedenceTests(unittest.TestCase):
 
 
 class PublicationTests(unittest.TestCase):
-    def test_current_plan_retains_experimental_approval_and_publication_hold(self):
+    def test_current_plan_retains_experimental_approval_and_verified_publication(self):
         cv, skns = PLAN["modules"]
         self.assertEqual((cv["expected_primary_mras"], cv["expected_alternatives"]), (16, 14))
         self.assertEqual((skns["expected_primary_mras"], skns["expected_alternatives"]), (15, 25))
@@ -106,12 +106,13 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual((cv["classification"], skns["classification"]), ("managed", "reserve"))
         for config in PLAN["modules"]:
             assets.validate_config(config)
-            self.assertFalse(assets.publication_ready(config, config["provenance"]["files"]))
-            self.assertNotIn(config["name"], registry()["modules"])
+            self.assertTrue(assets.publication_ready(config, config["provenance"]["files"]))
+            self.assertIn(config["name"], registry()["modules"])
             for item in config["provenance"]["files"]:
                 self.assertNotIn("payload", item)
                 self.assertNotIn("mra_base64", item)
-                self.assertIsNone(item["public_url"])
+                self.assertTrue(assets.public_asset_url(item["public_url"]))
+                self.assertNotIn("untagged-",item["public_url"])
 
     def test_pending_review_blocks_generation_before_any_download(self):
         config, records, _ = fixture(authorized=False)
@@ -221,7 +222,7 @@ class PublicationTests(unittest.TestCase):
             (root / "data").mkdir()
             (root / "data/asset-module-review.json").write_bytes(canonical_json(PLAN))
             publish_assembly(config, database, {"source_mode": "asset-backed", "assets_revision": PLAN["assets_revision"],
-                "asset_snapshot": assets.snapshot_records(records)}, report, output_root=root / "dist" / config["name"])
+                "asset_snapshot": assets.snapshot_records(records), "source_semantic_sha256": assets.digest(canonical_json({"assets_revision": PLAN["assets_revision"], "provenance": config["provenance"]}))}, report, output_root=root / "dist" / config["name"])
             self.assertEqual(verify_one(config["name"], root, verbose=False)[0], database)
 
     def test_traversal_and_main_coverage_changes_are_held(self):
