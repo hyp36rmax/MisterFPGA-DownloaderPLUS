@@ -1,3 +1,4 @@
+from approved_asset_activation import assert_approved_asset_change
 """Hyper Duel curation adds exactly one YOKO family without changing other views."""
 import copy
 import json
@@ -121,6 +122,7 @@ class HyperDuelSTGTests(unittest.TestCase):
         for name,(_,manifest) in self.views.items():
             self.assertEqual((manifest['validation']['primary_mras'],manifest['validation']['alternatives']),expected[name])
         for path,sha in self.baseline['protected'].items():
+            if assert_approved_asset_change(self,path,sha):continue
             raw=(ROOT/path).read_bytes()
             if not path.endswith('.zip') and b'\0' not in raw:raw=raw.replace(b'\r\n',b'\n')
             self.assertEqual(digest(raw),sha,path)

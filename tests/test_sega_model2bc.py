@@ -110,7 +110,7 @@ class Model2BCIntegrationTests(unittest.TestCase):
     def test_complete_exact_delta_preserves_every_existing_record(self):
         # Keep the original Model 2B/C delta check scoped to its conventional cohort.
         conventional={n:d for n,d in self.manifest['source_databases'].items()
-                      if load_module(n)[0].get('source_mode')!='native-runtime'}
+                      if load_module(n)[0].get('source_mode') not in {'native-runtime','asset-backed'}}
         # Replay the pre-migration CPS contributors so this historical delta remains exact.
         migration=ROOT/'tests/fixtures/coinop-cps15-2026-12-02'
         for name in ('capcom-cps1','capcom-cps15'):

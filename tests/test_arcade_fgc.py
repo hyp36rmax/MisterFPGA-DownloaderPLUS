@@ -1,3 +1,4 @@
+from approved_asset_activation import assert_approved_asset_change
 """FGC inventory, source integrity, root lookup and native ownership regressions."""
 import copy
 import json
@@ -137,6 +138,7 @@ class ArcadeFGCTests(unittest.TestCase):
     def test_existing_artifacts_master_and_complete_are_unchanged(self):
         protected=json.loads((ROOT/'tests/fixtures/arcade-fgc-2026-12-14/protected.json').read_bytes())
         for p,sha in protected.items():
+            if assert_approved_asset_change(self,p,sha):continue
             if p == 'data/arcade-stg-master.json':
                 expansion=json.loads((ROOT/'data/stg-master-expansions/hyper-duel-yoko.json').read_bytes())
                 current=json.loads((ROOT/p).read_bytes())

@@ -100,18 +100,19 @@ def main_first(main, supplemental):
     return selected, suppressions
 
 
-def inspect_local(config, assets_directory):
+def inspect_local(config, assets_directory, *, payload_reader=None):
     validate_config(config)
-    directory = checked_path(assets_directory, config["asset_directory"])
-    manifest = parse_json((directory / "source.json").read_bytes())
+    directory = checked_path(assets_directory, config["asset_directory"]) if assets_directory is not None else None
+    manifest = parse_json((directory / "source.json").read_bytes()) if directory else config["provenance"]
     require(manifest == config["provenance"], "Private provenance differs from reviewed configuration")
+    require(directory is not None or payload_reader is not None, "Missing verified payload source")
     records = []
     seen = set()
     for entry in manifest["files"]:
         path = entry["path"]
         require(path.casefold() not in seen, "Duplicate staged asset path")
         seen.add(path.casefold())
-        payload = checked_path(directory, path).read_bytes()
+        payload = checked_path(directory, path).read_bytes() if directory else payload_reader(path)
         require(len(payload) == entry["size"] and digest(payload) == entry["sha256"]
                 and hashlib.md5(payload).hexdigest() == entry["md5"]
                 and hashlib.sha1(b"blob " + str(len(payload)).encode() + b"\0" + payload).hexdigest() == entry["git_blob_sha1"],
@@ -126,9 +127,10 @@ def inspect_local(config, assets_directory):
     counts = {kind: sum(entry["category"] == kind for entry in records) for kind in ("primary", "alternative", "core")}
     require(counts == {"primary": config["expected_primary_mras"], "alternative": config["expected_alternatives"],
                       "core": int(config["source_policy"] == "assets")}, "Staged asset inventory changed")
-    actual = {str(p.relative_to(directory)).replace(os.sep, "/").casefold() for p in directory.rglob("*")
-              if p.is_file() and p.name not in {"README.md", "source.json", ".gitkeep", "LICENSE", "NOTICE", "COPYING"}}
-    require(actual == seen, "Unmanifested staged payloads")
+    if directory:
+        actual = {str(p.relative_to(directory)).replace(os.sep, "/").casefold() for p in directory.rglob("*")
+                  if p.is_file() and p.name not in {"README.md", "source.json", ".gitkeep", "LICENSE", "NOTICE", "COPYING"}}
+        require(actual == seen, "Unmanifested staged payloads")
     selected, suppressions = main_first([], [entry for entry in records if entry["category"] != "core"])
     return records, {"module": config["name"], "classification": config["classification"],
                      "source_policy": config["source_policy"], "primary_mras": counts["primary"],
@@ -144,6 +146,14 @@ def publication_ready(config, records):
     return (review.get("status") == "authorized" and bool(review.get("reviewed_by"))
             and all(entry.get("redistribution_eligible") is True and public_asset_url(entry.get("public_url"))
                     and isinstance(entry.get("license"), str) and entry["license"] and "pending" not in entry["license"].lower() for entry in records))
+
+
+def inspect_public(config, fetcher=fetch):
+    """Replay the approved manifest against anonymous public payloads."""
+    validate_config(config)
+    require(publication_ready(config, config["provenance"]["files"]), "Asset publication blocked: redistribution review/public URLs incomplete")
+    urls = {entry["path"]: entry["public_url"] for entry in config["provenance"]["files"]}
+    return inspect_local(config, None, payload_reader=lambda path: fetcher(urls[path]))
 
 
 def public_asset_url(url):
@@ -166,6 +176,14 @@ def verify_public_records(config, records, fetcher=fetch):
         if fetcher is not None:
             public = fetcher(entry["public_url"])
             require(len(public) == entry["size"] and digest(public) == entry["sha256"], "Public asset bytes differ: " + entry["path"])
+    review = config["provenance"]["redistribution"]
+    for document in review.get("documents", []) + ([review["source_archive"]] if "source_archive" in review else []):
+        require(public_asset_url(document.get("url")) and type(document.get("size")) is int and document["size"] > 0
+                and re.fullmatch("[0-9a-f]{64}", document.get("sha256", "")) and re.fullmatch("[0-9a-f]{32}", document.get("md5", "")), "Invalid compliance document")
+        if fetcher is not None:
+            data = fetcher(document["url"])
+            require(len(data) == document["size"] and digest(data) == document["sha256"]
+                    and hashlib.md5(data).hexdigest() == document["md5"], "Public compliance document differs")
     if config["source_policy"] == "assets":
         review = config["provenance"]["redistribution"]
         require(review.get("corresponding_source") == config["provenance"]["repository"] + "/tree/" + config["provenance"]["commit"]
@@ -204,6 +222,11 @@ def generate(config, records, core_payload=None, main_records=(), fetcher=fetch)
         core = next(entry for entry in records if entry["category"] == "core")
         require(config["provenance"]["core_install_path"] == "_Arcade/cores/Arcade-SKNS.rbf", "Incorrect SKNS loader filename")
         database["files"]["_Arcade/cores/Arcade-SKNS.rbf"] = {"hash": core["md5"], "size": core["size"], "tags": [], "url": core["public_url"]}
+    for document in config["provenance"]["redistribution"].get("documents", []):
+        require(document["destination_name"] == "_LICENSE.txt", "Unexpected managed compliance destination")
+        path = root + "/" + document["destination_name"]
+        require(path not in database["files"], "Compliance file destination collision")
+        database["files"][path] = {"hash": document["md5"], "size": document["size"], "tags": [], "url": document["url"]}
     for path in database["files"]:
         for index in range(1, len(path.split("/"))):
             database["folders"]["/".join(path.split("/")[:index])] = {"tags": []}
@@ -221,10 +244,13 @@ def activation_registry(configs, current):
     for config in configs:
         validate_config(config)
         destination = "_Arcade/" + config["target_folder"]
-        require(destination in reserve["destination_roots"], "Guidance owner changed; review migration")
-        reserve["destination_roots"].remove(destination)
-        result["modules"][config["name"]] = {"authority": config["authority"], "management_state": config["classification"],
+        entry = {"authority": config["authority"], "management_state": config["classification"],
             "include_in_arcade_systems_complete": True, "destination_roots": [destination], "include_required_cores": True}
+        if destination in reserve["destination_roots"]:
+            reserve["destination_roots"].remove(destination)
+        else:
+            require(result["modules"].get(config["name"]) == entry, "Guidance owner changed; review migration")
+        result["modules"][config["name"]] = entry
     return result
 
 
@@ -263,15 +289,24 @@ def replay_records(snapshot):
 
 
 def build(config, output_root=None, source_cache=None):
-    # Actions checks out the private repo with a scoped read-only secret. Users
-    # never authenticate: only reviewed public URLs can reach an output DB.
+    # Approved releases are public and immutable. Scheduled builds and users do
+    # not need private repository credentials after publication.
+    cache = {} if source_cache is None else source_cache
+    def cached_fetch(url):
+        key = ("approved-asset-download", url)
+        if key not in cache:cache[key] = fetch(url)
+        return cache[key]
     directory = os.environ.get("DOWNLOADERPLUS_ASSETS_DIRECTORY")
-    require(bool(directory), "Private asset checkout unavailable; last-known-good distribution retained")
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=directory, text=True).strip()
     plan = parse_json((ROOT / "data/asset-module-review.json").read_bytes())
-    require(revision == plan["assets_revision"], "Private asset revision differs from reviewed pin")
-    records, report = inspect_local(config, directory)
-    main_coverage_guard(config)
-    database, generated = generate(config, records)
-    return publish_assembly(config, database, {"source_mode": "asset-backed", "assets_revision": revision, "asset_snapshot": snapshot_records(records)},
+    revision = plan["assets_revision"]
+    if directory:
+        actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=directory, text=True).strip()
+        require(actual == revision, "Private asset revision differs from reviewed pin")
+        records, report = inspect_local(config, directory)
+    else:
+        records, report = inspect_public(config, cached_fetch)
+    main_coverage_guard(config, cached_fetch)
+    database, generated = generate(config, records, fetcher=cached_fetch)
+    return publish_assembly(config, database, {"source_mode": "asset-backed", "assets_revision": revision, "asset_snapshot": snapshot_records(records),
+        "source_semantic_sha256": digest(canonical_json({"assets_revision": revision, "provenance": config["provenance"]}))},
                             {**report, **generated}, output_root=output_root)

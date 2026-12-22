@@ -1,6 +1,6 @@
 # Available Modules
 
-CV1000 and SKNS asset-backed subscriptions are in [private asset review](cv1000-skns-assets.md), not published modules. Existing Reserve guidance remains active until reviewed public delivery is ready.
+CV1000 is Managed / Hybrid and SKNS is Reserve / Assets. Both experimental subscriptions are included in Complete. See [sources, licenses and limitations](cv1000-skns-assets.md).
 
 Managed arcade MRA modules include their declared required original RBF records at `_Arcade/cores/`; Complete aggregates those same records. Native NAOMI games use the official Pinedra installation and STG collections own no cores. STG collections keep their existing core policy. See the [dependency audit](managed-core-dependencies.md). SEGA NAOMI has a unified `sega-naomi` subscription. Its components are also included in Complete with the same managed files as their individual subscriptions. Pinedra stays on its official subscription; initial setup remains manual. See the [NAOMI installation guide](naomi-pinedra.md).
 
@@ -30,6 +30,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | CAPCOM CPS3 | Coin-Op database selection | `_Arcade/_Arcade Systems/_CAPCOM CPS3/` | `capcom-cps3.json.zip` |
 | CAPCOM ZN-1 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_CAPCOM ZN-1/` | `capcom-zn1.json.zip` |
 | CAPCOM ZN-2 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_CAPCOM ZN-2/` | `capcom-zn2.json.zip` |
+| CAVE CV1000 | Hybrid supplemental assets | `_Arcade/_Arcade Systems/_CAVE CV1000/` | `cave-cv1000.json.zip` |
 | DATA EAST DECO-16 | Coin-Op database selection | `_Arcade/_Arcade Systems/_DATA EAST DECO-16/` | `coinop-data-east-deco-16.json.zip` |
 | DATA EAST DECO-32 | Coin-Op database selection | `_Arcade/_Arcade Systems/_DATA EAST DECO-32/` | `coinop-data-east-deco-32.json.zip` |
 | DATA EAST DECO-8 | Coin-Op database selection | `_Arcade/_Arcade Systems/_DATA EAST DECO-8/` | `coinop-data-east-deco-8.json.zip` |
@@ -40,6 +41,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | IREM M90 | Official MiSTer database selection | `_Arcade/_Arcade Systems/_IREM M90/` | `irem-m90.json.zip` |
 | IREM M92 | Official MiSTer database selection | `_Arcade/_Arcade Systems/_IREM M92/` | `irem-m92.json.zip` |
 | JALECO MEGA SYSTEM 1 | Coin-Op database selection | `_Arcade/_Arcade Systems/_JALECO MEGA SYSTEM 1/` | `coinop-jaleco-mega-system-1.json.zip` |
+| KANEKO SUPER NOVA SYSTEM | Reserve / Assets | `_Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/` | `kaneko-super-nova-system.json.zip` |
 | KONAMI GQ | XelaNotPu database selection | `_Arcade/_Arcade Systems/_KONAMI GQ/` | `konami-gq.json.zip` |
 | KONAMI GV | XelaNotPu database selection | `_Arcade/_Arcade Systems/_KONAMI GV/` | `konami-gv.json.zip` |
 | KONAMI PRE-GX | Coin-Op database selection | `_Arcade/_Arcade Systems/_KONAMI PRE-GX/` | `coinop-konami-pre-gx.json.zip` |
@@ -109,16 +111,16 @@ Current published records, including selective archive members. These are file i
 
 | Complete record | Count |
 |---|---:|
-| Primary MRAs | 704 |
-| Alternative MRAs | 1392 |
-| RBF records | 191 |
+| Primary MRAs | 735 |
+| Alternative MRAs | 1431 |
+| RBF records | 193 |
 | Unique file destinations | [Complete manifest](../dist/arcade-systems-complete/manifest.json) |
 
 ## Source and core records
 
 These current facts are checked against configurations, registry status and expanded published databases. The validator reports mismatches; it does not rewrite documentation. An RBF count describes included file records, not universal hardware compatibility. Configured filters can exclude indexed records. Source authority identifies the distribution; original developers retain their credit and licenses.
 
-STG collections require separate core installations. Native NAOMI modules own game runtimes; only the official Pinedra database owns Pinedra binaries and setup scripts. The enrollment module supplies its root drop-in only. Reserve entries contain guidance, not games or cores.
+STG collections require separate core installations. Native NAOMI modules own game runtimes; only the official Pinedra database owns Pinedra binaries and setup scripts. The enrollment module supplies its root drop-in only. Guidance-only Reserve entries contain no games or cores. SKNS retains Reserve / Assets classification and includes its approved experimental payloads.
 
 | Module | Authority | Status | RBF records |
 |---|---|---|---:|
@@ -127,7 +129,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `arcade-stg-complete` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-tate` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-yoko` | `Multiple approved sources` | Collection | 0 |
-| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 191 |
+| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 193 |
 | `arcade-systems-reserve` | `DownloaderPLUS` | Reserve | 0 |
 | `atari-system1` | `distribution_mister` | Managed | 1 |
 | `atari-system2` | `distribution_mister` | Managed | 1 |
@@ -139,6 +141,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `capcom-cps3` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 6 |
 | `capcom-zn1` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `capcom-zn2` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `cave-cv1000` | `ika-musume/ikacore_CV1k` | Managed | 1 |
 | `coinop-collection` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 135 |
 | `coinop-data-east-deco-16` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 16 |
 | `coinop-data-east-deco-32` | `Coin-OpCollection/Distribution-MiSTerFPGA` | Managed | 1 |
@@ -169,6 +172,7 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `irem-m72` | `distribution_mister` | Managed | 1 |
 | `irem-m90` | `distribution_mister` | Managed | 1 |
 | `irem-m92` | `distribution_mister` | Managed | 1 |
+| `kaneko-super-nova-system` | `srg320/Arcade-SKNS_MiSTer` | Reserve | 1 |
 | `konami-gq` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `konami-gv` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 3 |
 | `metro-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |

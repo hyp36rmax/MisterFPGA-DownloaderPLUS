@@ -13,16 +13,6 @@
       "state": "reserve"
     },
     {
-      "display_name": "CAVE CV1000",
-      "destination": "_Arcade/_Arcade Systems/_CAVE CV1000",
-      "state": "reserve"
-    },
-    {
-      "display_name": "KANEKO SUPER NOVA SYSTEM",
-      "destination": "_Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM",
-      "state": "reserve"
-    },
-    {
       "display_name": "TECHNOS16",
       "destination": "_Arcade/_Arcade Systems/_TECHNOS16",
       "state": "reserve"

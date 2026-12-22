@@ -127,3 +127,7 @@ MRA destination sets are identical to the baseline. Payload changes below are or
 The complete regression suite, all eleven repository audits, strict ownership checks and deterministic repeat builds are required before review. Evidence for MRA references, source core identities and the pinned Downloader behavior is in `tests/fixtures/managed-core-dependencies-2026-11-24/`.
 
 Hardware acceptance remains NOT RUN. Fresh-install download, existing-install cleanup, loading each affected MRA/core generation, authorization and recovery after an interrupted transfer require MiSTer testing. Software checks do not establish gameplay compatibility or production acceptance.
+
+## Approved CV1000 and SKNS additions
+
+CV1000 Managed / Hybrid includes the original ika-musume RBF directly at `_Arcade/cores/ikacore_CV1k_20261024.rbf`. SKNS remains Reserve / Assets and includes its approved original RBF as `_Arcade/cores/Arcade-SKNS.rbf`. Each individual subscription and Complete advertise the same byte-identical core record and source URL. Public assets and required notices/source are independently checksum-verified; see [the experimental distribution report](cv1000-skns-assets.md). Existing core ownership and other source decisions are unchanged.

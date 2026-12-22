@@ -61,13 +61,13 @@ class NamcoReserveTests(unittest.TestCase):
         promoted='_Arcade/_Arcade Systems/_PGM2 (EZIO)'
         for cat in ('files','folders'):
             for p,r in original[cat].items():
-                if any(p == '_Arcade/_Arcade Systems/_'+name or p.startswith('_Arcade/_Arcade Systems/_'+name+'/') for name in NAMES|{'NAMCO SYSTEM 12'}):
+                if any(p == '_Arcade/_Arcade Systems/_'+name or p.startswith('_Arcade/_Arcade Systems/_'+name+'/') for name in NAMES|{'NAMCO SYSTEM 12','CAVE CV1000','KANEKO SUPER NOVA SYSTEM'}):
                     self.assertNotIn(p,current[cat])
                 elif p==promoted or p.startswith(promoted+'/'):
                     self.assertNotIn(p,current[cat]);self.assertEqual(historical[cat][p],r)
                 else:self.assertEqual(current[cat][p],r)
         for path,record in original['files'].items():
-            if any(path.startswith('_Arcade/_Arcade Systems/_'+name+'/') for name in NAMES|{'NAMCO SYSTEM 12'}):continue
+            if any(path.startswith('_Arcade/_Arcade Systems/_'+name+'/') for name in NAMES|{'NAMCO SYSTEM 12','CAVE CV1000','KANEKO SUPER NOVA SYSTEM'}):continue
             if path.startswith(promoted+'/'):
                 payload=(pgm2/'previous-pgm2-guidance.txt').read_bytes()
                 self.assertEqual(hashlib.md5(payload).hexdigest(),record['hash']);self.assertEqual(len(payload),record['size'])

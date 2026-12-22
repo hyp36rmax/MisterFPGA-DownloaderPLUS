@@ -143,5 +143,15 @@
     "group": "TIME WARNER",
     "prefix": "TIME WARNER",
     "strip_prefix": true
+  },
+  {
+    "group": "CAVE",
+    "prefix": "CAVE",
+    "strip_prefix": true
+  },
+  {
+    "group": "KANEKO",
+    "prefix": "KANEKO",
+    "strip_prefix": true
   }
 ]

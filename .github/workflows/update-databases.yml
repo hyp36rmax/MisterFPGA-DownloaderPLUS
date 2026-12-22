@@ -8,6 +8,10 @@ on:
     - cron: '23 */6 * * *'
   workflow_dispatch:
     inputs:
+      asset_modules_only:
+        description: Verify and publish only approved asset modules, Reserve guidance and Complete
+        type: boolean
+        default: false
       verify_app_only:
         description: Verify publication authentication without changing branches or PRs
         type: boolean
@@ -64,7 +68,13 @@ jobs:
         id: cycle
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python tools/scheduled_update.py collect --plan "$RUNNER_TEMP/database-publication.json"
+          ASSET_MODULES_ONLY: ${{ inputs.asset_modules_only }}
+        run: |
+          if [ "$ASSET_MODULES_ONLY" = "true" ]; then
+            python tools/scheduled_update.py collect --asset-modules-only --plan "$RUNNER_TEMP/database-publication.json"
+          else
+            python tools/scheduled_update.py collect --plan "$RUNNER_TEMP/database-publication.json"
+          fi
       - name: Obtain repository publication token
         if: steps.cycle.outputs.changed == 'true'
         id: app

@@ -326,5 +326,13 @@ def build_complete(config,output_root=None,root=ROOT):
         database,manifest=verify_one(name,root,verbose=False)
         contributions[name]=database
         fingerprints[name]=manifest['generated_semantic_sha256']
-    database,report=merge_complete(config,contributions,registry(root)['modules'],root)
-    return publish_assembly(config,database,{'source_mode':'complete','contributors':fingerprints,'source_databases':contributions,'registry_snapshot':registry(root)['modules']},report,output_root=output_root)
+    approvals=registry(root)['modules']
+    database,report=merge_complete(config,contributions,approvals,root)
+    snapshot=approvals
+    if config.get('collection_scope')=='native-runtime':
+        # Unrelated hardware activation must not churn a native-only manifest.
+        previous=Path(root)/'dist'/config['name']/'manifest.json'
+        if previous.exists():
+            retained=parse_json(previous.read_bytes())['registry_snapshot']
+            if all(retained.get(name)==approvals[name] for name in names):snapshot=retained
+    return publish_assembly(config,database,{'source_mode':'complete','contributors':fingerprints,'source_databases':contributions,'registry_snapshot':snapshot},report,output_root=output_root)

@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 from tools.build import build
 from approved_stg_curation import assert_approved_stg_change
+from approved_asset_activation import assert_approved_asset_change
 from tools.common.database import ValidationError, package, unpack
 from tools.common.engine import ROOT, load_module, validate_module_collisions
 from tools.common.arcade_systems import registry
@@ -51,6 +52,14 @@ class ManagedCoreDependencyTests(unittest.TestCase):
             raw=mra_bytes(e);cls.references[hashlib.md5(raw).hexdigest()]={'reference':mra_reference(raw,path),'size':len(raw)}
         cls.databases = {n: unpack((ROOT/'dist'/n/(n+'.json.zip')).read_bytes()) for n in cls.before}
         cls.databases['pgm2-ezio-arcade-systems']=unpack((ROOT/'dist/pgm2-ezio-arcade-systems/pgm2-ezio-arcade-systems.json.zip').read_bytes())
+        from tools.common.asset_sources import replay_records
+        for name in ('cave-cv1000','kaneko-super-nova-system'):
+            database,manifest=verify_one(name,verbose=False)
+            cls.databases[name]=database
+            for entry in replay_records(manifest['asset_snapshot']):
+                if entry['path'].endswith('.mra'):
+                    raw=entry['payload']
+                    cls.references[entry['md5']]={'reference':mra_reference(raw,entry['path']),'size':len(raw)}
         cls.complete = unpack((ROOT/'dist/arcade-systems-complete/arcade-systems-complete.json.zip').read_bytes())
         cls.official = unpack((ROOT/'tests/fixtures/xelanotpu-zn-2026-11-24/db.json.zip').read_bytes())
 
@@ -76,15 +85,15 @@ class ManagedCoreDependencyTests(unittest.TestCase):
         return cores
 
     def test_complete_alone_and_every_individual_alone_are_self_contained(self):
-        self.assertEqual(len(self.databases),74)
+        self.assertEqual(len(self.databases),76)
         for name, database in self.databases.items():
             with self.subTest(module=name): self.check_dependencies(database)
-        self.assertEqual(len(self.check_dependencies(self.complete)),191)
+        self.assertEqual(len(self.check_dependencies(self.complete)),193)
         inventory=expanded_inventory(self.complete)
-        self.assertEqual(sum(is_mra(p) and not any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),704)
-        self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1392)
+        self.assertEqual(sum(is_mra(p) and not any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),735)
+        self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1431)
         native={p for n in ('pinedra-gpu','naomi-mvc2','naomi-cvs2') for p in expanded_inventory(verify_one(n,verbose=False)[0])['files']}
-        self.assertEqual(len(set(inventory['files'])-native),2294)
+        self.assertEqual(len(set(inventory['files'])-native),2366)
         self.assertTrue(native<=set(inventory['files']))
 
     def test_multiple_individuals_complete_and_official_subscription_can_share(self):
@@ -113,6 +122,10 @@ class ManagedCoreDependencyTests(unittest.TestCase):
             for path,record in database['files'].items():
                 if not path.endswith('.rbf'): continue
                 proof=evidence.get(path)
+                if name in {'cave-cv1000','kaneko-super-nova-system'}:
+                    config,_=load_module(name)
+                    original=config['provenance']['core'] if name=='cave-cv1000' else next(r for r in config['provenance']['files'] if r['category']=='core')
+                    proof={'hash':original['md5'],'size':original['size'],'url':original.get('public_url',original.get('url'))}
                 if name=='capcom-cps2':
                     source=unpack((ROOT/'tests/fixtures/coinop-cps2-2026-12-04/coinop-db.json.zip').read_bytes())
                     proof=dict(source['files'][path],url=source['files'][path].get('url',source['base_files_url']+quote(path)))
@@ -163,6 +176,10 @@ class ManagedCoreDependencyTests(unittest.TestCase):
             elif name=='pgm2-ezio-arcade-systems':
                 proofs=unpack((ROOT/'tests/fixtures/pgm2-ezio-2026-12-06/mra-evidence.json.zip').read_bytes())
                 self.assertEqual(paths,{'_Arcade/_Arcade Systems/_PGM2 (EZIO)/'+p[len('_PGM2/'):] for p in proofs})
+            elif name in {'cave-cv1000','kaneko-super-nova-system'}:
+                config,_=load_module(name)
+                expected={'_Arcade/'+config['target_folder']+'/'+entry['path'] for entry in config['provenance']['files'] if entry['category']!='core'}
+                self.assertEqual(paths,expected)
             else:self.assertEqual(paths,set(self.before[name]['references']),name)
         self.assertEqual(self.complete['default_options']['filter'],'[MiSTer]')
         config,_=load_module('taito-gnet')
@@ -295,6 +312,7 @@ class ManagedCoreDependencyTests(unittest.TestCase):
                   'dist/arcade-systems-reserve/manifest.json':'previous-reserve-manifest.json',
                   'dist/arcade-systems-reserve/readmes/_PGM2 (EZIO)/_READ ME.txt':'previous-pgm2-guidance.txt'}
         for path,expected in json.loads((FIXTURE/'protected-files.json').read_bytes()).items():
+            if path not in promoted and assert_approved_asset_change(self,path,expected):continue
             if assert_approved_stg_change(self,path,expected):continue
             target=historical/promoted[path] if path in promoted else ROOT/path
             self.assertEqual(hashlib.sha256(target.read_bytes()).hexdigest(),expected,path)

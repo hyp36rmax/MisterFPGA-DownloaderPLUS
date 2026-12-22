@@ -79,7 +79,12 @@ class SegaNaomiTests(unittest.TestCase):
         self.assertEqual(set(files),expected_paths)
         old=json.loads((ROOT/'tests/fixtures/coinop-cps3-2026-12-13/cps3-only-complete-manifest.json').read_bytes())
         for name,d in old['source_databases'].items():
-            if name not in {'naomi-mvc2','naomi-cvs2'}:self.assertEqual(complete_manifest['source_databases'][name],d,name)
+            if name=='arcade-systems-reserve':
+                from tools.common.database import unpack
+                baseline=unpack((ROOT/'tests/fixtures/asset-activation-20261222/arcade-systems-reserve-before.json.zip').read_bytes())
+                self.assertEqual(d,baseline)
+                self.assertEqual(complete_manifest['source_databases'][name],verify_one(name,verbose=False)[0])
+            elif name not in {'naomi-mvc2','naomi-cvs2'}:self.assertEqual(complete_manifest['source_databases'][name],d,name)
 
     def test_registry_discovery_incorporates_future_approved_native_games(self):
         from tools.common import engine
