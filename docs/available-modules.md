@@ -1,5 +1,7 @@
 # Available Modules
 
+CV1000 and SKNS asset-backed subscriptions are in [private asset review](cv1000-skns-assets.md), not published modules. Existing Reserve guidance remains active until reviewed public delivery is ready.
+
 Managed arcade MRA modules include their declared required original RBF records at `_Arcade/cores/`; Complete aggregates those same records. Native NAOMI games use the official Pinedra installation and STG collections own no cores. STG collections keep their existing core policy. See the [dependency audit](managed-core-dependencies.md). SEGA NAOMI has a unified `sega-naomi` subscription. Its components are also included in Complete with the same managed files as their individual subscriptions. Pinedra stays on its official subscription; initial setup remains manual. See the [NAOMI installation guide](naomi-pinedra.md).
 
 Complete and `pinedra-gpu` deliver the official subscription drop-in at the FAT root. Pinedra installation files arrive from its own database on the next Update All.

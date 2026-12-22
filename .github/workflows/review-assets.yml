@@ -1,0 +1,47 @@
+name: Review private Arcade assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Read pinned private review revision
+        id: revision
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          plan = json.loads(Path('data/asset-module-review.json').read_text(encoding='utf-8'))
+          assert plan['assets_repository'] == 'hyp36rmax/MisterFPGA-DownloaderPLUS-Assets'
+          revision = plan['assets_revision']
+          assert re.fullmatch('[0-9a-f]{40}', revision)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write('sha=' + revision + '\n')
+          PY
+      - name: Check private asset access is configured
+        env:
+          ASSETS_ACCESS: ${{ secrets.ASSETS_READ_TOKEN }}
+        run: |
+          test -n "$ASSETS_ACCESS" || { echo 'Private asset read access is not configured'; exit 1; }
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: hyp36rmax/MisterFPGA-DownloaderPLUS-Assets
+          ref: ${{ steps.revision.outputs.sha }}
+          token: ${{ secrets.ASSETS_READ_TOKEN }}
+          path: private-assets
+          persist-credentials: false
+      - name: Verify private staging without publishing payloads
+        run: python tools/audit_assets.py --assets-directory private-assets
+      - name: Verify source precedence and publication gates
+        run: python -m unittest discover -s tests -p test_asset_sources.py -v

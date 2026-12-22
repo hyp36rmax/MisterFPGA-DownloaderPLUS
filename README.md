@@ -784,6 +784,8 @@ Original licenses and distribution conditions remain in effect. DownloaderPLUS i
 
 ## Project Documentation
 
+- [CV1000 and SKNS experimental asset review](docs/cv1000-skns-assets.md)
+
 - [Arcade FGC installation and validation](docs/arcade-fgc.md)
 - [Arcade FGC master](docs/arcade-fgc-master.md)
 
