@@ -60,11 +60,15 @@ def eligible_modules(root=ROOT):
             require(not config.get('target_folder','').startswith('_Arcade Systems/'), 'Arcade Systems module requires registry approval')
             continue
         entry=registered[name]
-        if entry['management_state']=='reserve':
+        if entry['management_state']=='reserve' and config.get('source_mode')=='asset-backed':
+            from tools.common.asset_sources import validate_config
+            validate_config(config)
+            require(config['source_policy']=='assets' and config['classification']=='reserve' and entry['include_required_cores'], 'Invalid Reserve / Assets ownership')
+        elif entry['management_state']=='reserve':
             require(config.get('source_mode') in {'documentation','coinop-family'} and not entry['include_required_cores'],'Reserve cannot own payloads or cores')
             if config.get('source_mode')=='documentation':
                 require(entry['destination_roots']==[s['destination'] for s in config['systems']],'Reserve destinations differ from registry')
-        source=config['authority'] if config.get('source_mode')=='public-distribution' else config.get('repository',config.get('upstream_db_id',config.get('authority')))
+        source=config['authority'] if config.get('source_mode') in {'public-distribution','asset-backed'} else config.get('repository',config.get('upstream_db_id',config.get('authority')))
         require(source==entry['authority'], 'Registry/configuration authority mismatch: '+name)
         if config.get('target_folder'):
             require(entry['destination_roots']==['_Arcade/'+config['target_folder']], 'Registry/configuration destination mismatch')

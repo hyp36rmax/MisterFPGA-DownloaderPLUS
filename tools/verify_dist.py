@@ -17,7 +17,13 @@ def verify_assembly(name,root=ROOT):
     raw=(directory/(name+'.json.zip')).read_bytes();database=unpack(raw);manifest=parse_json((directory/'manifest.json').read_bytes())
     policy.validate_schema(database,config)
     mode=config['source_mode'];resources={}
-    if mode=='public-distribution':
+    if mode=='asset-backed':
+        from tools.common.asset_sources import generate, replay_records
+        plan=parse_json((Path(root)/'data/asset-module-review.json').read_bytes())
+        if manifest['assets_revision']!=plan['assets_revision']:raise ValidationError('Asset staging pin differs from review')
+        expected,report=generate(config,replay_records(manifest['asset_snapshot']),fetcher=None)
+        if any(manifest['validation'].get(k)!=v for k,v in report.items()):raise ValidationError('Asset validation report mismatch')
+    elif mode=='public-distribution':
         from tools.common.public_distribution import generate
         snapshot=manifest['source_snapshot']
         if digest(canonical_json(snapshot))!=manifest['source_semantic_sha256']:raise ValidationError('Public source provenance mismatch')
@@ -78,7 +84,7 @@ def verify_one(name,root=ROOT,verbose=True):
         result = verify_collection(config, root)
         print('Verified ' + name + ': ' + str(len(result[0]['files'])) + ' direct MRAs')
         return result
-    if config.get('source_mode') in {'coinop-family','documentation','complete','public-distribution'}:
+    if config.get('source_mode') in {'coinop-family','documentation','complete','public-distribution','asset-backed'}:
         return verify_assembly(name,root)
     config, policy = load_module(name,root)
     directory = Path(root) / "dist" / name
