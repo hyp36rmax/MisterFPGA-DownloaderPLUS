@@ -176,6 +176,10 @@ class ManagedCoreDependencyTests(unittest.TestCase):
             elif name=='pgm2-ezio-arcade-systems':
                 proofs=unpack((ROOT/'tests/fixtures/pgm2-ezio-2026-12-06/mra-evidence.json.zip').read_bytes())
                 self.assertEqual(paths,{'_Arcade/_Arcade Systems/_PGM2 (EZIO)/'+p[len('_PGM2/'):] for p in proofs})
+            elif name in {'cave-cv1000','kaneko-super-nova-system'}:
+                config,_=load_module(name)
+                expected={'_Arcade/'+config['target_folder']+'/'+entry['path'] for entry in config['provenance']['files'] if entry['category']!='core'}
+                self.assertEqual(paths,expected)
             else:self.assertEqual(paths,set(self.before[name]['references']),name)
         self.assertEqual(self.complete['default_options']['filter'],'[MiSTer]')
         config,_=load_module('taito-gnet')
