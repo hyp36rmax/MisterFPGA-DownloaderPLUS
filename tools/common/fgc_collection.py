@@ -174,13 +174,14 @@ def generate(config, inventory, source, root=ROOT):
         game=module.removeprefix('naomi-')
         label=arcade_launchers(game,upper)[primary]
         primary_record=source['native'][module]['database']['files'][NAV+'/'+label]
-        result['files'][DESTINATION+'/'+row['primary_filename']] = copy.deepcopy(primary_record)
+        result['files'][DESTINATION+'/'+label] = copy.deepcopy(primary_record)
         alternatives = sorted(p for p in launcher_bytes if p.startswith('_Other/'+upper+' ') and p != primary)
         for path in alternatives:
             data = launcher_bytes[path]
             resource = 'launchers/'+Path(path).name
             resources[resource] = data
-            result['files'][DESTINATION+'/_alternatives/'+upper+'/'+Path(path).name] = {
+            alternative_label=row['canonical_title']+Path(path).name[len(upper):]
+            result['files'][DESTINATION+'/_alternatives/'+row['canonical_title']+'/'+alternative_label] = {
                 'hash':hashlib.md5(data).hexdigest(), 'size':len(data), 'tags':[],
                 'url':result['base_files_url']+'dist/arcade-fgc/'+quote(resource)}
         matches.append({**row,'primary_source':primary,'alternative_count':len(alternatives),'status':'PENDING VALIDATION'})
@@ -296,7 +297,7 @@ def coverage_report(matches,report):
                 'current_cores','native_dependency_files','generated_files','generated_folders'):
         lines.append('| '+key.replace('_',' ')+' | '+str(report[key])+' |')
     lines += ['', 'Primaries are flat. Coin-Op alternatives retain their original recursive hierarchy. '
-              'NAOMI alternatives are grouped beneath _alternatives/MVC2 and _alternatives/CVS2. '
+              'NAOMI alternatives are grouped beneath _alternatives/Marvel vs. Capcom 2 and _alternatives/Capcom vs. SNK 2. '
               'There are zero primary game subfolders. Structural folder counts include shared native installation paths.', '',
               '| Game | Primary source | Alternatives | Hardware acceptance |',
               '|---|---|---:|---|']

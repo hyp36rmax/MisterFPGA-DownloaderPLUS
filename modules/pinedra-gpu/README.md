@@ -5,6 +5,7 @@ This compatibility module keeps its existing database ID and URL and delivers on
 ```ini
 [pinedra_gpu]
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
+filter = pinedra vr2core
 ```
 
 For individual enrollment, add this DownloaderPLUS section. Complete already includes it:

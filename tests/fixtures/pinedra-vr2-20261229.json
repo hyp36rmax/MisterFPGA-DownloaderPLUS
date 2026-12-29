@@ -1,0 +1,153 @@
+{
+  "url": "https://pinedra.ai/install/pinedra_gpu.json.zip",
+  "database_sha256": "38117cd456036e3c622a9b0a7040885b49fff8c64c2ca79d446cfecf70dad14a",
+  "default_options": {
+    "filter": "pinedra"
+  },
+  "files": {
+    "Scripts/pinedra_setup.sh": {
+      "hash": "82c5312fc2fe442620c40147d5c2e34e",
+      "size": 7589,
+      "tags": [
+        "setup",
+        "pinedra"
+      ],
+      "url": "https://pinedra.ai/releases/files/82c5312fc2fe442620c40147d5c2e34e"
+    },
+    "pinedra/VERSION": {
+      "hash": "89809cff1457c1c9fc8be5198b1e117d",
+      "size": 10,
+      "tags": [
+        "base",
+        "pinedra"
+      ],
+      "url": "https://pinedra.ai/releases/files/89809cff1457c1c9fc8be5198b1e117d"
+    },
+    "pinedra/VERSIONS": {
+      "hash": "f8b8cdedfc9a1ce7b6bdfa72876b4fdc",
+      "size": 898,
+      "tags": [
+        "base",
+        "pinedra"
+      ],
+      "url": "https://pinedra.ai/releases/files/f8b8cdedfc9a1ce7b6bdfa72876b4fdc"
+    },
+    "pinedra/config/Pinedra Collection.rbf": {
+      "hash": "d9d162a2773024fe6c0a84a05aa6add3",
+      "size": 4631792,
+      "tags": [
+        "config",
+        "pinedra"
+      ],
+      "url": "https://pinedra.ai/releases/files/d9d162a2773024fe6c0a84a05aa6add3"
+    },
+    "pinedra/lib/libGL.so.1": {
+      "hash": "66bc15e1f4e1c8c34f6e6908ccb294b3",
+      "size": 788816,
+      "tags": [
+        "lib",
+        "pinedra"
+      ],
+      "url": "https://pinedra.ai/releases/files/66bc15e1f4e1c8c34f6e6908ccb294b3"
+    },
+    "pinedra/vr2core/Pinedra SPEC VR2.rbf": {
+      "hash": "f0bf821a3e7e5cebfd1f061391d9f4a0",
+      "size": 4580892,
+      "tags": [
+        "vr2core",
+        "crazytaxi",
+        "gigawing2",
+        "zerogunner2",
+        "kofneowave",
+        "chaosfield",
+        "borderdown",
+        "virtuatennis2",
+        "virtuafighter4",
+        "ikaruga",
+        "underdefeat",
+        "powerstone2",
+        "mw2"
+      ],
+      "url": "https://pinedra.ai/releases/files/f0bf821a3e7e5cebfd1f061391d9f4a0"
+    },
+    "pinedra/vr2core/adjust.py": {
+      "hash": "d1f2493b0ab15fd4fdcd74fbd517d252",
+      "size": 18988,
+      "tags": [
+        "vr2core",
+        "crazytaxi",
+        "gigawing2",
+        "zerogunner2",
+        "kofneowave",
+        "chaosfield",
+        "borderdown",
+        "virtuatennis2",
+        "virtuafighter4",
+        "ikaruga",
+        "underdefeat",
+        "powerstone2",
+        "mw2"
+      ],
+      "url": "https://pinedra.ai/releases/files/d1f2493b0ab15fd4fdcd74fbd517d252"
+    },
+    "pinedra/vr2core/adjust.sh": {
+      "hash": "1bec662be202a5c1d205bb4f6bb7f03a",
+      "size": 361,
+      "tags": [
+        "vr2core",
+        "crazytaxi",
+        "gigawing2",
+        "zerogunner2",
+        "kofneowave",
+        "chaosfield",
+        "borderdown",
+        "virtuatennis2",
+        "virtuafighter4",
+        "ikaruga",
+        "underdefeat",
+        "powerstone2",
+        "mw2"
+      ],
+      "url": "https://pinedra.ai/releases/files/1bec662be202a5c1d205bb4f6bb7f03a"
+    },
+    "pinedra/vr2core/splash": {
+      "hash": "1a0a557d7a78a5999f8a7ba541ec99d5",
+      "size": 149364,
+      "tags": [
+        "vr2core",
+        "crazytaxi",
+        "gigawing2",
+        "zerogunner2",
+        "kofneowave",
+        "chaosfield",
+        "borderdown",
+        "virtuatennis2",
+        "virtuafighter4",
+        "ikaruga",
+        "underdefeat",
+        "powerstone2",
+        "mw2"
+      ],
+      "url": "https://pinedra.ai/releases/files/1a0a557d7a78a5999f8a7ba541ec99d5"
+    }
+  },
+  "folders": {
+    "pinedra/vr2core": {
+      "tags": [
+        "vr2core",
+        "crazytaxi",
+        "gigawing2",
+        "zerogunner2",
+        "kofneowave",
+        "chaosfield",
+        "borderdown",
+        "virtuatennis2",
+        "virtuafighter4",
+        "ikaruga",
+        "underdefeat",
+        "powerstone2",
+        "mw2"
+      ]
+    }
+  }
+}

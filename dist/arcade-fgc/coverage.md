@@ -14,7 +14,7 @@ Generated from the versioned 33-title master and verified source snapshots. Phys
 | generated files | 382 |
 | generated folders | 51 |
 
-Primaries are flat. Coin-Op alternatives retain their original recursive hierarchy. NAOMI alternatives are grouped beneath _alternatives/MVC2 and _alternatives/CVS2. There are zero primary game subfolders. Structural folder counts include shared native installation paths.
+Primaries are flat. Coin-Op alternatives retain their original recursive hierarchy. NAOMI alternatives are grouped beneath _alternatives/Marvel vs. Capcom 2 and _alternatives/Capcom vs. SNK 2. There are zero primary game subfolders. Structural folder counts include shared native installation paths.
 
 | Game | Primary source | Alternatives | Hardware acceptance |
 |---|---|---:|---|

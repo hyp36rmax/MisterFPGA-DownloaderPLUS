@@ -24,13 +24,15 @@ CVS and CVS Pro are two games using one runtime. Their original version-specific
 
 DOA2 retains its original SPEC VR2 MGL. CFJ's Arcade launcher goes to `_NAMCO SYSTEM 246`; PS2 regional launchers remain under `_Other`. System 246 is classified as a native game port, not a general-purpose FPGA core.
 
-The maintainer approved full-title aliases for MVC2 and CVS2. Only their organized NAOMI filenames and FGC's two shared NAOMI references change. Original MGL bytes, `_Other` filenames, runtime files, subscription IDs, the 33-title FGC master and main FGC shortcuts remain unchanged. Old tracked aliases retire using normal Downloader reconciliation, respecting other owners and deletion preferences. No untracked file or directory cleanup is introduced.
+The SPEC VR2 follow-up also expands the organized labels to Capcom vs. SNK, Capcom vs. SNK Pro, Dead or Alive 2 Millennium and Capcom Fighting Jam. Original launcher bytes and source filenames are preserved.
+
+The initial integration gave MVC2 and CVS2 full-title NAOMI aliases and matching shared FGC references. The follow-up also gives FGC's own native primary and alternative shortcuts full names. Original MGL bytes, `_Other` filenames, runtime files, subscription IDs and the 33-title FGC master remain unchanged. Old tracked aliases retire using normal Downloader reconciliation, respecting other owners and deletion preferences. No untracked file or directory cleanup is introduced.
 
 All new individual modules reference the existing non-overwriting Pinedra enrollment record with identical source identity. Complete deduplicates it. Official Pinedra exclusively owns GPU cores, drivers, libraries, Collection and setup scripts. DownloaderPLUS executes no installers and owns no MiSTer.ini, game configuration, ROM, disc, save or controller-map records.
 
 ## GPU dependency
 
-The official database inspected here supplies Pinedra 20261228c, SPEC VR2 0.3.0 and its original `pinedra/vr2core/Pinedra SPEC VR2.rbf`. Its bytes matched the official MD5/size; SHA-256 is `0e56f1c832c429cbbe2d544cac62a1b12bcaee9b262b188ca26b2519bcf9643a`. DOA2's referenced test baseline is 20261221c / 0.2.0. The original setup requires SPEC VR2. CVS Pro declares 20261123 and CFJ 20261207 as their tested Pinedra releases. The current source passes those availability/minimum checks; gameplay compatibility on the newer GPU remains unvalidated.
+The official database inspected here supplies Pinedra 20261228c, SPEC VR2 0.3.0 and its original `pinedra/vr2core/Pinedra SPEC VR2.rbf`. Its bytes matched the official MD5/size; SHA-256 is `0e56f1c832c429cbbe2d544cac62a1b12bcaee9b262b188ca26b2519bcf9643a`. DOA2's referenced test baseline is 20261221c / 0.2.0. The original setup requires SPEC VR2. CVS Pro declares 20261123 and CFJ 20261207 as their tested Pinedra releases. The current source passes those availability/minimum checks; gameplay compatibility on the newer GPU remains unvalidated. The SPEC VR2 follow-up also checks enrollment filter eligibility: the official `pinedra` default excludes `vr2core`, so new enrollment explicitly selects `pinedra vr2core`. Existing configurations remain user-owned and need that filter addition before retrying DOA2 setup.
 
 Fresh builds verify current required official payloads without claiming ownership. An unchanged game release retains its recorded dependency provenance after the current dependency checks pass, so unrelated official GPU updates do not churn managed game records.
 
@@ -38,7 +40,7 @@ Fresh builds verify current required official payloads without claiming ownershi
 
 Unified NAOMI grows from 57 to 126 unique file records. Complete grows from 2,423 to 2,531. MRAs remain 735 primary and 1,431 alternative, with 193 RBF records. The two full-name aliases replace their abbreviated records; the three new runtimes add 108 net destinations. System 246 is excluded from unified NAOMI and included in Complete.
 
-STG, Coin-Op reserves, CV1000 and SKNS stay unchanged. FGC changes only its two shared NAOMI alias references; its curated inventory, main shortcuts, cores and native binaries stay unchanged. Existing MVC2/CVS2 source snapshots and runtime bytes are preserved. A scoped mode in the existing protected workflow verifies these native additions, unified NAOMI and Complete without refreshing unrelated upstream sources; default scheduled behavior is unchanged.
+STG, Coin-Op reserves, CV1000 and SKNS stay unchanged. The follow-up gives FGC's own native primary and alternative shortcuts full names as well. Its 33-game curation, core records, source filenames and native binaries stay unchanged; its shared enrollment record also enables SPEC VR2. Existing MVC2/CVS2 source snapshots and runtime bytes are preserved. A scoped mode in the existing protected workflow verifies these native additions, unified NAOMI and Complete without refreshing unrelated upstream sources; default scheduled behavior is unchanged.
 
 ## Acceptance
 

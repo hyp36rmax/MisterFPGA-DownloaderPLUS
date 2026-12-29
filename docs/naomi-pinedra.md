@@ -4,7 +4,7 @@
 
 MVC2, CVS2, Capcom vs. SNK / Pro and DOA2 Millennium run as native ARM programs on the DE10-Nano and use the shared Pinedra FPGA GPU. They are not conventional arcade hardware cores. Arcade Systems Complete includes the same approved runtime files and original installers as the individual game modules. They remain excluded from STG collections.
 
-`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains `Marvel vs. Capcom 2 Arcade (Pinedra).mgl`, `Capcom vs. SNK 2 Arcade (Pinedra).mgl`, `CVS Arcade (Pinedra).mgl`, `CVSPRO Arcade (Pinedra).mgl` and `DOA2 (Pinedra).mgl`. CVS and Pro are two games sharing one runtime. These are individual game shortcuts, not a Pinedra Collection menu entry. The two existing MVC2/CVS2 organized aliases now use full names; the original `_Other` filenames and MGL bytes remain unchanged. FGC uses those same full-name NAOMI references while retaining its own game list and main shortcuts. Their bytes match the original Arcade launchers under `_Other/`, which remain available along with their Dreamcast/regional variants. No readme files or duplicated cores are installed in this folder. Physical launch validation remains outstanding.
+`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains `Marvel vs. Capcom 2 Arcade (Pinedra).mgl`, `Capcom vs. SNK 2 Arcade (Pinedra).mgl`, `Capcom vs. SNK Arcade (Pinedra).mgl`, `Capcom vs. SNK Pro Arcade (Pinedra).mgl` and `Dead or Alive 2 Millennium (Pinedra).mgl`. CVS and Pro are two games sharing one runtime. These are individual game shortcuts, not a Pinedra Collection menu entry. The two existing MVC2/CVS2 organized aliases now use full names; the original `_Other` filenames and MGL bytes remain unchanged. FGC uses those same full-name NAOMI references and full names for its own primary and alternative shortcuts, retaining its existing game selection and original payloads. Their bytes match the original Arcade launchers under `_Other/`, which remain available along with their Dreamcast/regional variants. No readme files or duplicated cores are installed in this folder. Physical launch validation remains outstanding.
 
 ## Subscriptions
 
@@ -35,6 +35,7 @@ The drop-in enables the official database on the next Update All. Existing subsc
 ```ini
 [pinedra_gpu]
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
+filter = pinedra vr2core
 ```
 
 DownloaderPLUS delivers only `downloader_pinedra_gpu.ini`, using `overwrite: false` to preserve an existing file during normal updates. Pinedra owns its GPU core, driver, libraries, Collection and setup scripts. The [official subscription guide](pinedra-subscription-registration.md) explains the supported configuration locations and legacy cleanup artifact.
@@ -145,7 +146,7 @@ See the [PND-R02 cleanup inventory and ownership evidence](pinedra-final-cleanup
 
 CVS Pro 1.2.0 supplies both Capcom vs. SNK and Capcom vs. SNK Pro. Their original version-specific arcade shortcuts go into `_SEGA NAOMI`; the six upstream shortcuts remain in `games/cvspro/shortcuts/`, and the original last-used-version launcher stays under `_Other/`. No runtime is duplicated to make the two arcade entries.
 
-DOA2 0.1.1 uses `pinedra/vr2core/Pinedra SPEC VR2.rbf`. The inspected official database provides Pinedra 20261228c and SPEC VR2 0.3.0, newer than the referenced 20261221c / 0.2.0 test baseline. The original DOA2 setup checks for that core. DownloaderPLUS does not own or mirror it. Physical compatibility and performance on the newer GPU remain UAT work.
+DOA2 0.1.1 uses `pinedra/vr2core/Pinedra SPEC VR2.rbf`. Enable `vr2core` alongside `pinedra` in the existing official subscription filter. New DownloaderPLUS enrollment includes both; existing configurations are preserved and need this one-time addition. Run Update All before retrying `doa2_setup`. The inspected official database provides Pinedra 20261228c and SPEC VR2 0.3.0, newer than the referenced 20261221c / 0.2.0 test baseline. The original DOA2 setup checks for that core. DownloaderPLUS does not own or mirror it. Physical compatibility and performance on the newer GPU remain UAT work.
 
 Capcom Fighting Jam 0.6.3 is a native System 246 game port, not a general-purpose FPGA core. `namco-system246` includes the original CFJ Arcade launcher at `_Arcade/_Arcade Systems/_NAMCO SYSTEM 246/`. Its PS2 EU, JP and US launchers stay under `_Other/`, and its runtime stays in `games/cfj/`. The individual subscription includes the existing official Pinedra enrollment record. It is included in Complete, not in `sega-naomi`.
 

@@ -2,7 +2,7 @@
 
 Native ARM/Pinedra game integration, included in Arcade Systems Complete. This is a game port, not a general-purpose FPGA hardware core. The official Pinedra database retains GPU, driver, library and setup ownership. No Pinedra payloads are duplicated here.
 
-Destination: `_Arcade/_Arcade Systems/_NAMCO SYSTEM 246/`. Original upstream arcade launcher bytes are retained. Other upstream launchers remain at their original locations.
+Destination: `_Arcade/_Arcade Systems/_NAMCO SYSTEM 246/`. Organized shortcuts use `Capcom Fighting Jam Arcade (Pinedra).mgl`. Original upstream arcade launcher bytes are retained. Other upstream launchers remain at their original locations.
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system246]
