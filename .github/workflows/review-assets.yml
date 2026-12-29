@@ -17,7 +17,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned release signature verifier
-        run: python -m pip install --require-hashes --only-binary=:all: -r tools/requirements.txt
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r tools/requirements.txt
       - name: Read pinned private review revision
         id: revision
         run: |
