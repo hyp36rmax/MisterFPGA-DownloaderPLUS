@@ -91,3 +91,5 @@ Pinedra binaries remain owned by the official `pinedra_gpu` subscription. Comple
 ## Approved supplemental assets
 
 CV1000 is Managed / Hybrid, with the explicit direct ika-musume core exception. SKNS remains Reserve / Assets. Both use the existing builder, registry and Complete merger. Approved public payloads are checksum-verified before generation; private staging is not a runtime dependency. Main coverage changes trigger review of selection, full equivalence and independent graduation. License notices and SKNS corresponding source accompany the public release and install through ordinary managed records. See [the source and delivery report](cv1000-skns-assets.md).
+
+Native expansion: unified NAOMI includes CVS / Pro and DOA2 alongside MVC2/CVS2. `namco-system246` adds the original CFJ Arcade launcher and native ARM runtime to Complete. This is a game port, not a general-purpose System 246 FPGA core. All GPU payloads remain owned by the official Pinedra database. See the [native release report](native-runtime-expansion.md).

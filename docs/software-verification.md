@@ -46,9 +46,10 @@ With the normal Coin-Op installation enabled, verify the dedicated navigation fo
 
 ## Build and verify
 
-Python 3.11 or newer is sufficient; no third-party Python dependencies are needed. Run these commands from the repository root:
+Use Python 3.12 or newer for the complete suite. Install the hash-pinned Monocypher binding used to check signed native releases, then run these commands from the repository root:
 
 ```sh
+python -m pip install --require-hashes --only-binary=:all: -r tools/requirements.txt
 python -m unittest discover -s tests -v
 python tools/build.py --module coinop-collection
 python tools/verify_dist.py

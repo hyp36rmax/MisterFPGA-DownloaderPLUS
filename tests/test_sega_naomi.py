@@ -52,7 +52,8 @@ class SegaNaomiTests(unittest.TestCase):
         for game in ['mvc2','cvs2']:
             self.assertIn('Scripts/'+game+'_setup.sh',files)
             self.assertIn('Scripts/'+game+'_update.sh',files)
-            self.assertIn(NAV+'/'+game.upper()+' Arcade (Pinedra).mgl',files)
+            title={'mvc2':'Marvel vs. Capcom 2','cvs2':'Capcom vs. SNK 2'}[game]
+            self.assertIn(NAV+'/'+title+' Arcade (Pinedra).mgl',files)
         self.assertIn('Scripts/downloaderplus_mvc2_setup_unlock_all.sh',files)
         self.assertEqual(files['downloader_pinedra_gpu.ini'],self.sources['pinedra-gpu']['files']['downloader_pinedra_gpu.ini'])
         self.assertFalse(files['downloader_pinedra_gpu.ini']['overwrite'])

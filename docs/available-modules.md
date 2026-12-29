@@ -56,6 +56,7 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | NAMCO SYSTEM 12 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 12/` | `namco-system12.json.zip` |
 | NAMCO SYSTEM 21 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 21/` | `namco-system21.json.zip` |
 | NAMCO SYSTEM 22 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 22/` | `namco-system22.json.zip` |
+| NAMCO SYSTEM 246 | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 246/` | `namco-system246.json.zip` |
 | NICHIBUTSU TERRA CRESTA | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA CRESTA/` | `coinop-nichibutsu-terra-cresta.json.zip` |
 | NICHIBUTSU TERRA FORCE | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA FORCE/` | `coinop-nichibutsu-terra-force.json.zip` |
 | NMK16 | Coin-Op database selection | `_Arcade/_Arcade Systems/_NMK16/` | `coinop-nmk16.json.zip` |
@@ -70,7 +71,9 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | SEGA MODEL 2B | alphanu1 release distribution | `_Arcade/_Arcade Systems/_SEGA MODEL 2B/` | `sega-model2b.json.zip` |
 | SEGA MODEL 2C | alphanu1 release distribution | `_Arcade/_Arcade Systems/_SEGA MODEL 2C/` | `sega-model2c.json.zip` |
 | SEGA NAOMI | Native ARM/Pinedra aggregate | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `sega-naomi.json.zip` |
+| SEGA NAOMI — Capcom vs. SNK / Pro | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `naomi-cvspro.json.zip` |
 | SEGA NAOMI — Capcom vs. SNK 2 | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `naomi-cvs2.json.zip` |
+| SEGA NAOMI — Dead or Alive 2 Millennium | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `naomi-doa2.json.zip` |
 | SEGA NAOMI — Marvel vs. Capcom 2 | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_SEGA NAOMI/` | `naomi-mvc2.json.zip` |
 | SEGA ST-V | Official MiSTer database selection | `_Arcade/_Arcade Systems/_SEGA ST-V/` | `sega-stv.json.zip` |
 | SEGA SYSTEM 1 | Official MiSTer database selection | `_Arcade/_Arcade Systems/_SEGA SYSTEM 1/` | `sega-system1.json.zip` |
@@ -120,7 +123,7 @@ Current published records, including selective archive members. These are file i
 
 These current facts are checked against configurations, registry status and expanded published databases. The validator reports mismatches; it does not rewrite documentation. An RBF count describes included file records, not universal hardware compatibility. Configured filters can exclude indexed records. Source authority identifies the distribution; original developers retain their credit and licenses.
 
-STG collections require separate core installations. Native NAOMI modules own game runtimes; only the official Pinedra database owns Pinedra binaries and setup scripts. The enrollment module supplies its root drop-in only. Guidance-only Reserve entries contain no games or cores. SKNS retains Reserve / Assets classification and includes its approved experimental payloads.
+STG collections require separate core installations. Native NAOMI and System 246 modules own game runtimes; only the official Pinedra database owns Pinedra binaries and setup scripts. The enrollment module supplies its root drop-in only. Guidance-only Reserve entries contain no games or cores. SKNS retains Reserve / Assets classification and includes its approved experimental payloads.
 
 | Module | Authority | Status | RBF records |
 |---|---|---|---:|
@@ -181,7 +184,10 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `namco-system12` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `namco-system21` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 2 |
 | `namco-system22` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `namco-system246` | `gibletto/capcom-fighting-jam-decomp` | Managed | 0 |
 | `naomi-cvs2` | `gibletto/cvs2-naomi-dc` | Managed | 0 |
+| `naomi-cvspro` | `gibletto/cvs-naomi-dc` | Managed | 0 |
+| `naomi-doa2` | `gibletto/doa2-naomi` | Managed | 0 |
 | `naomi-mvc2` | `gibletto/mvc2-naomi-dc` | Managed | 0 |
 | `pgm-ezio` | `hyp36rmax/PGM-Mister-EZIOCHIU` | Managed | 3 |
 | `pgm-ezio-arcade-systems` | `hyp36rmax/PGM-Mister-EZIOCHIU` | Managed | 3 |
@@ -215,3 +221,5 @@ STG collections require separate core installations. Native NAOMI modules own ga
 | `technosoft` | `distribution_mister` | Managed | 1 |
 | `tecmo-video-system-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `time-warner-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+
+The native expansion adds CVS / Pro and DOA2 to unified NAOMI, plus Capcom Fighting Jam through `namco-system246` and Complete. System 246 is a native game port, not a general-purpose FPGA core. See the [native release report](native-runtime-expansion.md).

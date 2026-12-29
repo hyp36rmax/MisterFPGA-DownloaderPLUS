@@ -1,0 +1,11 @@
+{
+  "name": "namco-system246",
+  "display_name": "NAMCO SYSTEM 246",
+  "source_mode": "native-runtime",
+  "authority": "gibletto/capcom-fighting-jam-decomp",
+  "derived_db_id": "hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system246",
+  "policy_version": 1,
+  "target_folder": "_Arcade Systems/_NAMCO SYSTEM 246",
+  "collection_scope": "excluded",
+  "include_required_cores": false
+}

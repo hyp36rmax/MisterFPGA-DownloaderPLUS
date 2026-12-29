@@ -775,6 +775,33 @@
         "_Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM"
       ],
       "include_required_cores": true
+    },
+    "naomi-cvspro": {
+      "authority": "gibletto/cvs-naomi-dc",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": true,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_SEGA NAOMI"
+      ],
+      "include_required_cores": false
+    },
+    "naomi-doa2": {
+      "authority": "gibletto/doa2-naomi",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": true,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_SEGA NAOMI"
+      ],
+      "include_required_cores": false
+    },
+    "namco-system246": {
+      "authority": "gibletto/capcom-fighting-jam-decomp",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": true,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_NAMCO SYSTEM 246"
+      ],
+      "include_required_cores": false
     }
   },
   "reserved_authorities": {

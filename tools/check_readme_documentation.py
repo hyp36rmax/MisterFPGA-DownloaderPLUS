@@ -86,7 +86,7 @@ def individual_inventory(root=ROOT):
     inventory = []
     for item in published_inventory(root):
         entry = entries.get(item['name'])
-        if load_module(item['name'],root)[0].get('source_mode')=='native-runtime':
+        if load_module(item['name'],root)[0].get('source_mode')=='native-runtime' and item['name']!='namco-system246':
             continue  # Separate native setup subscriptions are documented outside hardware-only choices.
         if not entry or (entry['management_state'] == 'reserve' and load_module(item['name'],root)[0].get('source_mode') not in {'coinop-family','asset-backed'}) or not item['destination'].startswith(NAMESPACE):
             continue
@@ -238,7 +238,8 @@ def validate_installation_table(text,expected):
     # installer_facts still verifies each exact package against published records.
     documented=[]
     for owner,path,activation in expected:
-        game={'naomi-mvc2':'mvc2','naomi-cvs2':'cvs2'}.get(owner)
+        from tools.common.native_runtime import GAMES
+        game=GAMES.get(owner,('',))[0]
         if game and activation=='Package' and re.fullmatch(
                 rf'Scripts/{game}-mister-\d+\.\d+(?:\.\d+)?\.tar\.gz',path):
             path=f'Scripts/{game}-mister-<version>.tar.gz'
@@ -250,7 +251,8 @@ def validate_installation_table(text,expected):
 
 def installer_facts(root=ROOT):
     rows=[('pinedra-gpu','downloader_pinedra_gpu.ini','Next Update All')]
-    for name,game in [('naomi-mvc2','mvc2'),('naomi-cvs2','cvs2')]:
+    from tools.common.native_runtime import GAMES
+    for name,(game,upper,source) in GAMES.items():
         manifest=json.loads((root/'dist'/name/'manifest.json').read_bytes())
         rows.extend([(name,'Scripts/'+game+'_setup.sh','Manual'),
                      (name,'Scripts/'+manifest['source_snapshot']['asset']['name'],'Package')])

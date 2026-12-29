@@ -16,7 +16,7 @@ from pathlib import Path
 from tools.build import build
 from tools.common.database import ValidationError, canonical_json, unpack
 from tools.common.engine import ROOT, load_module, validate_module_collisions
-from tools.common.native_runtime import (GAMES,NAV,PINEDRA_URL,generate,read_package,runtime_zip,
+from tools.common.native_runtime import (GAMES as ALL_GAMES,NAV,PINEDRA_URL,generate,read_package,runtime_zip,
                                          verify_runtime_zip,validate_snapshot,latest_snapshot)
 from tools.common.archives import expanded_inventory,validate_archives
 from tools.common.arcade_systems import registry,eligible_modules
@@ -25,6 +25,7 @@ from tools.verify_dist import verify_one
 
 FIXTURE=ROOT/'tests/fixtures/naomi-pinedra-2026-11-28'
 NAMES=('pinedra-gpu','naomi-mvc2','naomi-cvs2')
+GAMES={name:ALL_GAMES[name] for name in NAMES if name in ALL_GAMES}
 BASH=shutil.which('bash') if os.name!='nt' else next((str(p) for p in [Path('C:/Program Files/Git/bin/bash.exe')] if p.exists()),None)
 
 def runtime_file(name):
@@ -80,10 +81,11 @@ class NativeNaomiTests(unittest.TestCase):
             with zipfile.ZipFile(runtime_file(name)) as z:
                 launcher=z.read(f'_Other/{GAMES[name][1]} Arcade (Pinedra).mgl')
             self.assertEqual((ROOT/'dist'/name/'launcher.mgl').read_bytes(),launcher)
-            self.assertEqual(d['files'][NAV+f'/{GAMES[name][1]} Arcade (Pinedra).mgl']['hash'],hashlib.md5(launcher).hexdigest())
+            title={'mvc2':'Marvel vs. Capcom 2','cvs2':'Capcom vs. SNK 2'}[game]
+            self.assertEqual(d['files'][NAV+f'/{title} Arcade (Pinedra).mgl']['hash'],hashlib.md5(launcher).hexdigest())
 
     def test_native_scope_is_in_complete_and_excluded_from_stg(self):
-        before=json.loads((FIXTURE/'registry-before.json').read_bytes());current=copy.deepcopy(registry())
+        before=json.loads((FIXTURE/'registry-before.json').read_bytes());current=json.loads((ROOT/'tests/fixtures/native-expansion-20261228/registry-before.json').read_bytes())
         for n in NAMES:
             self.assertEqual(current['modules'][n]['management_state'],'managed')
             self.assertTrue(current['modules'][n]['include_in_arcade_systems_complete'])

@@ -12,6 +12,10 @@ on:
         description: Verify and publish only approved asset modules, Reserve guidance and Complete
         type: boolean
         default: false
+      native_modules_only:
+        description: Verify approved native game additions without refreshing unrelated sources
+        type: boolean
+        default: false
       verify_app_only:
         description: Verify publication authentication without changing branches or PRs
         type: boolean
@@ -64,14 +68,22 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+      - name: Install pinned release signature verifier
+        run: python -m pip install --require-hashes --only-binary=:all: -r tools/requirements.txt
       - name: Build and validate one complete publication cycle
         id: cycle
         env:
           GITHUB_TOKEN: ${{ github.token }}
           ASSET_MODULES_ONLY: ${{ inputs.asset_modules_only }}
+          NATIVE_MODULES_ONLY: ${{ inputs.native_modules_only }}
         run: |
-          if [ "$ASSET_MODULES_ONLY" = "true" ]; then
+          if [ "$ASSET_MODULES_ONLY" = "true" ] && [ "$NATIVE_MODULES_ONLY" = "true" ]; then
+            echo "Choose one scoped publication mode"
+            exit 1
+          elif [ "$ASSET_MODULES_ONLY" = "true" ]; then
             python tools/scheduled_update.py collect --asset-modules-only --plan "$RUNNER_TEMP/database-publication.json"
+          elif [ "$NATIVE_MODULES_ONLY" = "true" ]; then
+            python tools/scheduled_update.py collect --native-modules-only --plan "$RUNNER_TEMP/database-publication.json"
           else
             python tools/scheduled_update.py collect --plan "$RUNNER_TEMP/database-publication.json"
           fi

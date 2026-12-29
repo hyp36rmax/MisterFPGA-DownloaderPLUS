@@ -2,7 +2,7 @@
 
 Native ARM/Pinedra integration, included in Arcade Systems Complete with the same managed files. The official Pinedra subscription and explicit initial setup are still required.
 
-See the [installation and ownership guide](../../docs/naomi-pinedra.md) and [source audit](../../docs/naomi-pinedra-audit.md). The original `_Other` launchers remain available. `_SEGA NAOMI` contains only the individual MVC2/CVS2 Arcade MGL launchers.
+See the [installation and ownership guide](../../docs/naomi-pinedra.md) and [source audit](../../docs/naomi-pinedra-audit.md). The original `_Other` launchers remain available. `_SEGA NAOMI` contains the approved individual game shortcuts. MVC2 and CVS2 use their full titles in this organized folder; the original `_Other` launchers and runtime paths remain unchanged.
 
 ```ini
 [hyp36rmax/MisterFPGA-DownloaderPLUS/naomi-cvs2]
