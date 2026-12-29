@@ -2,6 +2,7 @@
 import json
 from tools.common.database import digest
 from tools.common.engine import ROOT
+from approved_pinedra_vr2 import assert_approved_pinedra_change
 
 ALLOWED={
     'dist/arcade-systems-complete/arcade-systems-complete.json.zip','dist/arcade-systems-complete/manifest.json',
@@ -15,10 +16,11 @@ ALLOWED={
 
 
 def assert_approved_native_change(test,path,previous):
-    if path not in ALLOWED:return False
+    if path not in ALLOWED:return assert_approved_pinedra_change(test,path,previous)
     receipt=json.loads((ROOT/'data/native-expansion-receipt.json').read_bytes())
     test.assertEqual(set(receipt['approved_artifacts']),ALLOWED)
     test.assertEqual(receipt['status'],'approved')
     test.assertIn(previous,{receipt[field][path] for field in ('baseline_artifacts','baseline_git_sha256','baseline_git_blobs')},path)
-    test.assertEqual(digest((ROOT/path).read_bytes()),receipt['approved_artifacts'][path],path)
+    expected=receipt['approved_artifacts'][path]
+    if not assert_approved_pinedra_change(test,path,expected):test.assertEqual(digest((ROOT/path).read_bytes()),expected,path)
     return True

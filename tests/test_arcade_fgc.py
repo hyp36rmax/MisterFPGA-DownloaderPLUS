@@ -30,7 +30,7 @@ class ArcadeFGCTests(unittest.TestCase):
         self.assertEqual(Counter(r['hardware_system'] for r in rows),
                          {'CAPCOM CPS1':3,'CAPCOM CPS1.5':2,'CAPCOM CPS2':20,'CAPCOM CPS3':6,'SEGA NAOMI':2})
         primary=[p for p in self.files if p.startswith(DESTINATION+'/') and '/' not in p[len(DESTINATION)+1:]]
-        self.assertEqual({Path(p).name for p in primary},{r['primary_filename'] for r in rows})
+        self.assertEqual({Path(p).name for p in primary},{r['primary_filename'] if r['authority']==AUTHORITY else r['canonical_title']+' Arcade (Pinedra).mgl' for r in rows})
         self.assertEqual(primary,sorted(primary,key=str.casefold))
         report=self.manifest['validation']
         self.assertEqual([report[k] for k in ['primary_mras','primary_mgls','alternative_mras','alternative_mgls','current_cores']],
@@ -106,10 +106,10 @@ class ArcadeFGCTests(unittest.TestCase):
                 self.assertEqual({k:v for k,v in self.files[p].items() if k!='arc_id'},
                                  {k:v for k,v in r.items() if k!='arc_id'})
         self.assertEqual(len(paths),57)
-        for upper in ['MVC2','CVS2']:
-            self.assertIn(DESTINATION+'/'+upper+' Arcade (Pinedra).mgl',self.files)
-            self.assertIn(DESTINATION+'/_alternatives/'+upper+'/'+upper+' Dreamcast (Pinedra).mgl',self.files)
-        self.assertIn(DESTINATION+'/_alternatives/CVS2/CVS2 Arcade USA (Pinedra).mgl',self.files)
+        for title in ('Marvel vs. Capcom 2','Capcom vs. SNK 2'):
+            self.assertIn(DESTINATION+'/'+title+' Arcade (Pinedra).mgl',self.files)
+            self.assertIn(DESTINATION+'/_alternatives/'+title+'/'+title+' Dreamcast (Pinedra).mgl',self.files)
+        self.assertIn(DESTINATION+'/_alternatives/Capcom vs. SNK 2/Capcom vs. SNK 2 Arcade USA (Pinedra).mgl',self.files)
 
     def test_gpu_user_data_and_automatic_execution_remain_protected(self):
         self.assertNotIn('Scripts/pinedra_setup.sh',self.files)

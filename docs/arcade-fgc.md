@@ -20,8 +20,8 @@ Run Update All normally. Arcade FGC is separate from Arcade Systems Complete, Co
 ├── _@rcade FGC/
 │   ├── cores/
 │   ├── _alternatives/
-│   ├── CVS2 Arcade (Pinedra).mgl
-│   ├── MVC2 Arcade (Pinedra).mgl
+│   ├── Capcom vs. SNK 2 Arcade (Pinedra).mgl
+│   ├── Marvel vs. Capcom 2 Arcade (Pinedra).mgl
 │   └── original Coin-Op game MRAs
 └── _Arcade/
     └── cores/
@@ -35,7 +35,7 @@ NAOMI uses the existing game runtimes and official Pinedra installation. This su
 
 The version 1 [FGC master](arcade-fgc-master.md) contains 33 approved titles: three CPS1, two CPS1.5, twenty CPS2, six CPS3 and two NAOMI games.
 
-Each title has one flat primary entry. Original filenames remain unchanged, so MiSTer sorts the visible filenames alphabetically. Regional versions and revisions retain their original recursive `_alternatives/` hierarchy. NAOMI alternatives include Dreamcast launchers and the original CVS2 USA arcade launcher.
+Each title has one flat primary entry. Coin-Op filenames remain unchanged. Native primary and alternative shortcuts use full game names; MiSTer sorts visible filenames alphabetically. Regional versions and revisions retain their original recursive `_alternatives/` hierarchy. NAOMI alternatives are grouped by full game name and include Dreamcast launchers and the original Capcom vs. SNK 2 USA arcade launcher. Original source bytes and filenames remain unchanged; only organized destination labels change.
 
 The [generated inventory](../dist/arcade-fgc/coverage.md) records current MRA/MGL, alternative, folder and dependency counts, and every primary filename and revision. This is a file inventory, not a tournament compatibility claim.
 

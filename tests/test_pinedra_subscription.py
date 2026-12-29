@@ -18,7 +18,8 @@ from tools.common.database import ValidationError
 from tools.verify_dist import verify_one
 
 FIXTURE=ROOT/'tests/fixtures/pinedra-subscription-2026-11-29'
-EXPECTED=b'[pinedra_gpu]\ndb_url = https://pinedra.ai/install/pinedra_gpu.json.zip\n'
+LEGACY=b'[pinedra_gpu]\ndb_url = https://pinedra.ai/install/pinedra_gpu.json.zip\n'
+EXPECTED=LEGACY+b'filter = pinedra vr2core\n'
 
 
 def original_reader():
@@ -70,7 +71,7 @@ class DownloaderDropInTests(unittest.TestCase):
     def test_original_duplicate_handling_preserves_first_database_options(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'downloader').mkdir();reader=original_reader()
-            first=root/'downloader/first.ini';first.write_bytes(EXPECTED+b'filter = custom\n')
+            first=root/'downloader/first.ini';first.write_bytes(LEGACY+b'filter = custom\n')
             second=root/'downloader_pinedra_gpu.ini';second.write_bytes(EXPECTED)
             result={'databases':{},'database_sources':{},'ignored_databases':[]}
             default={'section':'distribution_mister','db_url':'https://example.org/main.zip'}
@@ -104,7 +105,7 @@ class PinedraEnrollmentTests(unittest.TestCase):
         env={'ReadOnlyFileSystem':lambda fs:fs}
         exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),*nodes],type_ignores=[])),str(path),'exec'),env)
         record=verify_one('pinedra-gpu',verbose=False)[0]['files']['downloader_pinedra_gpu.ini']
-        cases=(None,EXPECTED,EXPECTED+b'filter = custom\n',b'[pinedra_gpu]\ndb_url = https://example.org/custom.zip\n',b'[pinedra_gpu]\n')
+        cases=(None,EXPECTED,LEGACY,LEGACY+b'filter = custom\n',b'[pinedra_gpu]\ndb_url = https://example.org/custom.zip\n',b'[pinedra_gpu]\n')
         for original in cases:
             with self.subTest(original=original),tempfile.TemporaryDirectory() as tmp:
                 root=Path(tmp);target=root/'downloader_pinedra_gpu.ini'
@@ -263,7 +264,7 @@ class PinedraCleanupTests(unittest.TestCase):
         from tools.build import build
         snapshot=json.loads((ROOT/'dist/pinedra-gpu/manifest.json').read_bytes())['source_snapshot']
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);ini=root/'downloader_pinedra_gpu.ini';before=EXPECTED+b'filter = custom\n';ini.write_bytes(before)
+            root=Path(tmp);ini=root/'downloader_pinedra_gpu.ini';before=LEGACY+b'filter = custom\n';ini.write_bytes(before)
             out=root/'output'
             build('pinedra-gpu',output_root=out,source_cache={('native-runtime','pinedra-gpu'):(snapshot,None)})
             self.assertEqual(ini.read_bytes(),before)

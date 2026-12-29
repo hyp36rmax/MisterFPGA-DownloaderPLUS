@@ -759,13 +759,16 @@ Complete installs `downloader_pinedra_gpu.ini` in the FAT root. Run Update All a
 ```ini
 [pinedra_gpu]
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
+filter = pinedra vr2core
 ```
+
+DOA2 requires SPEC VR2. New enrollment includes `vr2core`; existing Pinedra subscriptions need that term added to their active filter once. Keep other filter choices, run Update All, then retry `doa2_setup`. The Complete subscription stays unchanged.
 
 After the official Pinedra database has downloaded its files, run the original `pinedra_setup` from Scripts. Run the original setup for the games you want: `mvc2_setup`, `cvs2_setup`, `cvspro_setup` or `doa2_setup`. Each finds its release archive directly in Scripts. DownloaderPLUS distributes and updates files. Users run the official installers.
 
 Optionally run `downloaderplus_mvc2_setup_unlock_all` for **MVC2 Setup + Unlock All — DownloaderPLUS**. It runs the original MVC2 installer and adds `unlock = all` only when no active unlock preference exists. Existing settings and explicit choices remain intact. CVS2 needs no DownloaderPLUS setup script. The optional MVC2 helper has a reported filesystem-check rejection; see the [known limitation](docs/naomi-pinedra.md#mvc2-unlock-default).
 
-`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains the original arcade shortcuts for Marvel vs. Capcom 2, Capcom vs. SNK 2, CVS, CVS Pro and DOA2. The MVC2/CVS2 organized aliases use full names, including FGC’s shared NAOMI references; original upstream filenames stay unchanged. CVS and CVS Pro share one runtime. Dreamcast variants stay at their upstream locations. The original `_Other` entries remain available. Pinedra keeps ownership of its GPU, driver, libraries and updates. No setup script runs automatically.
+`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains arcade shortcuts for Marvel vs. Capcom 2, Capcom vs. SNK 2, Capcom vs. SNK, Capcom vs. SNK Pro and Dead or Alive 2 Millennium. All organized game shortcuts use full names, including Capcom Fighting Jam under System 246 and FGC’s shared NAOMI references; original upstream filenames stay unchanged. CVS and CVS Pro share one runtime. Dreamcast variants stay at their upstream locations. The original `_Other` entries remain available. Pinedra keeps ownership of its GPU, driver, libraries and updates. No setup script runs automatically.
 
 The unified `sega-naomi` subscription is the single entry for current and future approved NAOMI games; the individual game subscriptions remain available. The `pinedra-gpu` module supplies only the subscription drop-in and retains its existing ID and URL. It installs no Pinedra scripts or binaries. See the [final ownership and cleanup audit](docs/pinedra-final-cleanup.md), [installation, updates and cleanup](docs/naomi-pinedra.md), [official Pinedra configuration](docs/pinedra-subscription-registration.md) and the [source audit](docs/naomi-pinedra-audit.md). Physical MiSTer UAT remains outstanding.
 

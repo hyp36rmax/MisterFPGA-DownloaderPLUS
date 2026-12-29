@@ -5,6 +5,7 @@ Arcade Systems Complete and the standalone DownloaderPLUS `pinedra-gpu` module d
 ```ini
 [pinedra_gpu]
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
+filter = pinedra vr2core
 ```
 
 The ordinary file record uses `overwrite: false`. Existing destination files remain unchanged during normal updates. No registration helper, conditional subscription logic or automatic setup execution is used. DownloaderPLUS supplies only enrollment metadata. The official `pinedra_gpu` database owns every Pinedra installation file and future update.
@@ -21,6 +22,10 @@ The ordinary file record uses `overwrite: false`. Existing destination files rem
 Configuration is read before downloads begin, so a file delivered during one run becomes active on the next run. An existing official subscription can download Pinedra on the first run. Nothing executes automatically.
 
 ## Existing subscriptions and settings
+
+DOA2 needs SPEC VR2. The official database's default `pinedra` filter excludes the `vr2core` files. New enrollment includes `filter = pinedra vr2core` so the official database supplies both the base installation and SPEC VR2. DownloaderPLUS does not distribute those files.
+
+An existing subscription is preserved. Add `vr2core` to its active filter once, retaining any other filter choices. If there is no explicit filter, use `filter = pinedra vr2core`. Edit the existing `[pinedra_gpu]` section rather than adding a duplicate. A section in `downloader.ini` takes precedence over the root drop-in. Run Update All, confirm `/media/fat/pinedra/vr2core/Pinedra SPEC VR2.rbf` exists, then rerun `doa2_setup`. Your Arcade Systems Complete section does not change.
 
 Downloader reads `downloader.ini`, `downloader/*.ini` and root `downloader_*.ini` files. It keeps the first database section according to its normal precedence rules. A main-file subscription takes precedence over a duplicate drop-in; earlier discovered drop-ins retain their options. The distributed section retains the official ID and URL.
 

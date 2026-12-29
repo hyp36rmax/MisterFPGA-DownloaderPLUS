@@ -16,7 +16,8 @@ from tools.common.selection import safe_url
 
 PINEDRA_URL='https://pinedra.ai/install/pinedra_gpu.json.zip'
 PINEDRA_DROP_IN='downloader_pinedra_gpu.ini'
-PINEDRA_CONFIG=('[pinedra_gpu]\ndb_url = '+PINEDRA_URL+'\n').encode('ascii')
+PINEDRA_FILTER='pinedra vr2core'
+PINEDRA_CONFIG=('[pinedra_gpu]\ndb_url = '+PINEDRA_URL+'\nfilter = '+PINEDRA_FILTER+'\n').encode('ascii')
 NAV='_Arcade/_Arcade Systems/_SEGA NAOMI'
 GAMES={'naomi-mvc2':('mvc2','MVC2','gibletto/mvc2-naomi-dc'),
        'naomi-cvs2':('cvs2','CVS2','gibletto/cvs2-naomi-dc'),
@@ -36,8 +37,9 @@ def navigation(name):
 
 
 def arcade_launchers(game,upper):
-    if game=='cvspro':return {f'games/cvspro/shortcuts/{title} Arcade (Pinedra).mgl':f'{title} Arcade (Pinedra).mgl' for title in ('CVS','CVSPRO')}
-    if game=='doa2':return {'_Other/DOA2 (Pinedra).mgl':'DOA2 (Pinedra).mgl'}
+    if game=='cvspro':return {f'games/cvspro/shortcuts/{short} Arcade (Pinedra).mgl':f'{title} Arcade (Pinedra).mgl' for short,title in (('CVS','Capcom vs. SNK'),('CVSPRO','Capcom vs. SNK Pro'))}
+    if game=='doa2':return {'_Other/DOA2 (Pinedra).mgl':'Dead or Alive 2 Millennium (Pinedra).mgl'}
+    if game=='cfj':return {'_Other/CFJ Arcade (Pinedra).mgl':'Capcom Fighting Jam Arcade (Pinedra).mgl'}
     if game in {'mvc2','cvs2'}:
         title={'mvc2':'Marvel vs. Capcom 2','cvs2':'Capcom vs. SNK 2'}[game]
         return {f'_Other/{upper} Arcade (Pinedra).mgl':f'{title} Arcade (Pinedra).mgl'}
@@ -196,6 +198,9 @@ def dependency_snapshot(game,fetcher):
         if path.endswith(('VERSION','VERSIONS')):texts[path]=payload.decode('utf-8')
     proof={'url':PINEDRA_URL,'db_id':'pinedra_gpu','database_sha256':digest(raw),'timestamp':database['timestamp'],'files':records,'texts':texts}
     validate_dependency(game,proof)
+    from tools.common.filters import installable, parse_filter
+    selection=parse_filter(PINEDRA_FILTER,{})
+    require(all(installable(record,selection) for record in records.values()),'Required Pinedra dependency excluded by enrollment filter')
     return proof
 
 

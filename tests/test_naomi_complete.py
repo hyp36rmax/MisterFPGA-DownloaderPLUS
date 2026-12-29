@@ -100,7 +100,7 @@ class NaomiCompleteTests(unittest.TestCase):
         import xml.etree.ElementTree as ET
         prefix='_Arcade/_Arcade Systems/_SEGA NAOMI/'
         files={p for p in self.inventory['files'] if p.startswith(prefix)}
-        self.assertEqual(files,{prefix+name for name in ('Marvel vs. Capcom 2 Arcade (Pinedra).mgl','Capcom vs. SNK 2 Arcade (Pinedra).mgl','CVS Arcade (Pinedra).mgl','CVSPRO Arcade (Pinedra).mgl','DOA2 (Pinedra).mgl')})
+        self.assertEqual(files,{prefix+name for name in ('Marvel vs. Capcom 2 Arcade (Pinedra).mgl','Capcom vs. SNK 2 Arcade (Pinedra).mgl','Capcom vs. SNK Arcade (Pinedra).mgl','Capcom vs. SNK Pro Arcade (Pinedra).mgl','Dead or Alive 2 Millennium (Pinedra).mgl')})
         for name,upper in (('naomi-mvc2','MVC2'),('naomi-cvs2','CVS2')):
             title={'MVC2':'Marvel vs. Capcom 2','CVS2':'Capcom vs. SNK 2'}[upper]
             path=prefix+title+' Arcade (Pinedra).mgl'

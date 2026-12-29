@@ -21,6 +21,7 @@ from tools.common import native_runtime as native
 from tools.verify_dist import verify_one
 from tools import scheduled_update as updater
 import test_naomi_pinedra as lifecycle
+from approved_pinedra_vr2 import assert_approved_pinedra_change, assert_enrollment_record_change, rename_fgc_entries
 
 FIXTURE=ROOT/'tests/fixtures/native-expansion-20261228'
 NAMES=('naomi-cvspro','naomi-doa2','namco-system246')
@@ -54,7 +55,9 @@ class NativeExpansionTests(unittest.TestCase):
                 expected[path]=copied
         self.assertEqual(set(before['files'])-set(after['files']),set(RENAMES))
         self.assertEqual(set(after['files'])-set(before['files']),(set(expected)-set(before['files']))|set(RENAMES.values()))
-        for path,record in before['files'].items():self.assertEqual(after['files'][RENAMES.get(path,path)],record,path)
+        for path,record in before['files'].items():
+            if path==native.PINEDRA_DROP_IN:assert_enrollment_record_change(self,record,after['files'][path])
+            else:self.assertEqual(after['files'][RENAMES.get(path,path)],record,path)
         for path,record in expected.items():self.assertEqual(after['files'][path],record,path)
         self.assertEqual((len(before['files']),len(after['files'])),(2423,2531))
         self.assertEqual(sum(is_mra(p) and not alternative_directory(p) for p in after['files']),735)
@@ -70,7 +73,7 @@ class NativeExpansionTests(unittest.TestCase):
                 if 'arc_id' in copied:copied['arc_id']=name+'_'+copied['arc_id']
                 self.assertEqual(files[path],copied)
         self.assertFalse(any('/cfj/' in p or '/_NAMCO SYSTEM 246/' in p for p in files))
-        self.assertEqual({p.rsplit('/',1)[-1] for p in files if p.startswith(native.NAV+'/') and p.endswith('.mgl')},{'Marvel vs. Capcom 2 Arcade (Pinedra).mgl','Capcom vs. SNK 2 Arcade (Pinedra).mgl','CVS Arcade (Pinedra).mgl','CVSPRO Arcade (Pinedra).mgl','DOA2 (Pinedra).mgl'})
+        self.assertEqual({p.rsplit('/',1)[-1] for p in files if p.startswith(native.NAV+'/') and p.endswith('.mgl')},{'Marvel vs. Capcom 2 Arcade (Pinedra).mgl','Capcom vs. SNK 2 Arcade (Pinedra).mgl','Capcom vs. SNK Arcade (Pinedra).mgl','Capcom vs. SNK Pro Arcade (Pinedra).mgl','Dead or Alive 2 Millennium (Pinedra).mgl'})
         validate_module_collisions([self.complete,self.naomi,*[d for d,m in self.modules.values()],verify_one('arcade-fgc',verbose=False)[0]])
 
     def test_legacy_runtime_sources_and_installer_payloads_remain_unchanged(self):
@@ -100,14 +103,17 @@ class NativeExpansionTests(unittest.TestCase):
             data=(ROOT/path).read_bytes();current=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
             if current!=blob:
                 data=data.replace(b'\r\n',b'\n');current=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+            if current!=blob and assert_approved_pinedra_change(self,path,blob):continue
             self.assertEqual(current,blob,path)
 
-    def test_fgc_changes_only_the_two_approved_shared_references(self):
+    def test_fgc_full_name_aliases_and_enrollment_preserve_other_records(self):
         before=unpack((FIXTURE/'fgc-before.json.zip').read_bytes());after=verify_one('arcade-fgc',verbose=False)[0]
         expected=copy.deepcopy(before)
         for old,new in RENAMES.items():expected['files'][new]=expected['files'].pop(old)
+        path=native.PINEDRA_DROP_IN;assert_enrollment_record_change(self,expected['files'][path],after['files'][path]);expected['files'][path]=after['files'][path]
+        rename_fgc_entries(expected)
         self.assertEqual(after,expected)
-        self.assertEqual({p:r for p,r in after['files'].items() if p.startswith('_@rcade FGC/')},{p:r for p,r in before['files'].items() if p.startswith('_@rcade FGC/')})
+        self.assertEqual({p:r for p,r in after['files'].items() if p.startswith('_@rcade FGC/')},{p:r for p,r in expected['files'].items() if p.startswith('_@rcade FGC/')})
 
     def test_original_runtime_members_checksums_scripts_and_signatures(self):
         for name,(db,manifest) in self.modules.items():
