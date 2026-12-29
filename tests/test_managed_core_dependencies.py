@@ -92,7 +92,7 @@ class ManagedCoreDependencyTests(unittest.TestCase):
         inventory=expanded_inventory(self.complete)
         self.assertEqual(sum(is_mra(p) and not any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),735)
         self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1431)
-        native={p for n in ('pinedra-gpu','naomi-mvc2','naomi-cvs2') for p in expanded_inventory(verify_one(n,verbose=False)[0])['files']}
+        native={p for n in registry()['modules'] if load_module(n)[0].get('source_mode')=='native-runtime' for p in expanded_inventory(verify_one(n,verbose=False)[0])['files']}
         self.assertEqual(len(set(inventory['files'])-native),2366)
         self.assertTrue(native<=set(inventory['files']))
 

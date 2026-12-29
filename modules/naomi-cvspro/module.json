@@ -1,0 +1,11 @@
+{
+  "name": "naomi-cvspro",
+  "display_name": "SEGA NAOMI — Capcom vs. SNK / Pro",
+  "source_mode": "native-runtime",
+  "authority": "gibletto/cvs-naomi-dc",
+  "derived_db_id": "hyp36rmax/MisterFPGA-DownloaderPLUS/naomi-cvspro",
+  "policy_version": 1,
+  "target_folder": "_Arcade Systems/_SEGA NAOMI",
+  "collection_scope": "excluded",
+  "include_required_cores": false
+}

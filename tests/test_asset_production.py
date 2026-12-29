@@ -16,6 +16,7 @@ from tools.common import asset_sources as assets
 from tools.verify_dist import verify_one
 from tools import scheduled_update as updater
 from test_asset_sources import fixture
+from approved_native_expansion import assert_approved_native_change
 
 FIXTURE = ROOT / "tests/fixtures/asset-activation-20261222"
 NAMES = ("cave-cv1000", "kaneko-super-nova-system")
@@ -25,7 +26,8 @@ class AssetProductionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.modules = {name:verify_one(name,verbose=False) for name in NAMES}
-        cls.complete = verify_one("arcade-systems-complete",verbose=False)[0]
+        # Replay this historical milestone independently of the later approved native expansion.
+        cls.complete = unpack((ROOT/"tests/fixtures/native-expansion-20261228/complete-before.json.zip").read_bytes())
 
     def test_complete_has_only_the_exact_approved_delta(self):
         old = expanded_inventory(unpack((FIXTURE / "arcade-systems-complete-before.json.zip").read_bytes()))
@@ -44,7 +46,7 @@ class AssetProductionTests(unittest.TestCase):
 
     def test_registry_preserves_every_other_owner_and_reservation(self):
         old=json.loads((FIXTURE/'registry-before.json').read_bytes())
-        current=registry()
+        current=json.loads((ROOT/"tests/fixtures/native-expansion-20261228/registry-before.json").read_bytes())
         self.assertEqual(current['reserved_authorities'],old['reserved_authorities'])
         self.assertEqual(set(current['modules'])-set(old['modules']),set(NAMES))
         for name,entry in old['modules'].items():
@@ -80,6 +82,7 @@ class AssetProductionTests(unittest.TestCase):
 
     def test_all_other_published_modules_and_curated_data_are_unchanged(self):
         for path,blob in json.loads((FIXTURE/'protected-blobs.json').read_bytes()).items():
+            if assert_approved_native_change(self,path,blob):continue
             data=(ROOT/path).read_bytes()
             if not path.endswith('.zip') and b'\0' not in data:data=data.replace(b'\r\n',b'\n')
             self.assertEqual(hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest(),blob,path)

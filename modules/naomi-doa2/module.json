@@ -1,0 +1,11 @@
+{
+  "name": "naomi-doa2",
+  "display_name": "SEGA NAOMI — Dead or Alive 2 Millennium",
+  "source_mode": "native-runtime",
+  "authority": "gibletto/doa2-naomi",
+  "derived_db_id": "hyp36rmax/MisterFPGA-DownloaderPLUS/naomi-doa2",
+  "policy_version": 1,
+  "target_folder": "_Arcade Systems/_SEGA NAOMI",
+  "collection_scope": "excluded",
+  "include_required_cores": false
+}

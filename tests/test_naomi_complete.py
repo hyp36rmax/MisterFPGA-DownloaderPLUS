@@ -85,7 +85,7 @@ class NaomiCompleteTests(unittest.TestCase):
         broken=copy.deepcopy(self.complete)
         broken['archives']['unapproved_runtime']=broken['archives'].pop('naomi-mvc2_runtime')
         with self.assertRaisesRegex(ValidationError,'archive schema'):AssemblyPolicy().validate_schema(broken,self.config)
-        path='_Arcade/_Arcade Systems/_SEGA NAOMI/MVC2 Arcade (Pinedra).mgl'
+        path='_Arcade/_Arcade Systems/_SEGA NAOMI/Marvel vs. Capcom 2 Arcade (Pinedra).mgl'
         a=copy.deepcopy(self.sources['naomi-mvc2'])
         b={'v':1,'timestamp':0,'db_id':'test','base_files_url':'https://example.org/',
            'default_options':{'filter':'[MiSTer]'},'tag_dictionary':{},'folders':{},
@@ -100,9 +100,10 @@ class NaomiCompleteTests(unittest.TestCase):
         import xml.etree.ElementTree as ET
         prefix='_Arcade/_Arcade Systems/_SEGA NAOMI/'
         files={p for p in self.inventory['files'] if p.startswith(prefix)}
-        self.assertEqual(files,{prefix+upper+' Arcade (Pinedra).mgl' for upper in ('MVC2','CVS2')})
+        self.assertEqual(files,{prefix+name for name in ('Marvel vs. Capcom 2 Arcade (Pinedra).mgl','Capcom vs. SNK 2 Arcade (Pinedra).mgl','CVS Arcade (Pinedra).mgl','CVSPRO Arcade (Pinedra).mgl','DOA2 (Pinedra).mgl')})
         for name,upper in (('naomi-mvc2','MVC2'),('naomi-cvs2','CVS2')):
-            path=prefix+upper+' Arcade (Pinedra).mgl'
+            title={'MVC2':'Marvel vs. Capcom 2','CVS2':'Capcom vs. SNK 2'}[upper]
+            path=prefix+title+' Arcade (Pinedra).mgl'
             resource=Path(__file__).resolve().parents[1]/'dist'/name/'launcher.mgl'
             root=ET.fromstring(resource.read_bytes())
             self.assertEqual(root.findtext('rbf'),'pinedra/config/Pinedra Collection')

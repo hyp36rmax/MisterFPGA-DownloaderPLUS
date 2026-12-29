@@ -2,6 +2,7 @@
 import json
 from tools.common.database import digest
 from tools.common.engine import ROOT
+from approved_native_expansion import assert_approved_native_change
 
 ALLOWED = {
     "dist/arcade-systems-complete/arcade-systems-complete.json.zip", "dist/arcade-systems-complete/manifest.json",
@@ -14,12 +15,12 @@ ALLOWED = {
 
 
 def assert_approved_asset_change(test, path, previous):
-    if path not in ALLOWED:return False
+    if path not in ALLOWED:return assert_approved_native_change(test,path,previous)
     receipt = json.loads((ROOT / "data/asset-activation-receipt.json").read_bytes())
     test.assertEqual(set(receipt["approved_artifacts"]), ALLOWED)
     test.assertEqual(receipt["status"], "approved")
     test.assertEqual(receipt["baseline_artifacts"][path], previous, path)
     expected = receipt["approved_artifacts"][path]
     if expected is None:test.assertFalse((ROOT / path).exists(), path)
-    else:test.assertEqual(digest((ROOT / path).read_bytes()), expected, path)
+    elif not assert_approved_native_change(test,path,expected):test.assertEqual(digest((ROOT / path).read_bytes()), expected, path)
     return True

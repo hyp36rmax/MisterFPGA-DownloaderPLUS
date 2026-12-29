@@ -106,7 +106,8 @@ def validate_held_aggregate(root=ROOT):
     merge_complete(config, contributors, registry(root)['modules'])
 
 
-def collect(root=ROOT, asset_modules_only=False):
+def collect(root=ROOT, asset_modules_only=False, native_modules_only=False):
+    if asset_modules_only and native_modules_only:raise ValidationError('Choose one scoped publication mode')
     if git('status', '--porcelain', root=root).strip():
         raise ValidationError('Scheduled cycle requires a clean checkout of current main')
     names = discover_modules()
@@ -116,9 +117,13 @@ def collect(root=ROOT, asset_modules_only=False):
         owners = [n for n in owners if load_module(n)[0].get('source_mode')=='asset-backed' or n=='arcade-systems-reserve']
         if not any(load_module(n)[0].get('source_mode')=='asset-backed' for n in owners):
             raise ValidationError('No approved asset modules available for scoped publication')
+    if native_modules_only:
+        from tools.common.native_runtime import GAMES, NEW_GAMES
+        owners=[n for n in owners if n in GAMES and GAMES[n][0] in NEW_GAMES]
+        if not owners:raise ValidationError('No approved native expansion modules available')
     subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], cwd=root, check=True)
     cache = {}
-    held, holds = (set(), []) if asset_modules_only else classification_holds(cache, names)
+    held, holds = (set(), []) if asset_modules_only or native_modules_only else classification_holds(cache, names)
     refreshed = set()
     for owner in owners:
         if owner in held:continue
@@ -129,13 +134,13 @@ def collect(root=ROOT, asset_modules_only=False):
             for name in names:
                 config,_=load_module(name)
                 if ((config.get('source_mode')=='complete' and config.get('collection_scope')=='native-runtime')
-                        or name=='arcade-fgc') and name not in held:
+                        or (name=='arcade-fgc' and not native_modules_only)) and name not in held:
                     build(name,source_cache=cache)
                     refreshed.add(name)
         validate(root)
     for name in names:
         config,_=load_module(name)
-        if not asset_modules_only and config.get('source_mode')=='complete' and name!='arcade-systems-complete' and name not in held and name not in refreshed:
+        if not asset_modules_only and not native_modules_only and config.get('source_mode')=='complete' and name!='arcade-systems-complete' and name not in held and name not in refreshed:
             build(name,source_cache=cache)
     if 'arcade-systems-complete' not in held:
         build('arcade-systems-complete', source_cache=cache)
@@ -149,6 +154,7 @@ def collect(root=ROOT, asset_modules_only=False):
         raise ValidationError('Held dependency artifacts changed; unsafe partial publication')
     publication = plan(paths, names, validated=True, large_loss_passed=True)
     publication['asset_modules_only'] = asset_modules_only
+    publication['native_modules_only'] = native_modules_only
     publication['classification_holds'] = holds
     publication['held_modules'] = sorted(held)
     return publication
@@ -350,6 +356,7 @@ def main():
     parser.add_argument('--pr', type=int)
     parser.add_argument('--head')
     parser.add_argument('--asset-modules-only', action='store_true', help='Rebuild only approved asset modules, their guidance owner and Complete')
+    parser.add_argument('--native-modules-only', action='store_true', help='Rebuild approved native expansion modules, unified NAOMI and Complete')
     args = parser.parse_args()
     repository = os.environ.get('GITHUB_REPOSITORY', '')
     try:
@@ -360,7 +367,7 @@ def main():
         elif args.mode == 'enable-auto-merge':
             enable_auto_merge(repository, args.pr, args.head)
         elif args.mode == 'collect':
-            publication = collect(asset_modules_only=args.asset_modules_only)
+            publication = collect(asset_modules_only=args.asset_modules_only,native_modules_only=args.native_modules_only)
             args.plan.write_bytes(canonical_json(publication))
             with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
                 out.write('changed=' + str(publication['publish']).lower() + '\n')

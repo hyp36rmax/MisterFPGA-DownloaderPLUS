@@ -166,7 +166,7 @@ The systems below download from their maintained sources. Reserve includes guida
 | JALECO | MEGA SYSTEM 1 |
 | KONAMI | GQ, GV, PRE-GX, TMNT2 BASED, XEXEX BASED |
 | METRO | ZN |
-| NAMCO | SYSTEM 11, SYSTEM 12, SYSTEM 21, SYSTEM 22, SUPER SYSTEM 22 |
+| NAMCO | SYSTEM 11, SYSTEM 12, SYSTEM 21, SYSTEM 22, SYSTEM 246, SUPER SYSTEM 22 |
 | NICHIBUTSU | TERRA CRESTA, TERRA FORCE |
 | NMK | NMK16 |
 | PGM | PGM (EZIO), PGM2 (EZIO) |
@@ -462,6 +462,9 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 [hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system22]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-system22/namco-system22.json.zip
 
+[hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system246]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-system246/namco-system246.json.zip
+
 [hyp36rmax/MisterFPGA-DownloaderPLUS/namco-super-system22]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-super-system22/namco-super-system22.json.zip
 ```
@@ -749,7 +752,7 @@ Refer to the original developer for compatibility notes and known issues.
 
 ## SEGA NAOMI on ARM and Pinedra
 
-Marvel vs. Capcom 2 and Capcom vs. SNK 2 run on the ARM processor with the shared Pinedra GPU. Complete and the unified `sega-naomi` subscription include the same approved files as the individual `naomi-mvc2` and `naomi-cvs2` modules, plus the existing Pinedra subscription drop-in. You supply the game data.
+Marvel vs. Capcom 2, Capcom vs. SNK 2, Capcom vs. SNK / Pro and Dead or Alive 2 Millennium run on the ARM processor with the official Pinedra GPU. Complete and `sega-naomi` include their approved runtime files and the existing Pinedra subscription drop-in. Existing NAOMI subscribers receive the additions without changing configuration. You supply the game data.
 
 Complete installs `downloader_pinedra_gpu.ini` in the FAT root. Run Update All again to discover the official Pinedra subscription and download its installation files. Existing drop-ins are preserved during normal updates. Downloader handles duplicate subscriptions using its normal precedence rules. For individual game subscriptions, add the DownloaderPLUS `pinedra-gpu` module or enable the official database yourself:
 
@@ -758,13 +761,33 @@ Complete installs `downloader_pinedra_gpu.ini` in the FAT root. Run Update All a
 db_url = https://pinedra.ai/install/pinedra_gpu.json.zip
 ```
 
-After the official Pinedra database has downloaded its files, run the original `pinedra_setup` from Scripts. Run `cvs2_setup` and/or `mvc2_setup` next; both find their release archives directly in Scripts. DownloaderPLUS distributes and updates files. Users run the official installers.
+After the official Pinedra database has downloaded its files, run the original `pinedra_setup` from Scripts. Run the original setup for the games you want: `mvc2_setup`, `cvs2_setup`, `cvspro_setup` or `doa2_setup`. Each finds its release archive directly in Scripts. DownloaderPLUS distributes and updates files. Users run the official installers.
 
 Optionally run `downloaderplus_mvc2_setup_unlock_all` for **MVC2 Setup + Unlock All — DownloaderPLUS**. It runs the original MVC2 installer and adds `unlock = all` only when no active unlock preference exists. Existing settings and explicit choices remain intact. CVS2 needs no DownloaderPLUS setup script. The optional MVC2 helper has a reported filesystem-check rejection; see the [known limitation](docs/naomi-pinedra.md#mvc2-unlock-default).
 
-`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains only the direct MVC2 and CVS2 Arcade MGL launchers. The original `_Other` entries remain available. Pinedra keeps ownership of its GPU, driver, libraries and updates. No setup script runs automatically.
+`_Arcade/_Arcade Systems/_SEGA NAOMI/` contains the original arcade shortcuts for Marvel vs. Capcom 2, Capcom vs. SNK 2, CVS, CVS Pro and DOA2. The MVC2/CVS2 organized aliases use full names, including FGC’s shared NAOMI references; original upstream filenames stay unchanged. CVS and CVS Pro share one runtime. Dreamcast variants stay at their upstream locations. The original `_Other` entries remain available. Pinedra keeps ownership of its GPU, driver, libraries and updates. No setup script runs automatically.
 
 The unified `sega-naomi` subscription is the single entry for current and future approved NAOMI games; the individual game subscriptions remain available. The `pinedra-gpu` module supplies only the subscription drop-in and retains its existing ID and URL. It installs no Pinedra scripts or binaries. See the [final ownership and cleanup audit](docs/pinedra-final-cleanup.md), [installation, updates and cleanup](docs/naomi-pinedra.md), [official Pinedra configuration](docs/pinedra-subscription-registration.md) and the [source audit](docs/naomi-pinedra-audit.md). Physical MiSTer UAT remains outstanding.
+
+### Individual native game subscriptions
+
+Use these instead of the unified NAOMI subscription if you only want either addition. Both include the same non-overwriting Pinedra enrollment record.
+
+```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/naomi-cvspro]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/naomi-cvspro/naomi-cvspro.json.zip
+
+[hyp36rmax/MisterFPGA-DownloaderPLUS/naomi-doa2]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/naomi-doa2/naomi-doa2.json.zip
+```
+
+DOA2 uses the official Pinedra SPEC VR2 core. Its launch and performance still need physical MiSTer validation.
+
+### NAMCO SYSTEM 246 native game port
+
+`namco-system246` supplies Capcom Fighting Jam's native ARM port, not a general-purpose System 246 FPGA core. Its original CFJ Arcade launcher is placed in `_Arcade/_Arcade Systems/_NAMCO SYSTEM 246/`; the original PS2 regional launchers stay under `_Other/`. Complete includes the same files and Pinedra enrollment. Run the original `cfj_setup` once from Scripts after official Pinedra setup. Its individual subscription is listed under NAMCO above.
+
+See the [native release verification report](docs/native-runtime-expansion.md). Physical launch, performance and Update All testing remain separate from automated validation.
 
 ## How Updates Work
 
@@ -774,7 +797,7 @@ Original developers maintain their FPGA cores, MRAs, and releases. DownloaderPLU
 
 MiSTer Downloader handles installation, updates, and normal file reconciliation.
 
-STG collections require their relevant upstream cores. Arcade Systems MRA modules include their declared RBFs; native NAOMI games use the official Pinedra subscription.
+STG collections require their relevant upstream cores. Arcade Systems MRA modules include their declared RBFs; native NAOMI and System 246 game ports use the official Pinedra subscription.
 
 Some systems need additional ROMs, BIOS files, firmware, or account authorization. Follow the original project's installation requirements.
 
@@ -799,6 +822,8 @@ Sega Model 1: [alphanu1](https://github.com/alphanu1/sega-model1-mister). Sega M
 Sega Model 2B and Model 2C: [alphanu1](https://github.com/alphanu1/sega-model2-mister).
 
 CV1000: [ika-musume / Raki](https://github.com/ika-musume/ikacore_CV1k). SKNS: [srg320](https://github.com/srg320/Arcade-SKNS_MiSTer). Original implementation and component notices are included with these experimental distributions.
+
+Native game ports: [gibletto](https://github.com/gibletto), including [CVS / Pro](https://github.com/gibletto/cvs-naomi-dc), [DOA2](https://github.com/gibletto/doa2-naomi) and [Capcom Fighting Jam](https://github.com/gibletto/capcom-fighting-jam-decomp). Original licenses and notices are retained.
 
 Original licenses and distribution conditions remain in effect. DownloaderPLUS is independent and does not claim affiliation or ownership of upstream projects.
 

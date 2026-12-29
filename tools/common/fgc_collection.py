@@ -58,7 +58,7 @@ class FGCPolicy:
                 safe_path(path)
                 inside = path == DESTINATION or path.startswith(DESTINATION+'/')
                 require(inside or managed_destination(path, cat) or path in {'_Arcade', '_Arcade/_Arcade Systems', NAV}
-                        or (cat=='files' and path in {NAV+'/MVC2 Arcade (Pinedra).mgl',NAV+'/CVS2 Arcade (Pinedra).mgl'}),
+                        or (cat=='files' and path in {NAV+'/Marvel vs. Capcom 2 Arcade (Pinedra).mgl',NAV+'/Capcom vs. SNK 2 Arcade (Pinedra).mgl'}),
                         'FGC path outside approved ownership: '+path)
                 require(path.casefold() not in seen, 'FGC case-insensitive collision: '+path)
                 seen.add(path.casefold())
@@ -169,8 +169,11 @@ def generate(config, inventory, source, root=ROOT):
         upper = 'MVC2' if row['authority'].startswith('gibletto/mvc2') else 'CVS2'
         primary = '_Other/'+row['primary_filename']
         require(primary in launcher_bytes, 'Native primary launcher disappeared')
-        primary_record = next(v['database']['files'][p] for v in source['native'].values()
-                              for p in v['database']['files'] if p.endswith('/'+row['primary_filename']))
+        from tools.common.native_runtime import arcade_launchers, NAV
+        module='naomi-mvc2' if upper=='MVC2' else 'naomi-cvs2'
+        game=module.removeprefix('naomi-')
+        label=arcade_launchers(game,upper)[primary]
+        primary_record=source['native'][module]['database']['files'][NAV+'/'+label]
         result['files'][DESTINATION+'/'+row['primary_filename']] = copy.deepcopy(primary_record)
         alternatives = sorted(p for p in launcher_bytes if p.startswith('_Other/'+upper+' ') and p != primary)
         for path in alternatives:

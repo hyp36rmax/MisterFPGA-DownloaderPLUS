@@ -1,0 +1,362 @@
+{
+  "naomi-mvc2": {
+    "archive_md5": "d5bb53f8fc2666a32ebf373d5f5abaea",
+    "archive_sha256": "852f32e2931812cf49a53c83b3cbfa7927f11e798ac0f9c710d12e580d0a1637",
+    "asset": {
+      "browser_download_url": "https://github.com/gibletto/mvc2-naomi-dc/releases/download/0.9.7/mvc2-mister-0.9.7.tar.gz",
+      "digest": "sha256:852f32e2931812cf49a53c83b3cbfa7927f11e798ac0f9c710d12e580d0a1637",
+      "id": 876481797,
+      "name": "mvc2-mister-0.9.7.tar.gz",
+      "size": 3690069
+    },
+    "checksum_asset": {
+      "browser_download_url": "https://github.com/gibletto/mvc2-naomi-dc/releases/download/0.9.7/mvc2-mister-0.9.7.sha256",
+      "digest": "sha256:dddf3efe9a0607956d38c622aa5fff7665ff403c5e35bfa66135319fb0208c52",
+      "id": 876481743,
+      "name": "mvc2-mister-0.9.7.sha256",
+      "size": 171
+    },
+    "checksum_text": "852f32e2931812cf49a53c83b3cbfa7927f11e798ac0f9c710d12e580d0a1637  mvc2-mister-0.9.7.tar.gz\n21488263d8b7bc72341558b8628c1b57250b46a4026db21359b3e42013b4f8a3  mvc2_setup.sh\n",
+    "entries": {
+      "MiSTer_MVC2": {
+        "hash": "91b04964eac248a3ce7d69deae7402cf",
+        "mode": 493,
+        "sha256": "5468e4a40dafe48fb33bbfbba380625c878e1056d872984505e130a986b043f4",
+        "size": 1026684
+      },
+      "Scripts/mvc2_setup.sh": {
+        "hash": "1207bafe21b80c4ad72161d1345ef3e3",
+        "mode": 420,
+        "sha256": "21488263d8b7bc72341558b8628c1b57250b46a4026db21359b3e42013b4f8a3",
+        "size": 10263
+      },
+      "Scripts/mvc2_update.sh": {
+        "hash": "94416a0bf13ea64d63c597f09b06647d",
+        "mode": 420,
+        "sha256": "6c81bba36c8ac329ae36706dff06cbce0713598aa45846393efda3b778928065",
+        "size": 233
+      },
+      "_Other/MVC2 Arcade (Pinedra).mgl": {
+        "hash": "6569397ceb4b3d1ef8f584835c322ffc",
+        "mode": 420,
+        "sha256": "2dc59af9883929af5e91701aee670f18c9fd3d66e9dfe30874aa6dfdb3e0bb00",
+        "size": 196
+      },
+      "_Other/MVC2 Dreamcast (Pinedra).mgl": {
+        "hash": "f7a3bab5ea3b6b3b667eb8376059ddf8",
+        "mode": 420,
+        "sha256": "e1381f397e9af226b79fe7d2d2dfcdca9005ac8f98a7140488494ea03768f82a",
+        "size": 192
+      },
+      "games/mvc2/MANIFEST": {
+        "hash": "b3af73113da12464def33380bac0f879",
+        "mode": 420,
+        "sha256": "615121d987fb72331ac4b3915c9500a205d031d2e4f7ed01c58039ee62acc07a",
+        "size": 2367
+      },
+      "games/mvc2/README.md": {
+        "hash": "177904a04002e9569b21554a3ac82a2e",
+        "mode": 420,
+        "sha256": "34d4ce2e5eb948104254071f301e629be3cc29e2241cd07d061d49ee7d4364f0",
+        "size": 16031
+      },
+      "games/mvc2/VERSION": {
+        "hash": "12c98db8e059bb991bf65143db2d62ce",
+        "mode": 420,
+        "sha256": "6c38d2d8c19dec053f658ac7e8963ce25e98f2ab00fe058e62c07010c1988c6c",
+        "size": 6
+      },
+      "games/mvc2/bin/mvc2-pinedra": {
+        "hash": "171ff2030625c8d572c514883ed7230d",
+        "mode": 493,
+        "sha256": "86bd1f04850fe23c05c375910a2b53695363593db7fa81a431d371b0df37516c",
+        "size": 5905040
+      },
+      "games/mvc2/licenses/GekkoNet.txt": {
+        "hash": "d6a643538367aa1aa6dcf7e865bdcbf3",
+        "mode": 420,
+        "sha256": "fe84fc5014cff7e7ab63ad67787bf05710081dee1209c68c8e4136353a7105b1",
+        "size": 1305
+      },
+      "games/mvc2/licenses/LICENSE.txt": {
+        "hash": "eb1e647870add0502f8f010b19de32af",
+        "mode": 420,
+        "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+        "size": 34523
+      },
+      "games/mvc2/licenses/MiSTer_MVC2/LICENSE": {
+        "hash": "d7534cf610c5c30e98b7e74bc38ca3f2",
+        "mode": 420,
+        "sha256": "a8cad5b26533c599c22611746e28f9ddb8e73b64539792c50d71ab5a78544e20",
+        "size": 34595
+      },
+      "games/mvc2/licenses/MiSTer_MVC2/NOTICE.md": {
+        "hash": "50af8ba6df2404fa8d9bf36c50950b21",
+        "mode": 420,
+        "sha256": "e451e287006117a462e930c2ecdc244f2aa8ced121f3209c778f7a77e1238609",
+        "size": 981
+      },
+      "games/mvc2/licenses/MiSTer_MVC2/source/Makefile.mvc2": {
+        "hash": "039a1798de3871b693ac1f8845236158",
+        "mode": 420,
+        "sha256": "f40c2fa2ed5e064bd81df65340627b09ec1dac90f8651b3cb87d90338501de2e",
+        "size": 3018
+      },
+      "games/mvc2/licenses/MiSTer_MVC2/source/build-hps.sh": {
+        "hash": "c9e2beb5245bdc040d7188206e22928e",
+        "mode": 420,
+        "sha256": "e83e30852819c70b50ffa89d0e563e361e940ca0824348f670c6b60f3835700f",
+        "size": 1338
+      },
+      "games/mvc2/licenses/MiSTer_MVC2/source/main-mister.patch": {
+        "hash": "67445dc9aef184f0a100b14decd052c6",
+        "mode": 420,
+        "sha256": "a39405651a44f79b2c60e5162fdcacd1816b1d6a5a30c670732180daa780e988",
+        "size": 19328
+      },
+      "games/mvc2/licenses/MiSTer_MVC2/source/main-spd-quirk.patch": {
+        "hash": "7eecf4103b336297cf426137b2efce50",
+        "mode": 420,
+        "sha256": "8038d08695f5014beff9005a838f512f50f76214fc894e291f7b07d8deb7f043",
+        "size": 2024
+      },
+      "games/mvc2/licenses/MiSTer_MVC2/source/main-vrr.patch": {
+        "hash": "dd178191d6f288f4412eabbbbe2a2bfd",
+        "mode": 420,
+        "sha256": "9fb17d8ef4bd48618d1ae5dd95a81961f7ae8416950ca78a31fc695c0f7aca64",
+        "size": 427
+      },
+      "games/mvc2/licenses/MiSTer_MVC2/source/mvc2_joy_shm.h": {
+        "hash": "4f3a615e19e0c485d0bac90f8fd82aee",
+        "mode": 420,
+        "sha256": "0e3e52356f62465f557a3f76841fcbdeade80d3ebd9175718d77d13ce552a89b",
+        "size": 3996
+      },
+      "games/mvc2/licenses/MiSTer_MVC2/source/mvc2_wrapper.cpp": {
+        "hash": "73db8059f2b368b399025797a90f025a",
+        "mode": 420,
+        "sha256": "e6240be00447baa082b68ed2403dab3aba66f4dafa284fbefee6eff856f4ccc4",
+        "size": 42526
+      },
+      "games/mvc2/licenses/Monocypher.txt": {
+        "hash": "6a251155d943c8531e01a139f3fc531a",
+        "mode": 420,
+        "sha256": "a5781770269d2516e52ba4863f790c10a16da4089a1e81823aee19ff1e9026b0",
+        "size": 9256
+      },
+      "games/mvc2/licenses/NOTICE.md": {
+        "hash": "146e239af09fb26dd8c638fbb9c75d4c",
+        "mode": 420,
+        "sha256": "64b13f91f71e72dad246f0e000da7598fb2f4c0157dd45ed3cf9310b01512539",
+        "size": 2187
+      },
+      "games/mvc2/licenses/zpp_bits.txt": {
+        "hash": "63cb45c3a8bcd0ff406a077511effedb",
+        "mode": 420,
+        "sha256": "ca15dafb1b081edcb21cadd3ad0a39d88d9ef6d8a960e4a7742546449bd86d4f",
+        "size": 1063
+      },
+      "games/mvc2/mvc2-pinedra": {
+        "hash": "12112423837227f64b57ced2907a5acb",
+        "mode": 420,
+        "sha256": "c89ef4256c7feb79e2062d986f342992529910cfe40652349dfbf9e0239f3d6f",
+        "size": 2126
+      }
+    },
+    "kind": "game-release",
+    "release": {
+      "draft": false,
+      "html_url": "https://github.com/gibletto/mvc2-naomi-dc/releases/tag/0.9.7",
+      "id": 480821148,
+      "prerelease": false,
+      "published_at": "2026-12-13T21:25:04Z",
+      "tag_name": "0.9.7"
+    },
+    "repository": "gibletto/mvc2-naomi-dc",
+    "source_revision": "6458ae11cc470a376ca8e95e2a8621e40af1631b",
+    "tested_pinedra_release": 20261123
+  },
+  "naomi-cvs2": {
+    "archive_md5": "fc5b7ab2988882e3af058725a7892aa3",
+    "archive_sha256": "8e97517bddd5211759d4c25ac4aeaede3777906660063f57d3cbb54acd8d7ef8",
+    "asset": {
+      "browser_download_url": "https://github.com/gibletto/cvs2-naomi-dc/releases/download/0.9.6/cvs2-mister-0.9.6.tar.gz",
+      "digest": "sha256:8e97517bddd5211759d4c25ac4aeaede3777906660063f57d3cbb54acd8d7ef8",
+      "id": 876576907,
+      "name": "cvs2-mister-0.9.6.tar.gz",
+      "size": 3689545
+    },
+    "checksum_asset": {
+      "browser_download_url": "https://github.com/gibletto/cvs2-naomi-dc/releases/download/0.9.6/cvs2-mister-0.9.6.sha256",
+      "digest": "sha256:c8a02639cec723427c93482504aea457530c9a5cc35d1d0b21217008ac5a5751",
+      "id": 876576866,
+      "name": "cvs2-mister-0.9.6.sha256",
+      "size": 171
+    },
+    "checksum_text": "8e97517bddd5211759d4c25ac4aeaede3777906660063f57d3cbb54acd8d7ef8  cvs2-mister-0.9.6.tar.gz\n856dd85b2038b499fa511ccf3cf4fb92959555423d2528d24500a7075386053c  cvs2_setup.sh\n",
+    "entries": {
+      "MiSTer_CVS2": {
+        "hash": "b9ed88cab553ad32be5d23dd7beaf310",
+        "mode": 493,
+        "sha256": "1e4ab49cb388eea18a2124555535dd413e6c942e7950744b5d4c830a91cc5025",
+        "size": 1026676
+      },
+      "Scripts/cvs2_setup.sh": {
+        "hash": "97f84c0485893193367783e8c0ca1d78",
+        "mode": 420,
+        "sha256": "856dd85b2038b499fa511ccf3cf4fb92959555423d2528d24500a7075386053c",
+        "size": 10361
+      },
+      "Scripts/cvs2_update.sh": {
+        "hash": "bb724c18e0532f686da261a421b2bcaa",
+        "mode": 420,
+        "sha256": "5335cd1346a4b5d71ef8f824e5ae55b558a8096eaa1f496dd1ee072025bae9fc",
+        "size": 230
+      },
+      "_Other/CVS2 Arcade (Pinedra).mgl": {
+        "hash": "a15b8e11640d8e09a96f856a548ed4ac",
+        "mode": 420,
+        "sha256": "d38ab69a02bf4dd36e73e60c9035ce203cdc0c3b0a9b65e6b0171969d7a9cb08",
+        "size": 196
+      },
+      "_Other/CVS2 Arcade USA (Pinedra).mgl": {
+        "hash": "99e1a714dcc09bc74c7752b112c9f804",
+        "mode": 420,
+        "sha256": "b42caee16775b0dc6e8f6ae18c185f2fb2a02ffdff8791e07c26ce37c3094731",
+        "size": 201
+      },
+      "_Other/CVS2 Dreamcast (Pinedra).mgl": {
+        "hash": "6758267cf3fecca3978a68d758eea434",
+        "mode": 420,
+        "sha256": "a853ba2a9d9343a0c917ffd32a1e581f92ba83ac580cbae36b2553fb8175d659",
+        "size": 192
+      },
+      "games/cvs2/MANIFEST": {
+        "hash": "1451b332f52494508214b47631c614cd",
+        "mode": 420,
+        "sha256": "58b427019312ea05889875d62fa7118f2868777799ad654ab57f3bd49c209160",
+        "size": 2470
+      },
+      "games/cvs2/README.md": {
+        "hash": "d2e9805883ffc0adf1082d86096101d6",
+        "mode": 420,
+        "sha256": "07189f8316bd9c3e0a45beeca11d214a827c28f6e28fb6250e5ae51bd3788898",
+        "size": 12551
+      },
+      "games/cvs2/VERSION": {
+        "hash": "a9df759f3f778aad5ae24a1f4a544d60",
+        "mode": 420,
+        "sha256": "fd51233354c9a61adaf49572b45f44f7e9cc76fc2465ea25beca00ef95856ee1",
+        "size": 6
+      },
+      "games/cvs2/bin/cvs2-pinedra": {
+        "hash": "5fbfd23dff9d1411d0da7e49c45f1c15",
+        "mode": 493,
+        "sha256": "09e5573a1ef1fd60233fc461b332980b2693d085303378b728a8fe9e88f8ee19",
+        "size": 5807336
+      },
+      "games/cvs2/cvs2-pinedra": {
+        "hash": "58bc822205787ebae4bdc72c7161856c",
+        "mode": 420,
+        "sha256": "9bfb6b7a0e07b9182ffedcdfb2e13b5b8efaa05fdadf0ec416403a86be48460d",
+        "size": 2239
+      },
+      "games/cvs2/licenses/GekkoNet.txt": {
+        "hash": "d6a643538367aa1aa6dcf7e865bdcbf3",
+        "mode": 420,
+        "sha256": "fe84fc5014cff7e7ab63ad67787bf05710081dee1209c68c8e4136353a7105b1",
+        "size": 1305
+      },
+      "games/cvs2/licenses/LICENSE.txt": {
+        "hash": "eb1e647870add0502f8f010b19de32af",
+        "mode": 420,
+        "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+        "size": 34523
+      },
+      "games/cvs2/licenses/MiSTer_CVS2/LICENSE": {
+        "hash": "d7534cf610c5c30e98b7e74bc38ca3f2",
+        "mode": 420,
+        "sha256": "a8cad5b26533c599c22611746e28f9ddb8e73b64539792c50d71ab5a78544e20",
+        "size": 34595
+      },
+      "games/cvs2/licenses/MiSTer_CVS2/NOTICE.md": {
+        "hash": "c9d4efb28fd83bf8fccacd8478578127",
+        "mode": 420,
+        "sha256": "b413a226eb7961f727ac0f4509c85697a4ceab65480f257d8c377c564d914200",
+        "size": 981
+      },
+      "games/cvs2/licenses/MiSTer_CVS2/source/Makefile.cvs2": {
+        "hash": "f316053748bbfce9805d22cba1308fd6",
+        "mode": 420,
+        "sha256": "32067c68b08c0aa58fc8a490ad662e2656dc351112e86d38df6b7aa2a73f91e0",
+        "size": 3213
+      },
+      "games/cvs2/licenses/MiSTer_CVS2/source/build-hps.sh": {
+        "hash": "2e100b129ad7497bb6920db76e9f0d41",
+        "mode": 420,
+        "sha256": "4badfae099007d5c50e1ce5e7b1991fcab8e9c282cf817b1d4f90b23b3cac278",
+        "size": 1617
+      },
+      "games/cvs2/licenses/MiSTer_CVS2/source/cvs2_joy_shm.h": {
+        "hash": "62371f25b6f3cc1008afb4ca549b62be",
+        "mode": 420,
+        "sha256": "9ec0336e6df79b8097231aa9f5d729a4dcf2359eaffbffb2d6d23bd46f8a26d9",
+        "size": 4158
+      },
+      "games/cvs2/licenses/MiSTer_CVS2/source/cvs2_wrapper.cpp": {
+        "hash": "71dabcb8ca51a0e95f4cff4be55dd467",
+        "mode": 420,
+        "sha256": "6c289ee92dc60ccc59757174e4cb71d31b332c39d3d3d025fa4e1ffc932eddb9",
+        "size": 44115
+      },
+      "games/cvs2/licenses/MiSTer_CVS2/source/main-mister.patch": {
+        "hash": "662e05f7e3c19299ecb3af5d61648be4",
+        "mode": 420,
+        "sha256": "b8283ec8415b342ed4ab80158770006a243cc7e16f4489e232e6e99c93ca4a3c",
+        "size": 19328
+      },
+      "games/cvs2/licenses/MiSTer_CVS2/source/main-spd-quirk.patch": {
+        "hash": "7eecf4103b336297cf426137b2efce50",
+        "mode": 420,
+        "sha256": "8038d08695f5014beff9005a838f512f50f76214fc894e291f7b07d8deb7f043",
+        "size": 2024
+      },
+      "games/cvs2/licenses/MiSTer_CVS2/source/main-vrr.patch": {
+        "hash": "dd178191d6f288f4412eabbbbe2a2bfd",
+        "mode": 420,
+        "sha256": "9fb17d8ef4bd48618d1ae5dd95a81961f7ae8416950ca78a31fc695c0f7aca64",
+        "size": 427
+      },
+      "games/cvs2/licenses/Monocypher.txt": {
+        "hash": "6a251155d943c8531e01a139f3fc531a",
+        "mode": 420,
+        "sha256": "a5781770269d2516e52ba4863f790c10a16da4089a1e81823aee19ff1e9026b0",
+        "size": 9256
+      },
+      "games/cvs2/licenses/NOTICE.md": {
+        "hash": "29ffdd596230a4aa2112ebedac79c02a",
+        "mode": 420,
+        "sha256": "9e68b9d8c151fd336927652115ab0e90f8ed2f7db864d733e2def765d5c62bbf",
+        "size": 2773
+      },
+      "games/cvs2/licenses/zpp_bits.txt": {
+        "hash": "63cb45c3a8bcd0ff406a077511effedb",
+        "mode": 420,
+        "sha256": "ca15dafb1b081edcb21cadd3ad0a39d88d9ef6d8a960e4a7742546449bd86d4f",
+        "size": 1063
+      }
+    },
+    "kind": "game-release",
+    "release": {
+      "draft": false,
+      "html_url": "https://github.com/gibletto/cvs2-naomi-dc/releases/tag/0.9.6",
+      "id": 480847513,
+      "prerelease": false,
+      "published_at": "2026-12-13T21:55:23Z",
+      "tag_name": "0.9.6"
+    },
+    "repository": "gibletto/cvs2-naomi-dc",
+    "source_revision": "599c2fac5a312c7e990c7f1e68bb705d3dad2fbd",
+    "tested_pinedra_release": 20261123
+  }
+}
