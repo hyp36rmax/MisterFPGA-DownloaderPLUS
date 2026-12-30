@@ -122,7 +122,9 @@ _Arcade/
 │   ├── _NAMCO SYSTEM 11/
 │   ├── _NAMCO SYSTEM 21/
 │   ├── _NAMCO SYSTEM 22/
+│   ├── _NAMCO SYSTEM 23/
 │   ├── _NAMCO SUPER SYSTEM 22/
+│   ├── _NAMCO SUPER SYSTEM 23/
 │   ├── _PGM (EZIO)/
 │   ├── _PGM2 (EZIO)/
 │   ├── _SEGA MODEL 1/
@@ -166,7 +168,7 @@ The systems below download from their maintained sources. Reserve includes guida
 | JALECO | MEGA SYSTEM 1 |
 | KONAMI | GQ, GV, PRE-GX, TMNT2 BASED, XEXEX BASED |
 | METRO | ZN |
-| NAMCO | SYSTEM 11, SYSTEM 12, SYSTEM 21, SYSTEM 22, SYSTEM 246, SUPER SYSTEM 22 |
+| NAMCO | SYSTEM 11, SYSTEM 12, SYSTEM 21, SYSTEM 22, SYSTEM 23, SYSTEM 246, SUPER SYSTEM 22, SUPER SYSTEM 23 |
 | NICHIBUTSU | TERRA CRESTA, TERRA FORCE |
 | NMK | NMK16 |
 | PGM | PGM (EZIO), PGM2 (EZIO) |
@@ -462,11 +464,17 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 [hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system22]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-system22/namco-system22.json.zip
 
+[hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system23]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-system23/namco-system23.json.zip
+
 [hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system246]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-system246/namco-system246.json.zip
 
 [hyp36rmax/MisterFPGA-DownloaderPLUS/namco-super-system22]
 db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-super-system22/namco-super-system22.json.zip
+
+[hyp36rmax/MisterFPGA-DownloaderPLUS/namco-super-system23]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-super-system23/namco-super-system23.json.zip
 ```
 
 ### NICHIBUTSU

@@ -205,6 +205,8 @@ These are public beta releases. For G-NET, follow the [installation guide](https
 | NAMCO SYSTEM 21 | [XelaNotPu](https://www.patreon.com/XelaNotPu/posts/namco-system-21-172718008) | XNSYSTEM21, XNWINRUN |
 | NAMCO SYSTEM 22 | [XelaNotPu](https://www.patreon.com/XelaNotPu/posts/namco-system-22-172947974) | XNSYSTEM22 |
 | NAMCO SUPER SYSTEM 22 | [XelaNotPu](https://www.patreon.com/XelaNotPu/posts/namco-system-22-172947974) | XNSUPER22 |
+| NAMCO SYSTEM 23 | [XelaNotPu](https://www.patreon.com/XelaNotPu/posts/namco-system-23-174674424) | XNSYSTEM23 |
+| NAMCO SUPER SYSTEM 23 | [XelaNotPu](https://www.patreon.com/XelaNotPu/posts/namco-system-23-174674424) | XNSUPER23S, XNSUPER23 |
 
 NAMCO SYSTEM 12, SYSTEM 21, SYSTEM 22 and SUPER SYSTEM 22 now use their individual Managed modules or Complete. Their former guidance records retire through the normal Reserve/Complete ownership stores. See the [Namco source and licensing review](xelanotpu-namco-inspection.md).
 
@@ -277,6 +279,20 @@ db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/m
 ```
 
 The [source review](xelanotpu-namco-inspection.md) records exact counts, classifiers, core references and licensing evidence. System 11 keeps its original source and core ownership. The three ZN-family migrations are described below.
+
+## NAMCO SYSTEM 23 and SUPER SYSTEM 23
+
+Both are experimental XelaNotPu database selections, included in Complete. System 23 has 4 primary MRAs and 32 alternatives; Super System 23 has 3 primaries and 24 alternatives across its original Super/Evolution 2 implementations. The three required cores stay under `_Arcade/cores/`. Original regional and video-mode alternatives, source URLs and filenames are retained.
+
+```ini
+[hyp36rmax/MisterFPGA-DownloaderPLUS/namco-system23]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-system23/namco-system23.json.zip
+
+[hyp36rmax/MisterFPGA-DownloaderPLUS/namco-super-system23]
+db_url = https://raw.githubusercontent.com/hyp36rmax/MisterFPGA-DownloaderPLUS/main/dist/namco-super-system23/namco-super-system23.json.zip
+```
+
+See the [source and inventory review](namco-system23-integration.md). Game data remains user-supplied. Light-gun, pedal, analog-control and display testing remain outstanding. Existing Namco, G-NET, STG, FGC and native System 246 presentations are unchanged.
 
 ## Sega Model 1
 

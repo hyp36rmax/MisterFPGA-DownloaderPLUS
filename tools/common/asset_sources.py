@@ -24,6 +24,8 @@ def validate_config(config):
     require(set(config) == {"name", "display_name", "source_mode", "classification", "source_policy", "authority", "derived_db_id", "policy_version", "target_folder", "include_required_cores", "collection_scope", "asset_directory", "core_reference", "expected_primary_mras", "expected_alternatives", "include_in_arcade_systems_complete", "provenance"}, "Unknown asset configuration fields")
     require(config.get("name") in APPROVED, "Unapproved asset system")
     state, policy, label, core, authority = APPROVED[config["name"]]
+    asset_directories = {"arcade-systems/" + config["name"]}
+    if config["name"] == "cave-cv1000":asset_directories.add("arcade-systems/cave-cv1000/mra")
     require((config.get("classification"), config.get("source_policy"), config.get("display_name"),
              config.get("core_reference"), config.get("authority")) == (state, policy, label, core, authority),
             "Asset source/classification approval differs")
@@ -32,7 +34,7 @@ def validate_config(config):
             and config.get("include_in_arcade_systems_complete") is True
             and config.get("target_folder") == "_Arcade Systems/_" + label
             and config.get("derived_db_id") == "hyp36rmax/MisterFPGA-DownloaderPLUS/" + config["name"]
-            and config.get("asset_directory") == "arcade-systems/" + config["name"], "Invalid asset module boundary")
+            and config.get("asset_directory") in asset_directories, "Invalid asset module boundary")
     manifest = config.get("provenance", {})
     require(manifest.get("version") == 2 and manifest.get("classification") == state
             and manifest.get("source_policy") == policy and manifest.get("repository") == "https://github.com/" + authority

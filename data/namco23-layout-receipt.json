@@ -1,0 +1,47 @@
+{
+  "status": "approved",
+  "baseline_commit": "62049b63673c0b33a49120aba5ac0aaaf19e3a77",
+  "scope": "Two requested Namco 23 modules and canonical CV1000 private MRA consolidation",
+  "baseline_sha256": {
+    "README.md": "cbac9646e82bdeb223e456b190e7000355d7cbcac1f0cffa1c33e4fd68846887",
+    "data/asset-module-review.json": "c55bdca3d0e8d960e1e583a4107d47423b151aa26ac53adf3fc26a07c1a202b5",
+    "dist/arcade-systems-complete/arcade-systems-complete.json.zip": "79713a1501cb810595390131551d4036d6d1bf6eacd5f7d7831bf84a2b840442",
+    "dist/arcade-systems-complete/manifest.json": "2b3da4cc62bc4fe6a51e1267ab43d0231e9c55f178cfc51b8c185768b130ea2f",
+    "dist/cave-cv1000/manifest.json": "806e267394ab4ebd1ff6ffe72ffcc7af7cc9fa074c83f1f60134efc04ff94c87",
+    "dist/kaneko-super-nova-system/manifest.json": "45e8bcae95e17bf2dfc807a2728d9621f3f8ff229e3d1abb3131137d2099d958",
+    "docs/arcade-systems.md": "28605fa440bd417c914798594503054a5fbcfe4b1cf8a90cdcdfab5cd7eca12c",
+    "docs/available-modules.md": "94be3f8a8a9bb821f9ccd014aa16a682c97b2935a00a3d5602a8b4dd0925bf65",
+    "docs/cv1000-skns-assets.md": "21df3e6ca32b3539bdc49b961affb98d3b3bf79e26c7da48be06c48a24c513af",
+    "modules/arcade-systems-complete/README.md": "aabfe289fd258042f51a3165b84a60b30534aca5e067ef0b4c077f704c9f7561",
+    "modules/arcade-systems.json": "9771f49e325d8b80367087327f0b17aed79b86f9463561dfa331158ab9950a26",
+    "modules/cave-cv1000/module.json": "9ebca97d186ba08c386a62197bd53338b77c4cd1daa64bddfa0dc7ca960aeeb0"
+  },
+  "baseline_git_blobs": {
+    "README.md": "bfe4af8752690c95c2e7a0d5c6b0d6eb8df96023",
+    "data/asset-module-review.json": "af27e67e2318daefcc96dfd0663903959fe29b79",
+    "dist/arcade-systems-complete/arcade-systems-complete.json.zip": "53dfa9a59f848bf0484d89fdd18062af268eafcd",
+    "dist/arcade-systems-complete/manifest.json": "243deec22c71ceef7919b1a1e6cf7728af9c4c3b",
+    "dist/cave-cv1000/manifest.json": "78c12696cea2b90a45786e8b191ab2425e7774df",
+    "dist/kaneko-super-nova-system/manifest.json": "573514c617f9c6e8674b36d4bf15d17773a11786",
+    "docs/arcade-systems.md": "f1be8d79eea03d8ceffdc3a24af1851ab17418ee",
+    "docs/available-modules.md": "c4a4dcadadcec9c7314f1fe1c5b028c76d76e802",
+    "docs/cv1000-skns-assets.md": "fdc9bcde2ff95e1182bf8b6530930e0192d406ad",
+    "modules/arcade-systems-complete/README.md": "b5cfe9bc4e26abde9183309d710efb7459a2ece1",
+    "modules/arcade-systems.json": "5202df710e7649f9f3d82f0c6b869a97799fa068",
+    "modules/cave-cv1000/module.json": "e4ce33bb3c096f4ce2dd9f8df4a558a9f50f37d4"
+  },
+  "approved_artifacts": {
+    "README.md": "f21df4cf4f15c0862e2efc6878e51e864ce569ae0e051570a708d51eaf0bac82",
+    "data/asset-module-review.json": "1cd9fa5ddd5af6947a49cd9c2732b45f46ca2039afdbdabdcce8b2a1b797ab38",
+    "dist/arcade-systems-complete/arcade-systems-complete.json.zip": "bc9c7ef0ff52a36b987f76418e338c82cc52b886f9a7c04a888ad344c287fd1e",
+    "dist/arcade-systems-complete/manifest.json": "b4168c804dcd0cf379c522ad1285bfd007baceb99e92864266f93f3779dadd76",
+    "dist/cave-cv1000/manifest.json": "725d483917cbec1570ba184686259cdd066d8f21de2cdde133b5ab91f0b91732",
+    "dist/kaneko-super-nova-system/manifest.json": "cb9c46bfacf4d74e21a385731ecdccc056af0f266b1f27d0aa143b31f8e8c876",
+    "docs/arcade-systems.md": "b9bf8c0da60a2a8ec469d5fabdfac9400426726b905f22a9a82face77a6d7cc2",
+    "docs/available-modules.md": "8efc51a51d64ac3a904ee1520decf5abbd5a403f023b78f5b1b9cf9b4dba7f49",
+    "docs/cv1000-skns-assets.md": "c9c97f95ec5ff53d9afad00e3f08bd4b73a385a4fa1ab892bcd346bb21b5671f",
+    "modules/arcade-systems-complete/README.md": "2ac21acaa511fe584ebd2b7dffa23c59398f8f1672a6bd290fbbf08d9e9e96db",
+    "modules/arcade-systems.json": "fd3a85412550da4e0fc8ec9f9e6da6cd49eff939a2e2e43d4eb1f94cf84a1943",
+    "modules/cave-cv1000/module.json": "74c23308522e001465c34058feeaac13f789950ff97c9b8b95911eb43b7e7bf7"
+  }
+}

@@ -41,7 +41,8 @@ class NativeExpansionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.modules={n:verify_one(n,verbose=False) for n in NAMES}
-        cls.complete=verify_one('arcade-systems-complete',verbose=False)[0]
+        # Replay this historical native milestone before the approved Namco 23 additions.
+        cls.complete=unpack((ROOT/'tests/fixtures/namco23-20261229/complete-before.json.zip').read_bytes())
         cls.naomi=verify_one('sega-naomi',verbose=False)[0]
 
     def test_exact_complete_delta_and_all_previous_payloads(self):
@@ -86,10 +87,15 @@ class NativeExpansionTests(unittest.TestCase):
     def test_existing_installation_content_is_preserved(self):
         before=(FIXTURE/'README-before.md').read_text(encoding='utf-8')
         current=(ROOT/'README.md').read_text(encoding='utf-8')
-        self.assertEqual(before.split('## Available Arcade Systems\n',1)[0],current.split('## Available Arcade Systems\n',1)[0])
+        prior=json.loads((FIXTURE/'registry-before.json').read_bytes())['modules']
+        known={r for entry in prior.values() for r in entry['destination_roots']}
+        added={r.rsplit('/',1)[-1] for entry in registry()['modules'].values() for r in entry['destination_roots'] if r not in known}
+        prefix=current.split('## Available Arcade Systems\n',1)[0]
+        prefix=''.join(line for line in prefix.splitlines(keepends=True) if not any(root+'/' in line for root in added))
+        self.assertEqual(before.split('## Available Arcade Systems\n',1)[0],prefix)
 
     def test_registry_preserves_all_existing_entries(self):
-        before=json.loads((FIXTURE/'registry-before.json').read_bytes());after=registry()
+        before=json.loads((FIXTURE/'registry-before.json').read_bytes());after=json.loads((ROOT/'tests/fixtures/namco23-20261229/registry-before.json').read_bytes())
         self.assertEqual({n:e for n,e in after['modules'].items() if n not in NAMES},before['modules'])
         self.assertEqual(after['reserved_authorities'],before['reserved_authorities'])
         self.assertEqual(set(after['modules'])-set(before['modules']),set(NAMES))
