@@ -60,6 +60,10 @@ class ManagedCoreDependencyTests(unittest.TestCase):
                 if entry['path'].endswith('.mra'):
                     raw=entry['payload']
                     cls.references[entry['md5']]={'reference':mra_reference(raw,entry['path']),'size':len(raw)}
+        namco=json.loads((ROOT/'tests/fixtures/namco23-20261229/payload-review.json').read_bytes())
+        for path,proof in namco.items():
+            if is_mra(path):
+                cls.references[proof['hash']]={'reference':proof['rbf'],'size':proof['size']}
         cls.complete = unpack((ROOT/'dist/arcade-systems-complete/arcade-systems-complete.json.zip').read_bytes())
         cls.official = unpack((ROOT/'tests/fixtures/xelanotpu-zn-2026-11-24/db.json.zip').read_bytes())
 

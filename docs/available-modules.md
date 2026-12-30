@@ -116,9 +116,9 @@ Current published records, including selective archive members. These are file i
 
 | Complete record | Count |
 |---|---:|
-| Primary MRAs | 735 |
-| Alternative MRAs | 1431 |
-| RBF records | 193 |
+| Primary MRAs | 742 |
+| Alternative MRAs | 1487 |
+| RBF records | 196 |
 | Unique file destinations | [Complete manifest](../dist/arcade-systems-complete/manifest.json) |
 
 ## Source and core records
@@ -134,7 +134,7 @@ STG collections require separate core installations. Native NAOMI and System 246
 | `arcade-stg-complete` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-tate` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-yoko` | `Multiple approved sources` | Collection | 0 |
-| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 193 |
+| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 196 |
 | `arcade-systems-reserve` | `DownloaderPLUS` | Reserve | 0 |
 | `atari-system1` | `distribution_mister` | Managed | 1 |
 | `atari-system2` | `distribution_mister` | Managed | 1 |

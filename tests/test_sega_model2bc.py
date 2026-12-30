@@ -120,7 +120,9 @@ class Model2BCIntegrationTests(unittest.TestCase):
         pgm2=ROOT/'tests/fixtures/pgm2-ezio-2026-12-06'
         conventional.pop('pgm2-ezio-arcade-systems')
         conventional['arcade-systems-reserve']=unpack((pgm2/'previous-arcade-systems-reserve.json.zip').read_bytes())
-        legacy,_=merge_complete(load_module('arcade-systems-complete')[0],conventional,json.loads((pgm2/'previous-registry.json').read_bytes())['modules'])
+        historical_registry=json.loads((pgm2/'previous-registry.json').read_bytes())['modules']
+        conventional={n:d for n,d in conventional.items() if n in historical_registry}
+        legacy,_=merge_complete(load_module('arcade-systems-complete')[0],conventional,historical_registry)
         before=expanded_inventory(self.before);after=expanded_inventory(legacy)
         new={p:r for name in EXPECTED for p,r in verify_one(name,verbose=False)[0]['files'].items()}
         self.assertEqual(set(after['files'])-set(before['files']),set(new))
