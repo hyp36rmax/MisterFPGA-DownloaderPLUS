@@ -60,6 +60,10 @@ class ManagedCoreDependencyTests(unittest.TestCase):
                 if entry['path'].endswith('.mra'):
                     raw=entry['payload']
                     cls.references[entry['md5']]={'reference':mra_reference(raw,entry['path']),'size':len(raw)}
+        namco=json.loads((ROOT/'tests/fixtures/namco23-20261229/payload-review.json').read_bytes())
+        for path,proof in namco.items():
+            if is_mra(path):
+                cls.references[proof['hash']]={'reference':proof['rbf'],'size':proof['size']}
         cls.complete = unpack((ROOT/'dist/arcade-systems-complete/arcade-systems-complete.json.zip').read_bytes())
         cls.official = unpack((ROOT/'tests/fixtures/xelanotpu-zn-2026-11-24/db.json.zip').read_bytes())
 
@@ -88,12 +92,12 @@ class ManagedCoreDependencyTests(unittest.TestCase):
         self.assertEqual(len(self.databases),76)
         for name, database in self.databases.items():
             with self.subTest(module=name): self.check_dependencies(database)
-        self.assertEqual(len(self.check_dependencies(self.complete)),193)
+        self.assertEqual(len(self.check_dependencies(self.complete)),196)
         inventory=expanded_inventory(self.complete)
-        self.assertEqual(sum(is_mra(p) and not any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),735)
-        self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1431)
+        self.assertEqual(sum(is_mra(p) and not any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),742)
+        self.assertEqual(sum(is_mra(p) and any(s in p.split('/') for s in ('_alternative','_alternatives')) for p in inventory['files']),1487)
         native={p for n in registry()['modules'] if load_module(n)[0].get('source_mode')=='native-runtime' for p in expanded_inventory(verify_one(n,verbose=False)[0])['files']}
-        self.assertEqual(len(set(inventory['files'])-native),2366)
+        self.assertEqual(len(set(inventory['files'])-native),2432)
         self.assertTrue(native<=set(inventory['files']))
 
     def test_multiple_individuals_complete_and_official_subscription_can_share(self):

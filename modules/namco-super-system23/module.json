@@ -1,0 +1,68 @@
+{
+  "collection_scope": "excluded",
+  "core_ownership": "included",
+  "derived_db_id": "hyp36rmax/MisterFPGA-DownloaderPLUS/namco-super-system23",
+  "display_name": "NAMCO SUPER SYSTEM 23",
+  "exclusive_group_tags": [
+    "arcadearcadexngorgon",
+    "arcadearcadexngorgon20261026",
+    "arcadearcadexnsuper22",
+    "arcadearcadexnsuper2220261021",
+    "arcadearcadexnsuper23",
+    "arcadearcadexnsuper2320261107",
+    "arcadearcadexnsuper23s",
+    "arcadearcadexnsuper23s20261107",
+    "arcadearcadexnsystem11",
+    "arcadearcadexnsystem12",
+    "arcadearcadexnsystem21",
+    "arcadearcadexnsystem2120261017",
+    "arcadearcadexnsystem22",
+    "arcadearcadexnsystem2220261021",
+    "arcadearcadexnsystem23",
+    "arcadearcadexnsystem2320261107",
+    "arcadearcadexnsystemfl",
+    "arcadearcadexnsystemfl20260924",
+    "arcadearcadexnwinrun",
+    "arcadearcadexnwinrun20261017",
+    "arcadearcadexnzn1taitofx1b",
+    "arcadearcadezn1capcom",
+    "arcadearcadezn2capcom",
+    "arcadexnbrkthru",
+    "arcadexnsystem11",
+    "arcadexnsystem12",
+    "arcadexnzn1",
+    "arcadexnzn1taitofx1b",
+    "arcadezn1capcom",
+    "arcadezn2capcom"
+  ],
+  "name": "namco-super-system23",
+  "policy_version": 2,
+  "require_all_group_tags": false,
+  "selection_tags": [
+    "arcadearcadexnsuper23",
+    "arcadearcadexnsuper2320261107",
+    "arcadearcadexnsuper23s",
+    "arcadearcadexnsuper23s20261107"
+  ],
+  "source_mode": "database",
+  "source_navigation_root": "_Arcade/_XelaNotPu",
+  "target_folder": "_Arcade Systems/_NAMCO SUPER SYSTEM 23",
+  "upstream_db_id": "XelaNotPu/XelaNotPu_MiSTer_DB",
+  "upstream_url": "https://raw.githubusercontent.com/XelaNotPu/XelaNotPu_MiSTer_DB/db/db.json.zip",
+  "required_core_records": {
+    "_Arcade/cores/Arcade-XNSUPER23_20261107.rbf": {
+      "hash": "9e7dbd546540ba75984ac1a1431fcaa0",
+      "size": 4674996,
+      "mra_reference": "Arcade-XNSUPER23_20261107"
+    },
+    "_Arcade/cores/Arcade-XNSUPER23S_20261107.rbf": {
+      "hash": "d89236be09a0ff048d26c0e5ec08f12a",
+      "size": 4594572,
+      "mra_reference": "Arcade-XNSUPER23S_20261107"
+    }
+  },
+  "expected_mra_counts": {
+    "primary": 3,
+    "alternatives": 24
+  }
+}

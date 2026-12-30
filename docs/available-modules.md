@@ -52,10 +52,12 @@ Every available DownloaderPLUS module, including its source, destination, and da
 | MIDWAY Y-UNIT | Coin-Op Reserve guidance | `_Arcade/_Arcade Systems/_MIDWAY Y-UNIT/` | `coinop-midway-y-unit.json.zip` |
 | MIDWAY Z-UNIT | Coin-Op Reserve guidance | `_Arcade/_Arcade Systems/_MIDWAY Z-UNIT/` | `coinop-midway-z-unit.json.zip` |
 | NAMCO SUPER SYSTEM 22 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_NAMCO SUPER SYSTEM 22/` | `namco-super-system22.json.zip` |
+| NAMCO SUPER SYSTEM 23 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_NAMCO SUPER SYSTEM 23/` | `namco-super-system23.json.zip` |
 | NAMCO SYSTEM 11 | Repository distribution | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 11/` | `namco-system11.json.zip` |
 | NAMCO SYSTEM 12 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 12/` | `namco-system12.json.zip` |
 | NAMCO SYSTEM 21 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 21/` | `namco-system21.json.zip` |
 | NAMCO SYSTEM 22 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 22/` | `namco-system22.json.zip` |
+| NAMCO SYSTEM 23 | XelaNotPu database selection | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 23/` | `namco-system23.json.zip` |
 | NAMCO SYSTEM 246 | Native ARM/Pinedra release | `_Arcade/_Arcade Systems/_NAMCO SYSTEM 246/` | `namco-system246.json.zip` |
 | NICHIBUTSU TERRA CRESTA | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA CRESTA/` | `coinop-nichibutsu-terra-cresta.json.zip` |
 | NICHIBUTSU TERRA FORCE | Coin-Op database selection | `_Arcade/_Arcade Systems/_NICHIBUTSU TERRA FORCE/` | `coinop-nichibutsu-terra-force.json.zip` |
@@ -114,9 +116,9 @@ Current published records, including selective archive members. These are file i
 
 | Complete record | Count |
 |---|---:|
-| Primary MRAs | 735 |
-| Alternative MRAs | 1431 |
-| RBF records | 193 |
+| Primary MRAs | 742 |
+| Alternative MRAs | 1487 |
+| RBF records | 196 |
 | Unique file destinations | [Complete manifest](../dist/arcade-systems-complete/manifest.json) |
 
 ## Source and core records
@@ -132,7 +134,7 @@ STG collections require separate core installations. Native NAOMI and System 246
 | `arcade-stg-complete` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-tate` | `Multiple approved sources` | Collection | 0 |
 | `arcade-stg-yoko` | `Multiple approved sources` | Collection | 0 |
-| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 193 |
+| `arcade-systems-complete` | `DownloaderPLUS` | Aggregate | 196 |
 | `arcade-systems-reserve` | `DownloaderPLUS` | Reserve | 0 |
 | `atari-system1` | `distribution_mister` | Managed | 1 |
 | `atari-system2` | `distribution_mister` | Managed | 1 |
@@ -180,10 +182,12 @@ STG collections require separate core installations. Native NAOMI and System 246
 | `konami-gv` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 3 |
 | `metro-zn` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `namco-super-system22` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `namco-super-system23` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 2 |
 | `namco-system11` | `XelaNotPu/SYSTEM11_MiSTer` | Managed | 1 |
 | `namco-system12` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `namco-system21` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 2 |
 | `namco-system22` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
+| `namco-system23` | `XelaNotPu/XelaNotPu_MiSTer_DB` | Managed | 1 |
 | `namco-system246` | `gibletto/capcom-fighting-jam-decomp` | Managed | 0 |
 | `naomi-cvs2` | `gibletto/cvs2-naomi-dc` | Managed | 0 |
 | `naomi-cvspro` | `gibletto/cvs-naomi-dc` | Managed | 0 |

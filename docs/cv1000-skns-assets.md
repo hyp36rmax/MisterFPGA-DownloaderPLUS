@@ -11,6 +11,8 @@ Both subscription identities are `hyp36rmax/MisterFPGA-DownloaderPLUS/<module>`.
 
 ## CV1000
 
+Approved CV1000 files are consolidated in the private Assets repository at `arcade-systems/cave-cv1000/mra/`, with 14 alternatives under `mra/_alternatives/` and the unchanged review manifest at `mra/source.json`. All 30 MRA payloads are byte-identical to the approved staging files. The original staging branch and approval history are retained. Private storage layout and the immutable review pin changed; public asset URLs, installed destinations and both generated asset databases did not.
+
 Core development is by [ika-musume / Raki](https://github.com/ika-musume/ikacore_CV1k). The reviewed revision is `7f80d03bfa9cb34461570962ce787d377a6ac5d3`. The original `ikacore_CV1k_20261024.rbf` is 4,064,604 bytes, SHA-256 `0347445111b6dead3b70b4ca52f07fc8df7eaea7fdbc6b41ad933576ec2ee48e`. Its download stays on the pinned upstream URL and its destination is `_Arcade/cores/ikacore_CV1k_20261024.rbf`. No CV1000 RBF is staged or mirrored in Assets.
 
 The supplied `CAVE_CV1000 HYP36R BUILD MRA 20260924.zip` contains 30 MRAs and no other payloads. Archive SHA-256: `74f796829c0ae9b6cb32c8d128e5ad4e799859d3998eed3052a3ddcc4557dde3`. All XML/core references, ROM CRC definitions, program mirroring, padding and loading layouts passed static inspection. Four files exactly match upstream MRA bytes despite different filenames. The other 26 are supplemental configurations. Main has no CV1000 inventory at the inspected database SHA-256 `4346286d885e19ad7b9fd00cacc4e5c54d7397ce5f423e64c551dd4a3c84e0b9`; current Main suppression count is zero.

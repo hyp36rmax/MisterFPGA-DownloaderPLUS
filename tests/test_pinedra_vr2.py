@@ -24,7 +24,8 @@ class PinedraVR2Tests(unittest.TestCase):
 
     def test_only_enrollment_and_approved_full_names_change(self):
         for name in NAMES:
-            before=unpack(previous('dist/'+name+'/'+name+'.json.zip'));after=verify_one(name,verbose=False)[0]
+            before=unpack(previous('dist/'+name+'/'+name+'.json.zip'))
+            after=unpack((ROOT/'tests/fixtures/namco23-20261229/complete-before.json.zip').read_bytes()) if name=='arcade-systems-complete' else verify_one(name,verbose=False)[0]
             expected=copy.deepcopy(before)
             if name=='arcade-fgc':rename_fgc_entries(expected)
             for old,new in RENAMES.items():

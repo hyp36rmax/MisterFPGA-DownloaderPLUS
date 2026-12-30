@@ -10,7 +10,7 @@
   "target_folder": "_Arcade Systems/_CAVE CV1000",
   "include_required_cores": true,
   "collection_scope": "excluded",
-  "asset_directory": "arcade-systems/cave-cv1000",
+  "asset_directory": "arcade-systems/cave-cv1000/mra",
   "core_reference": "ikacore_CV1k",
   "expected_primary_mras": 16,
   "expected_alternatives": 14,

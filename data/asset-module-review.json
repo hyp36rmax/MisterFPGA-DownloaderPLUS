@@ -2,7 +2,7 @@
   "version": 1,
   "state": "active",
   "assets_repository": "hyp36rmax/MisterFPGA-DownloaderPLUS-Assets",
-  "assets_revision": "6bea66c7060d11465c2f83bb35b5cda22ae3fa2f",
+  "assets_revision": "747a91525b5f5c931241ed2b74444f147b938016",
   "hardware_uat": "outstanding",
   "modules": [
     {
@@ -17,7 +17,7 @@
       "target_folder": "_Arcade Systems/_CAVE CV1000",
       "include_required_cores": true,
       "collection_scope": "excluded",
-      "asset_directory": "arcade-systems/cave-cv1000",
+      "asset_directory": "arcade-systems/cave-cv1000/mra",
       "core_reference": "ikacore_CV1k",
       "expected_primary_mras": 16,
       "expected_alternatives": 14,

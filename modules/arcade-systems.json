@@ -802,6 +802,24 @@
         "_Arcade/_Arcade Systems/_NAMCO SYSTEM 246"
       ],
       "include_required_cores": false
+    },
+    "namco-system23": {
+      "authority": "XelaNotPu/XelaNotPu_MiSTer_DB",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": true,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_NAMCO SYSTEM 23"
+      ],
+      "include_required_cores": true
+    },
+    "namco-super-system23": {
+      "authority": "XelaNotPu/XelaNotPu_MiSTer_DB",
+      "management_state": "managed",
+      "include_in_arcade_systems_complete": true,
+      "destination_roots": [
+        "_Arcade/_Arcade Systems/_NAMCO SUPER SYSTEM 23"
+      ],
+      "include_required_cores": true
     }
   },
   "reserved_authorities": {

@@ -1,0 +1,118 @@
+{
+  "namco-system23": {
+    "counts": {
+      "primary": 4,
+      "alternatives": 32
+    },
+    "selection_tags": [
+      "arcadearcadexnsystem23",
+      "arcadearcadexnsystem2320261107"
+    ],
+    "core_records": {
+      "_Arcade/cores/Arcade-XNSYSTEM23_20261107.rbf": {
+        "hash": "ab2535af40e3ff648c591b47837a8b54",
+        "size": 4605388,
+        "mra_reference": "Arcade-XNSYSTEM23_20261107"
+      }
+    },
+    "mra_paths": [
+      "_Arcade/_XelaNotPu/Downhill Bikers (US, DH3 Ver. A).mra",
+      "_Arcade/_XelaNotPu/Motocross Go! (US, MG2 Ver. A).mra",
+      "_Arcade/_XelaNotPu/Panic Park (World, PNP2 Ver. A).mra",
+      "_Arcade/_XelaNotPu/Time Crisis II (US, TSS3 Ver. B).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Downhill Bikers/Downhill Bikers (US, DH3 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Downhill Bikers/Downhill Bikers (US, DH3 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Downhill Bikers/Downhill Bikers (World, DH2 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Downhill Bikers/Downhill Bikers (World, DH2 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Downhill Bikers/Downhill Bikers (World, DH2 Ver. A).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Motocross Go!/Motocross Go! (Japan, MG1 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Motocross Go!/Motocross Go! (Japan, MG1 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Motocross Go!/Motocross Go! (Japan, MG1 Ver. A).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Motocross Go!/Motocross Go! (US, MG2 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Motocross Go!/Motocross Go! (US, MG2 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Motocross Go!/Motocross Go! (World, MG3 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Motocross Go!/Motocross Go! (World, MG3 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Motocross Go!/Motocross Go! (World, MG3 Ver. A).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Panic Park/Panic Park (Japan, PNP1 Ver. B) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Panic Park/Panic Park (Japan, PNP1 Ver. B) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Panic Park/Panic Park (Japan, PNP1 Ver. B).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Panic Park/Panic Park (World, PNP2 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Panic Park/Panic Park (World, PNP2 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (Japan, TSS1 Ver. B) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (Japan, TSS1 Ver. B) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (Japan, TSS1 Ver. B).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (US, TSS3 Ver. B) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (US, TSS3 Ver. B) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (US, TSS5 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (US, TSS5 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (US, TSS5 Ver. A).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (World, TSS2 Ver. B) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (World, TSS2 Ver. B) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (World, TSS2 Ver. B).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (World, TSS4 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (World, TSS4 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Time Crisis II/Time Crisis II (World, TSS4 Ver. A).mra"
+    ]
+  },
+  "namco-super-system23": {
+    "counts": {
+      "primary": 3,
+      "alternatives": 24
+    },
+    "selection_tags": [
+      "arcadearcadexnsuper23",
+      "arcadearcadexnsuper2320261107",
+      "arcadearcadexnsuper23s",
+      "arcadearcadexnsuper23s20261107"
+    ],
+    "core_records": {
+      "_Arcade/cores/Arcade-XNSUPER23_20261107.rbf": {
+        "hash": "9e7dbd546540ba75984ac1a1431fcaa0",
+        "size": 4674996,
+        "mra_reference": "Arcade-XNSUPER23_20261107"
+      },
+      "_Arcade/cores/Arcade-XNSUPER23S_20261107.rbf": {
+        "hash": "d89236be09a0ff048d26c0e5ec08f12a",
+        "size": 4594572,
+        "mra_reference": "Arcade-XNSUPER23S_20261107"
+      }
+    },
+    "mra_paths": [
+      "_Arcade/_XelaNotPu/500 GP (US, 5GP3 Ver. C).mra",
+      "_Arcade/_XelaNotPu/Angler King (Japan, AG1 Ver. A).mra",
+      "_Arcade/_XelaNotPu/Crisis Zone (World, CSZO4 Ver. B).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_500 GP/500 GP (US, 5GP3 Ver. C) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_500 GP/500 GP (US, 5GP3 Ver. C) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Angler King/Angler King (Japan, AG1 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Angler King/Angler King (Japan, AG1 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (US, CSZO3 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (US, CSZO3 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (US, CSZO3 Ver. A).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (US, CSZO3 Ver. B, set 1) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (US, CSZO3 Ver. B, set 1) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (US, CSZO3 Ver. B, set 1).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (US, CSZO3 Ver. B, set 2) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (US, CSZO3 Ver. B, set 2) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (US, CSZO3 Ver. B, set 2).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO2 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO2 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO2 Ver. A).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO2 Ver. B) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO2 Ver. B) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO2 Ver. B).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO4 Ver. A) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO4 Ver. A) (480i).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO4 Ver. A).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO4 Ver. B) (240p).mra",
+      "_Arcade/_XelaNotPu/_alternatives/_Crisis Zone/Crisis Zone (World, CSZO4 Ver. B) (480i).mra"
+    ]
+  },
+  "upstream": {
+    "url": "https://raw.githubusercontent.com/XelaNotPu/XelaNotPu_MiSTer_DB/db/db.json.zip",
+    "sha256": "e1cc6aa1774d2a1d1896c2b507375cad61ee6d7dd0b9d0e6d9a28f7d78aa7bf4",
+    "db_id": "XelaNotPu/XelaNotPu_MiSTer_DB",
+    "timestamp": 1795146729,
+    "base_files_url": "https://raw.githubusercontent.com/XelaNotPu/XelaNotPu_MiSTer_DB/37c0b0582fd92127fd08e20cd6e7d6c14450d822/",
+    "default_options": null
+  }
+}
