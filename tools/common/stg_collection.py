@@ -13,7 +13,8 @@ from tools.common.arcade_systems import ROOT, registry, empty_database
 from tools.common.coinop_families import families
 from tools.common.filters import parse_filter, installable, filter_counts
 from tools.common.archives import expanded_inventory, validate_archives
-from tools.common.stg_sources import approvals, validate_metadata, current_sources, fetch_selected_alternatives
+from tools.common.stg_sources import (approvals, validate_metadata, current_sources, fetch_selected_alternatives,
+                                      validate_asset_collection_source, approved_main_references, reference_key)
 
 DESTINATION = '_Arcade/_Arcade STG (TATE)'
 COLLECTIONS = {
@@ -21,7 +22,7 @@ COLLECTIONS = {
     'arcade-stg-yoko': ('_Arcade/_Arcade STG (YOKO)', ('YOKO',)),
     'arcade-stg-complete': ('_Arcade/_Arcade STG (Complete)', ('TATE', 'YOKO')),
 }
-BASELINE = (226, 205, 21, 225, 204)
+BASELINE = (235, 208, 27, 234, 207)
 
 
 def checked_matrix(root=ROOT):
@@ -29,25 +30,26 @@ def checked_matrix(root=ROOT):
     counts = matrix_counts(matrix)
     require(tuple(counts[k] for k in ('total_rows', 'tate_rows', 'yoko_rows', 'distinct_designs', 'distinct_tate_designs')) == BASELINE,
             'Frozen matrix baseline changed; stop collection publication')
+    expansion = parse_json((Path(root)/'data/stg-master-expansions/cv1000-skns-stv.json').read_bytes())
+    count = expansion['baseline_counts']['rows']
+    require(expansion['status'] == 'approved' and matrix['rows'][count:] == expansion['rows'],
+            'Unapproved STG master expansion')
+    previous = copy.deepcopy(matrix['rows'][:count])
+    for correction in expansion['corrections']:
+        matches = [i for i,row in enumerate(previous) if row['canonical_title'] == correction['after']['canonical_title']]
+        require(len(matches) == 1 and previous[matches[0]] == correction['after'],
+                'Unapproved STG master correction')
+        previous[matches[0]] = correction['before']
+    require(digest(canonical_json(previous)) == expansion['baseline_rows_sha256'],
+            'STG historical master changed outside approved corrections')
     return matrix
 
 
 
 def collection_matrix(config, matrix, root=ROOT):
-    # A YOKO-only curation correction must not rewrite the frozen TATE snapshot.
-    if config['name'] != 'arcade-stg-tate':
-        return matrix
-    expansion = parse_json((Path(root)/'data/stg-master-expansions/hyper-duel-yoko.json').read_bytes())
-    count = expansion['baseline_counts']['rows']
-    if len(matrix['rows']) <= count:
-        return matrix
-    require(expansion['status'] == 'approved' and expansion['unchanged_collections'] == ['arcade-stg-tate']
-            and all(row['orientation'] == 'YOKO' for row in expansion['rows']),
-            'Unapproved TATE snapshot preservation')
-    require(digest(canonical_json(matrix['rows'][:count])) == expansion['baseline_rows_sha256']
-            and matrix['rows'][count:count+len(expansion['rows'])] == expansion['rows'],
-            'TATE historical master prefix changed')
-    return {**matrix, 'rows': matrix['rows'][:count] + matrix['rows'][count+len(expansion['rows']):]}
+    # All three views now share the approved refresh. Previous frozen master
+    # versions remain recorded in their versioned expansion history.
+    return matrix
 
 
 def comparable(value):
@@ -59,6 +61,17 @@ def comparable(value):
         value = re.sub(suffix, '', value)
     value = re.sub(r'\s+-\s+(?:Unlimited|New|Old) Version$', '', value, flags=re.I)
     return title_key(value)
+
+
+def primary_keys(source, path):
+    proof = source['metadata'][path]
+    # Version-specific filenames stay intact. Explicit reviewed identities link
+    # the existing Futari 1.5 and Dai-Fukkatsu 1.5 primaries to canonical titles.
+    keys = {comparable(Path(path).name[:-4]), *[comparable(t) for t in proof['titles']]}
+    title = source.get('identity_bindings', {}).get(path)
+    if title:
+        keys.add(comparable(title))
+    return keys
 
 
 def row_keys(row):
@@ -87,22 +100,12 @@ def required_authority(row, root=ROOT):
         return rules['_PGM (EZIO)']
     if hardware == 'IGS PGM2':
         return rules['_PGM2 (EZIO)']
-    if hardware.startswith('CAVE CV1000'):
-        from tools.common.engine import load_module
-        if '_CAVE CV1000' in rules:
-            return rules['_CAVE CV1000']
-        registered = registry(root)['modules']
-        if 'cave-cv1000' in registered and load_module('cave-cv1000', root)[0].get('collection_scope') == 'excluded':
-            # Hardware activation does not approve a new STG source or change
-            # the frozen collection authority/coverage records.
-            return 'reserve:CAVE CV1000'
-        approved = {e['authority'] for e in registered.values() if e['management_state'] == 'managed' and any(p.endswith('/_CAVE CV1000') for p in e['destination_roots'])}
-        if len(approved) == 1:
-            return next(iter(approved))
-        reserve, _ = load_module('arcade-systems-reserve', root)
-        held = [s for s in reserve['systems'] if title_key(s['display_name']) == 'cavecv1000']
-        require(len(held) == 1, 'CV1000 policy needs review')
-        return 'reserve:' + held[0]['display_name']
+    if hardware == 'Sega ST-V':
+        return 'distribution_mister'
+    if hardware.startswith('CAVE CV1000') or title_key(hardware) == 'kanekosupernovasystem':
+        from tools.common.stg_sources import asset_approvals
+        name = 'cave-cv1000' if hardware.startswith('CAVE CV1000') else 'kaneko-super-nova-system'
+        return asset_approvals(root)[name]['authority']
     exact = [a for system, a in rules.items() if title_key(system) == title_key(hardware)]
     return exact[0] if len(set(exact)) == 1 else None
 
@@ -127,6 +130,7 @@ def claimed_authorities(candidate, source, root=ROOT):
 
 def match_rows(matrix, sources, root=ROOT, ownership=None, orientations=('TATE',)):
     approved = approvals(root)
+    main_references = approved_main_references(root)
     require(set(sources) == set(approved), 'Source inventory differs from existing approved authorities')
     candidates = []
     ownership = ownership or {a: alternative_ownership(s, matrix) for a, s in sources.items()}
@@ -135,7 +139,11 @@ def match_rows(matrix, sources, root=ROOT, ownership=None, orientations=('TATE',
         if authority in {'shmupfan','alphanu1'}:
             from tools.common.public_distribution import validate_collection_source
             validate_collection_source(source, root)
+        if authority in {'ika-musume/ikacore_CV1k', 'srg320/Arcade-SKNS_MiSTer'}:
+            validate_asset_collection_source(source, root)
         for path, record in source['database']['files'].items():
+            if 'identity_bindings' in source and path not in source['identity_bindings']:
+                continue
             scope = source['approval'].get('scope_tags')
             if scope and not {source['database']['tag_dictionary'].get(t) for t in scope}.intersection(record['tags']):
                 continue
@@ -145,7 +153,7 @@ def match_rows(matrix, sources, root=ROOT, ownership=None, orientations=('TATE',
             require(proof is not None, 'Missing primary identity evidence: ' + path)
             if 'payload_zlib' in proof:
                 validate_metadata(proof, path, record)
-            keys = {comparable(Path(path).name[:-4]), *[comparable(t) for t in proof['titles']]}
+            keys = primary_keys(source, path)
             evidence = []
             identity_paths = [] if any(keys.intersection(row_keys(row)) for row in matrix['rows']) else ownership[authority]['files'].get(path, [])
             for alternative in identity_paths:
@@ -158,7 +166,8 @@ def match_rows(matrix, sources, root=ROOT, ownership=None, orientations=('TATE',
                 keys.update(comparable(t) for t in alternative_proof['titles'])
                 evidence.append(alternative)
             candidates.append({'authority': authority, 'path': path, 'record': record, 'keys': keys,
-                               'public': public_record(source['database'], record) and public_core(proof, source), 'identity_alternatives': evidence})
+                               'public': public_record(source['database'], record) and public_core(proof, source)
+                               and (authority != 'distribution_mister' or reference_key(proof['rbf'] or '') in main_references), 'identity_alternatives': evidence})
     row_matches = {}; owners = {}
     for index, row in enumerate(matrix['rows']):
         keys = row_keys(row)
@@ -232,7 +241,7 @@ def alternative_ownership(source, matrix):
     arcade_ids = {v for k, v in source['database']['tag_dictionary'].items() if k.startswith('arcade') and k not in generic}
     keys = {}; classifiers = {}
     for path, proof in primaries.items():
-        names = {comparable(Path(path).name[:-4]), *[comparable(t) for t in proof['titles']]}
+        names = primary_keys(source, path)
         for row in matrix['rows']:
             row_names = row_keys(row)
             if row_names.intersection(names):
@@ -574,6 +583,11 @@ def coverage_report(manifest, report, config=None):
     for key in ('matched_rows', 'matched_distinct_designs', 'unavailable_rows', 'authority_hold_rows',
                 'ambiguous_rows', 'primary_mras', 'alternatives', 'missing_alternatives', 'orphan_alternatives'):
         lines.append('| ' + key.replace('_', ' ') + ' | ' + str(report[key]) + ' |')
+    authorities = {row.get('authority') for row in manifest['matches'] if row['match_state'] == 'MATCHED'}
+    if 'ika-musume/ikacore_CV1k' in authorities:
+        lines += ['', 'CV1000 uses the approved experimental Managed / Hybrid implementation. Its core remains owned by the CV1000 system module; STG includes only approved shooter MRAs. Hardware acceptance remains outstanding.']
+    if 'srg320/Arcade-SKNS_MiSTer' in authorities:
+        lines += ['', 'Cyvern and Sengeki Striker use the approved experimental SKNS Reserve / Assets implementation. SKNS remains Reserve / Assets. STG owns no RBFs.']
     if any(row.get('authority') == 'meathax/meatcores' and
            (row.get('primary_mra') or '').startswith('_Arcade/_Meatcores/_TaitoF3/')
            for row in manifest['matches']):
