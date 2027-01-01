@@ -13,7 +13,7 @@ from tools.common.stg_matrix import load_matrix, matrix_counts, TYPES
 def markdown_report(counts):
     lines = ['# Arcade STG master matrix reconciliation', '',
              'The approved three-part matrix replaces the earlier incomplete matrix. '
-             'The approved versioned Taito F3 expansion appends three rows and preserves the original 222-row prefix. This report reconciles the maintained dataset only; it does not claim public MiSTer availability.', '',
+             'Versioned expansions retain the earlier masters. The approved CV1000, SKNS and ST-V update appends nine rows and corrects Soukyugurentai to YOKO; other existing row values and order are preserved. This report reconciles the maintained dataset only; it does not claim public MiSTer availability.', '',
              '| Measure | Count |', '|---|---:|']
     for key in ('total_rows', 'distinct_designs', 'tate_rows', 'distinct_tate_designs', 'yoko_rows',
                 'hardware_resolved_rows', 'hardware_unresolved_rows', 'canonical_parent_rows'):

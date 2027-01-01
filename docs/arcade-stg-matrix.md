@@ -1,15 +1,15 @@
 # Arcade STG master matrix reconciliation
 
-The approved three-part matrix replaces the earlier incomplete matrix. The approved versioned Taito F3 expansion appends three rows and preserves the original 222-row prefix. This report reconciles the maintained dataset only; it does not claim public MiSTer availability.
+The approved three-part matrix replaces the earlier incomplete matrix. Versioned expansions retain the earlier masters. The approved CV1000, SKNS and ST-V update appends nine rows and corrects Soukyugurentai to YOKO; other existing row values and order are preserved. This report reconciles the maintained dataset only; it does not claim public MiSTer availability.
 
 | Measure | Count |
 |---|---:|
-| Total rows | 226 |
-| Distinct designs | 225 |
-| Tate rows | 205 |
-| Distinct tate designs | 204 |
-| Yoko rows | 21 |
-| Hardware resolved rows | 226 |
+| Total rows | 235 |
+| Distinct designs | 234 |
+| Tate rows | 208 |
+| Distinct tate designs | 207 |
+| Yoko rows | 27 |
+| Hardware resolved rows | 235 |
 | Hardware unresolved rows | 0 |
 | Canonical parent rows | 1 |
 
@@ -20,7 +20,7 @@ Hardware values are supplied classifications, including broad family labels. A p
 | Type | Description | Rows |
 |---|---|---:|
 | T1 | Fixed/Gallery | 35 |
-| T2 | Flying/Scrolling | 147 |
+| T2 | Flying/Scrolling | 150 |
 | T3 | Ground/Run-and-Shoot | 7 |
 | T4 | Rotary/Multidirectional | 8 |
 | T5 | Alternative Perspective | 3 |
@@ -36,7 +36,7 @@ Hardware values are supplied classifications, including broad family labels. A p
 | Alpha Denshi / ADK | 2 | 2 | 0 | 2 |
 | Athena | 1 | 1 | 0 | 1 |
 | Banpresto / Tsuburaya Productions | 1 | 1 | 0 | 1 |
-| CAVE | 20 | 16 | 4 | 16 |
+| CAVE | 23 | 18 | 5 | 18 |
 | CAVE / IGS | 1 | 1 | 0 | 1 |
 | Capcom | 11 | 11 | 0 | 11 |
 | Coreland | 1 | 1 | 0 | 1 |
@@ -49,7 +49,7 @@ Hardware values are supplied classifications, including broad family labels. A p
 | IGS / CAVE attribution | 1 | 1 | 0 | 1 |
 | Irem | 7 | 7 | 0 | 7 |
 | Jaleco | 4 | 4 | 0 | 4 |
-| Kaneko | 3 | 3 | 0 | 3 |
+| Kaneko | 4 | 4 | 0 | 4 |
 | Konami | 8 | 7 | 1 | 7 |
 | MOSS | 3 | 3 | 0 | 3 |
 | Metro | 1 | 1 | 0 | 1 |
@@ -59,7 +59,7 @@ Hardware values are supplied classifications, including broad family labels. A p
 | Nichibutsu | 7 | 6 | 1 | 6 |
 | Orca | 2 | 2 | 0 | 2 |
 | Psikyo | 11 | 9 | 2 | 9 |
-| Raizing | 6 | 6 | 0 | 6 |
+| Raizing | 6 | 5 | 1 | 5 |
 | Raizing / Eighting | 1 | 1 | 0 | 1 |
 | Ryoto Electric | 1 | 1 | 0 | 1 |
 | SKONEC | 1 | 1 | 0 | 1 |
@@ -68,7 +68,7 @@ Hardware values are supplied classifications, including broad family labels. A p
 | Seibu Kaihatsu | 7 | 7 | 0 | 7 |
 | Seta | 5 | 5 | 0 | 5 |
 | Shoei | 2 | 2 | 0 | 2 |
-| Success | 2 | 2 | 0 | 2 |
+| Success | 5 | 2 | 3 | 2 |
 | Sunsoft | 1 | 1 | 0 | 1 |
 | TOSE | 1 | 1 | 0 | 1 |
 | Taito | 16 | 15 | 1 | 15 |
@@ -77,12 +77,13 @@ Hardware values are supplied classifications, including broad family labels. A p
 | Tecmo | 1 | 1 | 0 | 1 |
 | Tehkan | 2 | 2 | 0 | 2 |
 | Toaplan | 14 | 12 | 2 | 12 |
+| Treasure | 1 | 0 | 1 | 0 |
 | Triangle Service | 3 | 3 | 0 | 3 |
 | UPL / NMK attribution | 1 | 1 | 0 | 1 |
 | Universal | 4 | 4 | 0 | 4 |
 | Video System | 2 | 2 | 0 | 2 |
 | Visco | 4 | 4 | 0 | 4 |
-| Warashi | 2 | 2 | 0 | 2 |
+| Warashi | 3 | 3 | 0 | 3 |
 | Wood Place | 1 | 1 | 0 | 1 |
 
 ## Hardware/System
@@ -95,8 +96,8 @@ Hardware values are supplied classifications, including broad family labels. A p
 | Banpresto BP964 | 1 | 1 | 0 | 1 |
 | CAVE 68000 | 5 | 5 | 0 | 5 |
 | CAVE CV1000 | 3 | 1 | 2 | 1 |
-| CAVE CV1000-B | 6 | 6 | 0 | 6 |
-| CAVE CV1000-D | 1 | 1 | 0 | 1 |
+| CAVE CV1000-B | 7 | 7 | 0 | 7 |
+| CAVE CV1000-D | 3 | 2 | 1 | 2 |
 | CPS-1 | 2 | 2 | 0 | 2 |
 | CPS-2 | 4 | 2 | 2 | 2 |
 | Capcom | 8 | 8 | 0 | 8 |
@@ -114,6 +115,7 @@ Hardware values are supplied classifications, including broad family labels. A p
 | Irem M72 | 2 | 2 | 0 | 2 |
 | Jaleco | 1 | 1 | 0 | 1 |
 | Kaneko | 3 | 3 | 0 | 3 |
+| Kaneko Super Nova System | 2 | 2 | 0 | 2 |
 | Konami | 7 | 7 | 0 | 7 |
 | Konami GX | 1 | 0 | 1 | 0 |
 | Kyugo family | 1 | 1 | 0 | 1 |
@@ -138,7 +140,7 @@ Hardware values are supplied classifications, including broad family labels. A p
 | SSV | 4 | 4 | 0 | 4 |
 | Sega | 5 | 5 | 0 | 5 |
 | Sega NAOMI | 10 | 9 | 1 | 9 |
-| Sega ST-V | 2 | 2 | 0 | 2 |
+| Sega ST-V | 6 | 1 | 5 | 1 |
 | Sega/Coreland | 1 | 1 | 0 | 1 |
 | Seibu | 3 | 3 | 0 | 3 |
 | Seibu SPI | 4 | 4 | 0 | 4 |

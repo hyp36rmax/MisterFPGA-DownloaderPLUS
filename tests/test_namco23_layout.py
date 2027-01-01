@@ -1,5 +1,6 @@
 """Only the requested Namco additions and CV1000 canonical storage migration."""
 import copy,hashlib,json,subprocess,tempfile,unittest
+from approved_stg_refresh import assert_approved_stg_refresh_change
 from pathlib import Path
 from tools.build import build
 from tools.common.engine import ROOT,load_module,transform,validate_output,validate_module_collisions
@@ -81,8 +82,11 @@ class Namco23Tests(unittest.TestCase):
     def test_existing_databases_and_curated_masters_are_unchanged(self):
         paths=subprocess.check_output(['git','ls-tree','-r','--name-only',BASELINE,'--','dist'],cwd=ROOT,text=True).splitlines()
         for path in paths:
-            if path.endswith('.json.zip') and '/arcade-systems-complete/' not in path:self.assertEqual((ROOT/path).read_bytes(),previous(path),path)
+            if path.endswith('.json.zip') and '/arcade-systems-complete/' not in path:
+                if assert_approved_stg_refresh_change(self,path,hashlib.sha256(previous(path)).hexdigest()):continue
+                self.assertEqual((ROOT/path).read_bytes(),previous(path),path)
         for path in ('data/arcade-stg-master.json','data/arcade-fgc-master.json','dist/pinedra-gpu/downloader_pinedra_gpu.ini'):
+            if assert_approved_stg_refresh_change(self,path,hashlib.sha256(previous(path)).hexdigest()):continue
             self.assertEqual((ROOT/path).read_bytes(),previous(path),path)
 
     def test_readme_is_additive_only(self):

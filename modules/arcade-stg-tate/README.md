@@ -40,3 +40,5 @@ The manifest fingerprints the master, upstream revisions and generated output. C
 [YOKO](../arcade-stg-yoko/README.md) selects horizontal titles. [Complete](../arcade-stg-complete/README.md) combines verified TATE and YOKO titles in its own folder. Choose Complete or the individual views to avoid unnecessary copies. TATE retains its original subscription and destination. See [shared collection rules](../../docs/arcade-stg-collections.md).
 
 Taito F3 alternatives use `_alternatives/` at the destination. Original source paths and URLs remain unchanged. See [F3 path correction and cleanup](../../docs/taito-f3-alternatives.md).
+
+The [approved CV1000, SKNS and ST-V refresh](../../docs/stg-cv1000-skns-stv.md) includes only the listed shooter families. CV1000 remains experimental Managed / Hybrid; SKNS remains Reserve / Assets. Install their required cores through the corresponding system modules or Arcade Systems Complete. This collection owns no RBFs.

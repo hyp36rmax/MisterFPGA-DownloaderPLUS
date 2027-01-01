@@ -1,6 +1,7 @@
 from approved_asset_activation import assert_approved_asset_change
 """Hyper Duel curation adds exactly one YOKO family without changing other views."""
 import copy
+from approved_stg_refresh import historical_master,historical_collection,assert_approved_stg_refresh_change
 import json
 import tempfile
 import unittest
@@ -30,8 +31,8 @@ class HyperDuelSTGTests(unittest.TestCase):
         cls.baseline=json.loads((FIXTURE/'baseline.json').read_bytes())
         cls.evidence=json.loads((FIXTURE/'evidence.json').read_bytes())
         cls.expansion=json.loads((ROOT/'data/stg-master-expansions/hyper-duel-yoko.json').read_bytes())
-        cls.matrix=load_matrix()
-        cls.views={name:verify_collection(load_module(name)[0]) for name in cls.baseline['collections']}
+        cls.matrix=historical_master()
+        cls.views={name:historical_collection(name) for name in cls.baseline['collections']}
 
     def test_approved_yoko_row_preserves_all_225_original_rows(self):
         self.assertEqual(self.expansion['status'],'approved')
@@ -122,25 +123,29 @@ class HyperDuelSTGTests(unittest.TestCase):
         for name,(_,manifest) in self.views.items():
             self.assertEqual((manifest['validation']['primary_mras'],manifest['validation']['alternatives']),expected[name])
         for path,sha in self.baseline['protected'].items():
+            if assert_approved_stg_refresh_change(self,path,sha):continue
             if assert_approved_asset_change(self,path,sha):continue
             raw=(ROOT/path).read_bytes()
             if not path.endswith('.zip') and b'\0' not in raw:raw=raw.replace(b'\r\n',b'\n')
             self.assertEqual(digest(raw),sha,path)
-        matrix=collection_matrix(load_module('arcade-stg-tate')[0],self.matrix)
+        matrix={**self.matrix,'rows':self.matrix['rows'][:225]}
         self.assertEqual(digest(canonical_json(matrix)),self.baseline['master_semantic_sha256'])
         self.assertEqual(len(matrix['rows']),225)
         self.assertEqual(collection_matrix(load_module('arcade-stg-tate')[0],matrix),matrix)
 
     def test_tate_snapshot_guard_rejects_changed_historical_rows_or_orientation(self):
-        config=load_module('arcade-stg-tate')[0]
         for index in [0,225]:
-            matrix=copy.deepcopy(self.matrix)
+            matrix=copy.deepcopy(load_matrix())
             matrix['rows'][index]['orientation']='TATE' if index==225 else 'YOKO'
-            with self.assertRaises(ValidationError):collection_matrix(config,matrix)
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);(root/'data/stg-master-expansions').mkdir(parents=True)
+                (root/'data/arcade-stg-master.json').write_bytes(canonical_json(matrix))
+                (root/'data/stg-master-expansions/cv1000-skns-stv.json').write_bytes((ROOT/'data/stg-master-expansions/cv1000-skns-stv.json').read_bytes())
+                with self.assertRaises(ValidationError):checked_matrix(root)
 
     def test_existing_cli_validates_both_corrected_views_and_unchanged_tate(self):
         import subprocess,sys
-        for name,count in [('arcade-stg-yoko',9),('arcade-stg-complete',133),('arcade-stg-tate',124)]:
+        for name,count in [('arcade-stg-yoko',17),('arcade-stg-complete',152),('arcade-stg-tate',135)]:
             directory=ROOT/'dist'/name
             result=subprocess.run([sys.executable,str(ROOT/'tools/validate.py'),'--module',name,
                                    '--manifest',str(directory/'manifest.json'),'--generated',str(directory/(name+'.json.zip'))],
@@ -152,14 +157,15 @@ class HyperDuelSTGTests(unittest.TestCase):
         from tools.audit_stg_master import audit
         self.assertFalse(audit(write=True)['changed'])
         before=canonical_json(load_matrix())
-        for name,(_,manifest) in self.views.items():
+        current_views={name:verify_collection(load_module(name)[0]) for name in self.views}
+        for name,(_,manifest) in current_views.items():
             with tempfile.TemporaryDirectory() as tmp,patch('tools.common.stg_sources.fetch',side_effect=AssertionError('Unexpected source refresh')):
                 directory=Path(tmp);config=load_module(name)[0];sources=manifest['source_inventories']
                 self.assertTrue(build_collection(config,directory,sources=sources)['changed'])
                 first={p.name:p.read_bytes() for p in directory.iterdir()}
                 self.assertFalse(build_collection(config,directory,sources=sources)['changed'])
                 self.assertEqual(first,{p.name:p.read_bytes() for p in directory.iterdir()})
-                self.assertEqual(first[name+'.json.zip'],package(self.views[name][0]))
+                self.assertEqual(first[name+'.json.zip'],package(current_views[name][0]))
         self.assertEqual(before,canonical_json(load_matrix()))
 
 if __name__=='__main__':unittest.main()

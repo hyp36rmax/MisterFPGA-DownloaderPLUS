@@ -4,15 +4,19 @@ Generated from the frozen master matrix and pinned approved public inventories. 
 
 | Measure | Count |
 |---|---:|
-| matched rows | 133 |
-| matched distinct designs | 133 |
+| matched rows | 152 |
+| matched distinct designs | 152 |
 | unavailable rows | 72 |
-| authority hold rows | 19 |
+| authority hold rows | 9 |
 | ambiguous rows | 2 |
-| primary mras | 133 |
-| alternatives | 412 |
+| primary mras | 152 |
+| alternatives | 426 |
 | missing alternatives | 0 |
 | orphan alternatives | 0 |
+
+CV1000 uses the approved experimental Managed / Hybrid implementation. Its core remains owned by the CV1000 system module; STG includes only approved shooter MRAs. Hardware acceptance remains outstanding.
+
+Cyvern and Sengeki Striker use the approved experimental SKNS Reserve / Assets implementation. SKNS remains Reserve / Assets. STG owns no RBFs.
 
 Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alternative/` source paths and download URLs remain unchanged.
 
@@ -21,12 +25,14 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Authority | Primary MRAs | Alternatives |
 |---|---:|---:|
 | Coin-OpCollection/Distribution-MiSTerFPGA | 23 | 60 |
-| distribution_mister | 64 | 195 |
+| distribution_mister | 68 | 195 |
 | hyp36rmax/PGM-Mister-EZIOCHIU | 4 | 36 |
+| ika-musume/ikacore_CV1k | 13 | 12 |
 | jtcores | 17 | 58 |
 | kuzearcade/kuzecores | 1 | 0 |
 | meathax/meatcores | 15 | 18 |
 | shmupfan | 5 | 9 |
+| srg320/Arcade-SKNS_MiSTer | 2 | 2 |
 | zakk4223/Arcade-SeibuSPI_MiSTer | 4 | 36 |
 
 ## Hardware/System
@@ -38,9 +44,9 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Athena | 1 | 0 | 1 | 0 | 0 |
 | Banpresto BP964 | 1 | 1 | 0 | 0 | 0 |
 | CAVE 68000 | 5 | 0 | 0 | 5 | 0 |
-| CAVE CV1000 | 3 | 0 | 0 | 3 | 0 |
-| CAVE CV1000-B | 6 | 0 | 0 | 6 | 0 |
-| CAVE CV1000-D | 1 | 0 | 0 | 1 | 0 |
+| CAVE CV1000 | 3 | 3 | 0 | 0 | 0 |
+| CAVE CV1000-B | 7 | 7 | 0 | 0 | 0 |
+| CAVE CV1000-D | 3 | 3 | 0 | 0 | 0 |
 | CPS-1 | 2 | 2 | 0 | 0 | 0 |
 | CPS-2 | 4 | 4 | 0 | 0 | 0 |
 | Capcom | 8 | 7 | 1 | 0 | 0 |
@@ -58,6 +64,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Irem M72 | 2 | 2 | 0 | 0 | 0 |
 | Jaleco | 1 | 1 | 0 | 0 | 0 |
 | Kaneko | 3 | 0 | 3 | 0 | 0 |
+| Kaneko Super Nova System | 2 | 2 | 0 | 0 | 0 |
 | Konami | 7 | 5 | 1 | 0 | 1 |
 | Konami GX | 1 | 0 | 1 | 0 | 0 |
 | Kyugo family | 1 | 1 | 0 | 0 | 0 |
@@ -82,7 +89,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | SSV | 4 | 4 | 0 | 0 | 0 |
 | Sega | 5 | 1 | 4 | 0 | 0 |
 | Sega NAOMI | 10 | 0 | 10 | 0 | 0 |
-| Sega ST-V | 2 | 2 | 0 | 0 | 0 |
+| Sega ST-V | 6 | 6 | 0 | 0 | 0 |
 | Sega/Coreland | 1 | 1 | 0 | 0 | 0 |
 | Seibu | 3 | 3 | 0 | 0 | 0 |
 | Seibu SPI | 4 | 4 | 0 | 0 | 0 |
@@ -116,7 +123,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Alpha Denshi / ADK | 2 | 2 | 0 | 0 | 0 |
 | Athena | 1 | 0 | 1 | 0 | 0 |
 | Banpresto / Tsuburaya Productions | 1 | 1 | 0 | 0 | 0 |
-| CAVE | 20 | 4 | 1 | 15 | 0 |
+| CAVE | 23 | 17 | 1 | 5 | 0 |
 | CAVE / IGS | 1 | 0 | 0 | 1 | 0 |
 | Capcom | 11 | 10 | 1 | 0 | 0 |
 | Coreland | 1 | 1 | 0 | 0 | 0 |
@@ -129,7 +136,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | IGS / CAVE attribution | 1 | 1 | 0 | 0 | 0 |
 | Irem | 7 | 5 | 2 | 0 | 0 |
 | Jaleco | 4 | 2 | 2 | 0 | 0 |
-| Kaneko | 3 | 0 | 3 | 0 | 0 |
+| Kaneko | 4 | 1 | 3 | 0 | 0 |
 | Konami | 8 | 5 | 2 | 0 | 1 |
 | MOSS | 3 | 1 | 2 | 0 | 0 |
 | Metro | 1 | 0 | 1 | 0 | 0 |
@@ -148,7 +155,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Seibu Kaihatsu | 7 | 7 | 0 | 0 | 0 |
 | Seta | 5 | 4 | 1 | 0 | 0 |
 | Shoei | 2 | 0 | 2 | 0 | 0 |
-| Success | 2 | 2 | 0 | 0 | 0 |
+| Success | 5 | 5 | 0 | 0 | 0 |
 | Sunsoft | 1 | 0 | 1 | 0 | 0 |
 | TOSE | 1 | 1 | 0 | 0 | 0 |
 | Taito | 16 | 14 | 2 | 0 | 0 |
@@ -157,12 +164,13 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Tecmo | 1 | 1 | 0 | 0 | 0 |
 | Tehkan | 2 | 2 | 0 | 0 | 0 |
 | Toaplan | 14 | 11 | 2 | 1 | 0 |
+| Treasure | 1 | 1 | 0 | 0 | 0 |
 | Triangle Service | 3 | 1 | 2 | 0 | 0 |
 | UPL / NMK attribution | 1 | 0 | 1 | 0 | 0 |
 | Universal | 4 | 4 | 0 | 0 | 0 |
 | Video System | 2 | 0 | 2 | 0 | 0 |
 | Visco | 4 | 3 | 1 | 0 | 0 |
-| Warashi | 2 | 1 | 1 | 0 | 0 |
+| Warashi | 3 | 2 | 1 | 0 | 0 |
 | Wood Place | 1 | 0 | 1 | 0 | 0 |
 
 ## PGM and PGM2
@@ -381,35 +389,44 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Espgaluda | IGS PGM | MATCHED | hyp36rmax/PGM-Mister-EZIOCHIU | _Arcade/Espgaluda (2003-10-15 Master Ver).mra |
 | Shikigami no Shiro II | Sega NAOMI | UNAVAILABLE |  |  |
 | Psyvariar 2: The Will to Fabricate | Sega NAOMI | UNAVAILABLE |  |  |
-| Mushihimesama | CAVE CV1000-B | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
+| Mushihimesama | CAVE CV1000-B | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Mushihime-Sama (Japan, 2004-10-12.MASTER VER.).mra |
 | Trizeal | Sega NAOMI | UNAVAILABLE |  |  |
-| Ibara | CAVE CV1000-B | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
-| Espgaluda II | CAVE CV1000-B | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
+| Ibara | CAVE CV1000-B | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Ibara (Japan, 2005-03-22 MASTER VER.., '06. 3. 7 ver.).mra |
+| Espgaluda II | CAVE CV1000-B | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Espgaluda II (Japan, 2005-11-14.MASTER VER.).mra |
 | Under Defeat | Sega NAOMI | UNAVAILABLE |  |  |
 | Radirgy | Sega NAOMI | UNAVAILABLE |  |  |
 | Raiden III | Taito Type X | UNAVAILABLE |  |  |
-| Pink Sweets | CAVE CV1000-B | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
-| Mushihimesama Futari | CAVE CV1000-B | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
+| Pink Sweets | CAVE CV1000-B | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER....).mra |
+| Mushihimesama Futari | CAVE CV1000-B | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8.MASTER VER. 1.54.).mra |
 | Trigger Heart Exelica | Sega NAOMI | UNAVAILABLE |  |  |
 | Karous | Sega NAOMI | UNAVAILABLE |  |  |
 | Shikigami no Shiro III | Taito Type X | UNAVAILABLE |  |  |
-| Muchi Muchi Pork! | CAVE CV1000-B | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
+| Muchi Muchi Pork! | CAVE CV1000-B | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Muchi Muchi Pork! (Japan, 2007-4-17 MASTER VER.).mra |
 | Exzeal | Sega NAOMI | UNAVAILABLE |  |  |
 | Raiden IV | Taito Type X | UNAVAILABLE |  |  |
-| Deathsmiles | CAVE CV1000 | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
-| DoDonPachi DaiFukkatsu | CAVE CV1000 | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
+| Deathsmiles | CAVE CV1000 | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Deathsmiles (Japan, 2007-10-09 MASTER VER).mra |
+| DoDonPachi DaiFukkatsu | CAVE CV1000 | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/DoDonPachi Dai-Fukkatsu Ver 1.5 (Japan, 2008-06-23 MASTER VER 1.5).mra |
 | Illvelo | Sega NAOMI | UNAVAILABLE |  |  |
 | DoDonPachi DaiOuJou Tamashii | IGS PGM2 | AUTHORITY HOLD | ezio |  |
 | Radirgy Noa | Sega NAOMI | UNAVAILABLE |  |  |
 | Deathsmiles II | PC-based CAVE hardware | UNAVAILABLE |  |  |
-| Akai Katana | CAVE CV1000 | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
-| DoDonPachi SaiDaiOuJou | CAVE CV1000-D | AUTHORITY HOLD | reserve:CAVE CV1000 |  |
+| Akai Katana | CAVE CV1000 | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Akai Katana (Japan, 2010-8-13 MASTER VER.).mra |
+| DoDonPachi SaiDaiOuJou | CAVE CV1000-D | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/DoDonPachi SaiDaiOuJou (Japan, 2012-4-20).mra |
 | Ultra X Weapons | SSV | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Ultra X Weapons - Ultra Keibitai.mra |
 | Storm Blade | SSV | MATCHED | meathax/meatcores | _Arcade/_MeatCores/Storm Blade.mra |
 | Darius Gaiden | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra |
 | Grid Seeker | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Grid Seeker.mra |
 | Twin Cobra II | Taito F3 | MATCHED | meathax/meatcores | _Arcade/_Meatcores/_TaitoF3/Twin Cobra II.mra |
 | Hyper Duel | Technosoft TEC442-A | MATCHED | distribution_mister | _Arcade/Hyper Duel.mra |
+| Ibara Kuro Black Label | CAVE CV1000-B | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Ibara Kuro Black Label (Japan, 2006-02-06. MASTER VER.).mra |
+| DoDonPachi DaiFukkatsu Black Label | CAVE CV1000-D | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/DoDonPachi Dai-Fukkatsu Black Label (Japan, 2010-1-18 BLACK LABEL).mra |
+| Deathsmiles Mega Black Label | CAVE CV1000-D | MATCHED | ika-musume/ikacore_CV1k | _Arcade/_Arcade Systems/_CAVE CV1000/Deathsmiles MegaBlack Label (Japan, 2008-10-06 MEGABLACK LABEL VER).mra |
+| Cyvern: The Dragon Weapons | Kaneko Super Nova System | MATCHED | srg320/Arcade-SKNS_MiSTer | _Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/Cyvern - The Dragon Weapons (US).mra |
+| Sengeki Striker | Kaneko Super Nova System | MATCHED | srg320/Arcade-SKNS_MiSTer | _Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/Sengeki Striker (Asia).mra |
+| Radiant Silvergun | Sega ST-V | MATCHED | distribution_mister | _Arcade/Radiant Silvergun (JUET 980523 V1.000).mra |
+| Cotton 2 | Sega ST-V | MATCHED | distribution_mister | _Arcade/Cotton 2 (JUET 970902 V1.000).mra |
+| Cotton Boomerang | Sega ST-V | MATCHED | distribution_mister | _Arcade/Cotton Boomerang (JUET 980709 V1.000).mra |
+| Guardian Force | Sega ST-V | MATCHED | distribution_mister | _Arcade/Guardian Force (JUET 980318 V0.105).mra |
 
 ## YOKO availability
 
@@ -420,6 +437,7 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Hellfire | VERIFIED | _Arcade/Hellfire (2P Set).mra |
 | Zero Wing | VERIFIED | _Arcade/Zero Wing (2P Set).mra |
 | Super Spacefortress Macross II | BLOCKED | No approved compatible primary MRA and core pair |
+| Soukyugurentai | VERIFIED | _Arcade/Soukyugurentai - Terra Diver (JUET 960821 V1.000).mra |
 | TwinBee Yahho! | BLOCKED | No approved compatible primary MRA and core pair |
 | Sengoku Blade | VERIFIED | _Arcade/Tengai (World).mra |
 | Sol Divide | NEEDS VALIDATION | Uncertain source or game mapping: distribution_mister:_Arcade/Sol Divide Sword Of Darkness.mra |
@@ -430,16 +448,39 @@ Taito F3 alternative destinations use `_alternatives/`. Original upstream `_alte
 | Mars Matrix | VERIFIED | _Arcade/Mars Matrix Hyper Solid Shooting (USA 000412).mra |
 | Progear | VERIFIED | _Arcade/Progear (USA 010117).mra |
 | Night Raid | VERIFIED | _Arcade/Night Raid (V2.03J).mra |
-| Deathsmiles | BLOCKED | Held authority or source eligibility restriction |
+| Deathsmiles | VERIFIED | _Arcade/_Arcade Systems/_CAVE CV1000/Deathsmiles (Japan, 2007-10-09 MASTER VER).mra |
 | Radirgy Noa | BLOCKED | No approved compatible primary MRA and core pair |
 | Deathsmiles II | BLOCKED | No approved compatible primary MRA and core pair |
-| Akai Katana | BLOCKED | Held authority or source eligibility restriction |
+| Akai Katana | VERIFIED | _Arcade/_Arcade Systems/_CAVE CV1000/Akai Katana (Japan, 2010-8-13 MASTER VER.).mra |
 | Darius Gaiden | VERIFIED | _Arcade/_Meatcores/_TaitoF3/Darius Gaiden.mra |
 | Hyper Duel | VERIFIED | _Arcade/Hyper Duel.mra |
+| Deathsmiles Mega Black Label | VERIFIED | _Arcade/_Arcade Systems/_CAVE CV1000/Deathsmiles MegaBlack Label (Japan, 2008-10-06 MEGABLACK LABEL VER).mra |
+| Radiant Silvergun | VERIFIED | _Arcade/Radiant Silvergun (JUET 980523 V1.000).mra |
+| Cotton 2 | VERIFIED | _Arcade/Cotton 2 (JUET 970902 V1.000).mra |
+| Cotton Boomerang | VERIFIED | _Arcade/Cotton Boomerang (JUET 980709 V1.000).mra |
+| Guardian Force | VERIFIED | _Arcade/Guardian Force (JUET 980318 V0.105).mra |
 
 ## Latest coverage transitions
 
-- NEW Complete MATCH: Hyper Duel — distribution_mister: _Arcade/Hyper Duel.mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Akai Katana — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Akai Katana (Japan, 2010-8-13 MASTER VER.).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Cotton 2 — distribution_mister: _Arcade/Cotton 2 (JUET 970902 V1.000).mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Cotton Boomerang — distribution_mister: _Arcade/Cotton Boomerang (JUET 980709 V1.000).mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Cyvern: The Dragon Weapons — srg320/Arcade-SKNS_MiSTer: _Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/Cyvern - The Dragon Weapons (US).mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Deathsmiles — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Deathsmiles (Japan, 2007-10-09 MASTER VER).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Deathsmiles Mega Black Label — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Deathsmiles MegaBlack Label (Japan, 2008-10-06 MEGABLACK LABEL VER).mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: DoDonPachi DaiFukkatsu — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/DoDonPachi Dai-Fukkatsu Ver 1.5 (Japan, 2008-06-23 MASTER VER 1.5).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: DoDonPachi DaiFukkatsu Black Label — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/DoDonPachi Dai-Fukkatsu Black Label (Japan, 2010-1-18 BLACK LABEL).mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: DoDonPachi SaiDaiOuJou — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/DoDonPachi SaiDaiOuJou (Japan, 2012-4-20).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Espgaluda II — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Espgaluda II (Japan, 2005-11-14.MASTER VER.).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Guardian Force — distribution_mister: _Arcade/Guardian Force (JUET 980318 V0.105).mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Ibara — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Ibara (Japan, 2005-03-22 MASTER VER.., '06. 3. 7 ver.).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Ibara Kuro Black Label — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Ibara Kuro Black Label (Japan, 2006-02-06. MASTER VER.).mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Muchi Muchi Pork! — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Muchi Muchi Pork! (Japan, 2007-4-17 MASTER VER.).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Mushihimesama — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Mushihime-Sama (Japan, 2004-10-12.MASTER VER.).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Mushihimesama Futari — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8.MASTER VER. 1.54.).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Pink Sweets — ika-musume/ikacore_CV1k: _Arcade/_Arcade Systems/_CAVE CV1000/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER....).mra (AUTHORITY HOLD → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Radiant Silvergun — distribution_mister: _Arcade/Radiant Silvergun (JUET 980523 V1.000).mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
+- NEW Complete MATCH: Sengeki Striker — srg320/Arcade-SKNS_MiSTer: _Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/Sengeki Striker (Asia).mra (NOT IN MASTER → MATCHED). Approved source or master eligibility changed
 
 ## Preservation
 

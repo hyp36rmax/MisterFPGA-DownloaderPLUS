@@ -20,12 +20,13 @@ from tools.common.archives import hydrate_archives, checked_payload, expanded_in
 
 
 # Reviewed collection authorities; adding a registry source alone cannot expand this set.
-APPROVED_AUTHORITIES = ('shmupfan', 'alphanu1', 'Coin-OpCollection/Distribution-MiSTerFPGA', 'XelaNotPu/SYSTEM11_MiSTer', 'XelaNotPu/ZN1-Capcom_MiSTer', 'XelaNotPu/ZN1-TaitoFX1B_MiSTer', 'XelaNotPu/ZN2-Capcom_MiSTer', 'distribution_mister', 'hyp36rmax/PGM-Mister-EZIOCHIU', 'jtcores', 'kuzearcade/kuzecores', 'meathax/meatcores', 'zakk4223/Arcade-SeibuSPI_MiSTer')
+APPROVED_AUTHORITIES = ('shmupfan', 'alphanu1', 'Coin-OpCollection/Distribution-MiSTerFPGA', 'XelaNotPu/SYSTEM11_MiSTer', 'XelaNotPu/ZN1-Capcom_MiSTer', 'XelaNotPu/ZN1-TaitoFX1B_MiSTer', 'XelaNotPu/ZN2-Capcom_MiSTer', 'distribution_mister', 'hyp36rmax/PGM-Mister-EZIOCHIU', 'jtcores', 'kuzearcade/kuzecores', 'meathax/meatcores', 'zakk4223/Arcade-SeibuSPI_MiSTer', 'ika-musume/ikacore_CV1k', 'srg320/Arcade-SKNS_MiSTer')
 
 
 def approvals(root=ROOT):
     """Reuse the hardware registry/configuration decisions; do not introduce precedence."""
     registered = registry(root)['modules']
+    asset_exceptions = asset_approvals(root)
     # Hardware migrations do not grant replacement authority to STG collections.
     legacy = parse_json((root / 'data/stg-legacy-zn-sources.json').read_bytes())
     result = {authority: copy.deepcopy(entry['approval']) for authority, entry in legacy.items()}
@@ -38,7 +39,7 @@ def approvals(root=ROOT):
             continue
         if name not in registered:
             continue
-        if config.get('collection_scope') == 'excluded':
+        if config.get('collection_scope') == 'excluded' and name not in asset_exceptions:
             continue  # Hardware approval does not grant STG collection authority.
         authority = retained['authority'] if retained else registered[name]['authority']
         entry = result.setdefault(authority, {'configs': [], 'roots': [], 'selection_tags': []})
@@ -111,6 +112,9 @@ def current_sources(root=ROOT, fetcher=fetch):
                 from tools.common.selection import DatabasePolicy
                 config = retained['config'];policy = DatabasePolicy(config)
             else:config, policy = load_module(approval['configs'][0], root)
+        if config.get('source_mode') == 'asset-backed':
+            result[authority] = asset_collection_source(config['name'], root)
+            continue
         if config.get('source_mode') == 'public-distribution':
             from tools.common.public_distribution import collection_source
             result[authority] = collection_source(approval, root, fetcher=fetcher)
@@ -295,3 +299,73 @@ def project_database_update(baseline, update, config):
                               'update_database_sha256': digest(canonical_json(fresh))}
     result['source_revision_sha256'] = digest(canonical_json(result['scope_update']))
     return result
+
+
+def asset_approvals(root=ROOT):
+    """The maintainer approved these two STG exceptions, not general Reserve sourcing."""
+    review = parse_json((root / 'data/stg-master-expansions/cv1000-skns-stv.json').read_bytes())
+    require(review['status'] == 'approved' and review['version'] == 1,
+            'STG asset exception requires maintainer approval')
+    entries = review['asset_modules']
+    require(set(entries) == {'cave-cv1000', 'kaneko-super-nova-system'}, 'Unapproved STG asset system')
+    from tools.common.asset_sources import validate_config
+    for name, entry in entries.items():
+        config, _ = load_module(name, root)
+        validate_config(config)
+        require(all(config[k] == entry[k] for k in ('authority', 'classification', 'source_policy')),
+                'STG asset source classification differs: ' + name)
+        require(registry(root)['modules'][name]['authority'] == entry['authority'],
+                'STG asset registry authority differs: ' + name)
+    return entries
+
+
+def asset_collection_source(name, root=ROOT, manifest=None):
+    """Reuse a verified system manifest; STG publishes its MRAs and owns no RBFs."""
+    from tools.common.asset_sources import generate, replay_records
+    from tools.verify_dist import verify_one
+    approved = asset_approvals(root)[name]
+    config, _ = load_module(name, root)
+    if manifest is None:
+        database, manifest = verify_one(name, root, verbose=False)
+    else:
+        database, _ = generate(config, replay_records(manifest['asset_snapshot']), fetcher=None)
+        require(digest(canonical_json(database)) == manifest['generated_semantic_sha256'],
+                'STG system manifest integrity differs: ' + name)
+    original = copy.deepcopy(database)
+    records = replay_records(manifest['asset_snapshot'])
+    prefix = '_Arcade/' + config['target_folder'] + '/'
+    database['files'] = {p:r for p,r in database['files'].items() if is_mra(p)}
+    proofs = {prefix + e['path']: metadata(e['payload'], prefix + e['path'], database['files'][prefix + e['path']])
+              for e in records if is_mra(e['path']) and prefix + e['path'] in database['files']}
+    bindings = {}
+    for title, setname in approved['primaries'].items():
+        paths = [p for p,m in proofs.items() if not alternative_directory(p) and m['setname'] == setname]
+        require(len(paths) == 1, 'Missing/ambiguous approved STG primary: ' + title)
+        bindings[paths[0]] = title
+    cores = {p.rsplit('/',1)[-1]:r for p,r in original['files'].items() if p.endswith('.rbf')}
+    return {'database':database, 'metadata':proofs, 'cores':sorted(cores), 'core_records':cores,
+            'approval':approvals(root)[approved['authority']], 'source_url':original['db_url'],
+            'source_revision_sha256':digest(canonical_json(manifest)),
+            'system_module':name, 'system_manifest':copy.deepcopy(manifest), 'identity_bindings':bindings}
+
+
+def validate_asset_collection_source(source, root=ROOT):
+    expected = asset_collection_source(source['system_module'], root, source['system_manifest'])
+    for field in expected.keys() - {'metadata'}:
+        require(source[field] == expected[field], 'STG approved asset source differs: ' + field)
+    require(set(source['metadata']) == set(expected['metadata']), 'STG asset identity inventory differs')
+    for path, proof in source['metadata'].items():
+        require({k:v for k,v in proof.items() if k != 'payload_zlib'} ==
+                {k:v for k,v in expected['metadata'][path].items() if k != 'payload_zlib'},
+                'STG asset identity differs: ' + path)
+
+
+def approved_main_references(root=ROOT):
+    """New Main implementations need review; upstream version updates keep their identity."""
+    review = parse_json((root/'data/stg-master-expansions/cv1000-skns-stv.json').read_bytes())
+    require(review['status'] == 'approved', 'STG Main implementations need approval')
+    return {reference_key(r) for r in review['main_core_references']}
+
+
+def reference_key(reference):
+    return re.sub(r'_\d{8}$', '', re.sub(r'^Arcade-', '', reference, flags=re.I)).casefold()

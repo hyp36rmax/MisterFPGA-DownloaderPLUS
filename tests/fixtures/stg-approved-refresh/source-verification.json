@@ -1,0 +1,428 @@
+{
+  "titles": [
+    {
+      "title": "Soukyugurentai",
+      "setname": "sokyugrt",
+      "orientation": "YOKO",
+      "rbf": "ST-V",
+      "mame_rotation": "ROT0",
+      "mra_rotation": "horizontal",
+      "alternatives": 0,
+      "authority": "distribution_mister"
+    },
+    {
+      "title": "Shienryu",
+      "setname": "shienryu",
+      "orientation": "TATE",
+      "rbf": "ST-V",
+      "mame_rotation": "ROT270",
+      "mra_rotation": "vertical (ccw)",
+      "alternatives": 0,
+      "authority": "distribution_mister"
+    },
+    {
+      "title": "Mushihimesama",
+      "setname": "mushisam",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 2,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Ibara",
+      "setname": "ibara",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 1,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Espgaluda II",
+      "setname": "espgal2",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 2,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Pink Sweets",
+      "setname": "pinkswts",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 3,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Mushihimesama Futari",
+      "setname": "futari15",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 2,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Muchi Muchi Pork!",
+      "setname": "mmpork",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 0,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Deathsmiles",
+      "setname": "deathsml",
+      "orientation": "YOKO",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT0",
+      "mra_rotation": null,
+      "alternatives": 0,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "DoDonPachi DaiFukkatsu",
+      "setname": "ddpdfk",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 1,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Akai Katana",
+      "setname": "akatana",
+      "orientation": "YOKO",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT0",
+      "mra_rotation": null,
+      "alternatives": 0,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "DoDonPachi SaiDaiOuJou",
+      "setname": "ddpsdoj",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 0,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Ibara Kuro Black Label",
+      "setname": "ibarablk",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 1,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "DoDonPachi DaiFukkatsu Black Label",
+      "setname": "dfkbl",
+      "orientation": "TATE",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT270",
+      "mra_rotation": null,
+      "alternatives": 0,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Deathsmiles Mega Black Label",
+      "setname": "dsmbl",
+      "orientation": "YOKO",
+      "rbf": "ikacore_CV1k",
+      "mame_rotation": "ROT0",
+      "mra_rotation": null,
+      "alternatives": 0,
+      "authority": "ika-musume/ikacore_CV1k"
+    },
+    {
+      "title": "Cyvern: The Dragon Weapons",
+      "setname": "cyvern",
+      "orientation": "TATE",
+      "rbf": "Arcade-SKNS",
+      "mame_rotation": "ROT90",
+      "mra_rotation": "vertical",
+      "alternatives": 1,
+      "authority": "srg320/Arcade-SKNS_MiSTer"
+    },
+    {
+      "title": "Sengeki Striker",
+      "setname": "sengekis",
+      "orientation": "TATE",
+      "rbf": "Arcade-SKNS",
+      "mame_rotation": "ROT90",
+      "mra_rotation": "vertical",
+      "alternatives": 1,
+      "authority": "srg320/Arcade-SKNS_MiSTer"
+    },
+    {
+      "title": "Radiant Silvergun",
+      "setname": "rsgun",
+      "orientation": "YOKO",
+      "rbf": "ST-V",
+      "mame_rotation": "ROT0",
+      "mra_rotation": "horizontal",
+      "alternatives": 0,
+      "authority": "distribution_mister"
+    },
+    {
+      "title": "Cotton 2",
+      "setname": "cotton2",
+      "orientation": "YOKO",
+      "rbf": "ST-V",
+      "mame_rotation": "ROT0",
+      "mra_rotation": "horizontal",
+      "alternatives": 0,
+      "authority": "distribution_mister"
+    },
+    {
+      "title": "Cotton Boomerang",
+      "setname": "cottonbm",
+      "orientation": "YOKO",
+      "rbf": "ST-V",
+      "mame_rotation": "ROT0",
+      "mra_rotation": "horizontal",
+      "alternatives": 0,
+      "authority": "distribution_mister"
+    },
+    {
+      "title": "Guardian Force",
+      "setname": "grdforce",
+      "orientation": "YOKO",
+      "rbf": "ST-V",
+      "mame_rotation": "ROT0",
+      "mra_rotation": "horizontal",
+      "alternatives": 0,
+      "authority": "distribution_mister"
+    }
+  ],
+  "public_payloads": {
+    "_Arcade/Soukyugurentai - Terra Diver (JUET 960821 V1.000).mra": {
+      "url": "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/7c68e109daf945a92f2c97f4bab80e4cd5b4891e/_Arcade/Soukyugurentai%20-%20Terra%20Diver%20%28JUET%20960821%20V1.000%29.mra",
+      "size": 1511,
+      "md5": "39f18eeb0e5c095c2e899548a91ad26d",
+      "sha256": "95dba631edbb6f6625eb2b84790b5c80379a338e3920220505b6c53f2f4979a7"
+    },
+    "_Arcade/Shienryu (JUET 961226 V1.000).mra": {
+      "url": "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/7c68e109daf945a92f2c97f4bab80e4cd5b4891e/_Arcade/Shienryu%20%28JUET%20961226%20V1.000%29.mra",
+      "size": 1361,
+      "md5": "450d13432a0a0aad3fadbe6b844244a1",
+      "sha256": "fcd7a45df86acc1b018c5291fa9a8bc9779b145cd15f07debeb6811582dda953"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Mushihime-Sama (Japan, 2004-10-12.MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-4ec78fed67cf84bdca1c.mra",
+      "size": 2475,
+      "md5": "567b412246aa82ddeb468cb261c351f1",
+      "sha256": "4ec78fed67cf84bdca1c6f0a3bcb22928fee136bc3c8b7e2703b8bde7eb69490"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-3cff35e390d1afcc6e96.mra",
+      "size": 1663,
+      "md5": "e5d7abe3820dad3216c60e2e7929aa43",
+      "sha256": "3cff35e390d1afcc6e96082a95a22abdb242af7e471a5d17d8a5058f5240ef91"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-301aa1964af2c041e3b8.mra",
+      "size": 1665,
+      "md5": "8b52caa9682d28bac0c1a4c638363cfd",
+      "sha256": "301aa1964af2c041e3b8461590bcfec9f8874d01b366bdefc7617d4359b9a7b6"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Ibara (Japan, 2005-03-22 MASTER VER.., '06. 3. 7 ver.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-eb9ea54c780db8d04069.mra",
+      "size": 1600,
+      "md5": "91ea02338a581f968eb79beaf5374c2e",
+      "sha256": "eb9ea54c780db8d040698a86d06b03203f82d5c5862304171871e168bd696d08"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Ibara/Ibara (Japan, 2005-03-22 MASTER VER..).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-35926d2a9d47f19920e7.mra",
+      "size": 2518,
+      "md5": "6d64665dec0e6bfb172850416e2f17cc",
+      "sha256": "35926d2a9d47f19920e72132e944d869fe89e5c2e2adc5b8517622fba15bd539"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Espgaluda II (Japan, 2005-11-14.MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-b0e21fd31af2ce3654d9.mra",
+      "size": 1592,
+      "md5": "08b0a46874fb23e490da4df268d4e09f",
+      "sha256": "b0e21fd31af2ce3654d9ad97280fbf364f82ed0fe563bd75542bc4cb7f296d72"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, newer CV1000-B PCB).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-db0c49b3615ccfaaeb2d.mra",
+      "size": 1672,
+      "md5": "13e0d1a2e6e55a95bb38302732a08621",
+      "sha256": "db0c49b3615ccfaaeb2da8fff9b86a8719c14e7935b5ed0ac15f5d0b6d0bcbd3"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, original CV1000-B PCB).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-66531ab42615e3c8409d.mra",
+      "size": 1678,
+      "md5": "20c99f297df58d1874efef88845379d2",
+      "sha256": "66531ab42615e3c8409dbb84673dd137e76e00026221e093e00c5a73cdd9f546"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER....).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-0e6f39221d597b71defa.mra",
+      "size": 1652,
+      "md5": "3246512748d82ad74cc998353b5cb674",
+      "sha256": "0e6f39221d597b71defa7e3923450e58b6ac5108d0ae293b064160c975534f55"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-fbb14a7ca86950fd8b46.mra",
+      "size": 1731,
+      "md5": "0ac3a97bbeb6c10c284771127e5b36f0",
+      "sha256": "fbb14a7ca86950fd8b46806b851c4de2e7385789bd7b903ff327a336dba21166"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER...).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-740714ae234b593e4fa7.mra",
+      "size": 2051,
+      "md5": "d7d818bba4d515bd8c918b9d4e5e575e",
+      "sha256": "740714ae234b593e4fa738dafb69ad1f5944f251ec8e00a897cffdbad18e0a98"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-xx-xx MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-47ef740077419792a72d.mra",
+      "size": 1689,
+      "md5": "3702a4b3630ab21103668981cb3c3db2",
+      "sha256": "47ef740077419792a72d513a5524b92b1da7bf7425a42b9e99df20a40f6a8922"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8.MASTER VER. 1.54.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-abb424fde1a75f86e726.mra",
+      "size": 1660,
+      "md5": "1cbc302b4671c7e56d5389686c514a3d",
+      "sha256": "abb424fde1a75f86e726cf65647090e4a6dd4b0664ebd11f214b7aa65d18a693"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.0 (Japan, 2006-10-23 MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-31f16776df3e2540839c.mra",
+      "size": 1689,
+      "md5": "1622c7d54f89db37b923dfed99464cff",
+      "sha256": "31f16776df3e2540839ce80839626cc46a33d01fe116d2bfeb3e77bc4a24138d"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8 MASTER VER 1.54).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-40ac98c145b2b72e2ae4.mra",
+      "size": 1701,
+      "md5": "b4446be3cbd19b347ded2cc14a3bd111",
+      "sha256": "40ac98c145b2b72e2ae4502b67282356ae90986e1d01ede64f06d2e952bb5a9e"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Muchi Muchi Pork! (Japan, 2007-4-17 MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-e580ccc00659f91aec43.mra",
+      "size": 1580,
+      "md5": "9c007a59bf0439619d2376407afbd652",
+      "sha256": "e580ccc00659f91aec4364b69d5ec8fe7f09bfaedc362f6403e3004689264667"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Deathsmiles (Japan, 2007-10-09 MASTER VER).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-5852efcace879e7636ac.mra",
+      "size": 1576,
+      "md5": "ea9e8172957c1fdc4f389f73db55a5ed",
+      "sha256": "5852efcace879e7636ac60292caaa4aac4facbce8e5ce5348f915351398cf31c"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/DoDonPachi Dai-Fukkatsu Ver 1.5 (Japan, 2008-06-23 MASTER VER 1.5).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-fb3a7b642fba6ede21cc.mra",
+      "size": 1594,
+      "md5": "a66380a989188697aa261fd244dfd80a",
+      "sha256": "fb3a7b642fba6ede21cce06a032be6578587307fa51c670dbc27a01f14843d2f"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_DoDonPachi Dai-Fukkatsu/DoDonPachi Dai-Fukkatsu Ver 1.0 (Japan, 2008-05-16 MASTER VER).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-de31e267ccda8ff37d8c.mra",
+      "size": 1633,
+      "md5": "09a7f41b5b7f09c3b98bf241a08c4990",
+      "sha256": "de31e267ccda8ff37d8cc12efe316d1c9ffc83b44ec23a2459747da737ee31c4"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Akai Katana (Japan, 2010-8-13 MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-de0fde87b35b76f25295.mra",
+      "size": 1529,
+      "md5": "4581e5747d0459170f62db15ed27af05",
+      "sha256": "de0fde87b35b76f252959871dd9c6e33574c43f473dd5cdf7bfc635456817c95"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/DoDonPachi SaiDaiOuJou (Japan, 2012-4-20).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-18effa22f956d3c2e3e3.mra",
+      "size": 1620,
+      "md5": "1c5b6cbb163423c706880b242339cfe5",
+      "sha256": "18effa22f956d3c2e3e36c0bb32fb8a86f4f7796647d22af73a95fadb74795da"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Ibara Kuro Black Label (Japan, 2006-02-06. MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-2948210d077fc1302406.mra",
+      "size": 1638,
+      "md5": "787d29d829b0aa0a871053e82b9f8630",
+      "sha256": "2948210d077fc130240666b5e78f9952cf7b6723653fc7a80c22646463f398c7"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/_alternatives/_Ibara Kuro Black Label/Ibara Kuro Black Label (Japan, 2006-02-06 MASTER VER.).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-822991d800b47152a34e.mra",
+      "size": 1683,
+      "md5": "578f0422d2db22c7f18d47a52ba8c4d8",
+      "sha256": "822991d800b47152a34e8d244b912f5e2febc03f29c424e6252e2cad83175c19"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/DoDonPachi Dai-Fukkatsu Black Label (Japan, 2010-1-18 BLACK LABEL).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-a060353013740767444a.mra",
+      "size": 2486,
+      "md5": "410223ea51c358aa7df06b55ffd6c634",
+      "sha256": "a060353013740767444a32ae2c107d9c41727ce82942cd35e22fa12ec134860a"
+    },
+    "_Arcade/_Arcade Systems/_CAVE CV1000/Deathsmiles MegaBlack Label (Japan, 2008-10-06 MEGABLACK LABEL VER).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/cave-cv1000-464b30c500d46783edee.mra",
+      "size": 1571,
+      "md5": "e822680b84c0b5305eb9a8466bd25d74",
+      "sha256": "464b30c500d46783edee8167733157b4a28c6662aa52626a36d65bdcf8dbc9b4"
+    },
+    "_Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/Cyvern - The Dragon Weapons (US).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/kaneko-super-nova-system-e2f8567c5fcce44a66b3.mra",
+      "size": 1816,
+      "md5": "91a173353ecdaf2794fd3836279c52d7",
+      "sha256": "e2f8567c5fcce44a66b3a28440d0c8032f9e118a090a3393c8bd40b98cf362f7"
+    },
+    "_Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/_alternatives/_Cyvern - The Dragon Weapons/Cyvern - The Dragon Weapons (Japan).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/kaneko-super-nova-system-95858b1400a87ad6be9f.mra",
+      "size": 1823,
+      "md5": "899ddd3c2495ac279d7adb3fa7ce8b1d",
+      "sha256": "95858b1400a87ad6be9fe1b93a5e6839b11d6691093e3249f54e366f72736bb6"
+    },
+    "_Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/Sengeki Striker (Asia).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/kaneko-super-nova-system-266c3b2dff8cc6437e8a.mra",
+      "size": 2025,
+      "md5": "c73d66d2ca9dceef03a104c8350d71e0",
+      "sha256": "266c3b2dff8cc6437e8a7038addee1408fa0b560007e98ea844bb7e70b5edf90"
+    },
+    "_Arcade/_Arcade Systems/_KANEKO SUPER NOVA SYSTEM/_alternatives/_Sengeki Striker/Sengeki Striker (Japan).mra": {
+      "url": "https://github.com/hyp36rmax/MisterFPGA-DownloaderPLUS/releases/download/arcade-assets-20261222-cv1000-skns/kaneko-super-nova-system-c20f33abf2cfadb6c5b6.mra",
+      "size": 2027,
+      "md5": "82a35c099f6034b3b3f077586983b3f7",
+      "sha256": "c20f33abf2cfadb6c5b62af4df60cac49c42c018cfa4ef83ce64660e75b78db0"
+    },
+    "_Arcade/Radiant Silvergun (JUET 980523 V1.000).mra": {
+      "url": "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/7c68e109daf945a92f2c97f4bab80e4cd5b4891e/_Arcade/Radiant%20Silvergun%20%28JUET%20980523%20V1.000%29.mra",
+      "size": 1484,
+      "md5": "c21c4111952838494a9f5ac5ee836683",
+      "sha256": "ba4331f6fc92f9879524981e316ff52f5adb5989630b75731a1e74830059dcc3"
+    },
+    "_Arcade/Cotton 2 (JUET 970902 V1.000).mra": {
+      "url": "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/7c68e109daf945a92f2c97f4bab80e4cd5b4891e/_Arcade/Cotton%202%20%28JUET%20970902%20V1.000%29.mra",
+      "size": 1789,
+      "md5": "af3cc45c2065051c61375ce22f9ef8d5",
+      "sha256": "8db42a073c84947ecf92f92aec1e79206084a9991a8ce833e1dc65db746fddf8"
+    },
+    "_Arcade/Cotton Boomerang (JUET 980709 V1.000).mra": {
+      "url": "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/7c68e109daf945a92f2c97f4bab80e4cd5b4891e/_Arcade/Cotton%20Boomerang%20%28JUET%20980709%20V1.000%29.mra",
+      "size": 1697,
+      "md5": "3a8bf7024895092486a6c05e23f9c841",
+      "sha256": "4ed843859eb31680d2eacd7c2fec9727b095c89dd7b7b6d1c667787940f96f85"
+    },
+    "_Arcade/Guardian Force (JUET 980318 V0.105).mra": {
+      "url": "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/7c68e109daf945a92f2c97f4bab80e4cd5b4891e/_Arcade/Guardian%20Force%20%28JUET%20980318%20V0.105%29.mra",
+      "size": 1592,
+      "md5": "e6ffc476c26a77921484e253dd5a50b3",
+      "sha256": "9af0f7c30896c07dbf6c4b51d260fc4be47917246f69ecdc0b66fc2d673b3196"
+    }
+  },
+  "verified_title_count": 21,
+  "verified_payload_count": 35
+}

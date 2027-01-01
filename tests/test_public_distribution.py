@@ -142,11 +142,16 @@ class PublicDistributionTests(unittest.TestCase):
             self.assertEqual(len(found),1,title);self.assertEqual(found[0]['match_state'],'MATCHED');self.assertEqual(found[0]['authority'],'shmupfan')
         self.assertFalse(any(r['authority']=='alphanu1' and r['match_state']=='MATCHED' for r in rows))
         self.assertEqual(m['validation']['yoko_published'],0)
-        baseline=subprocess.check_output(['git','show','origin/main:data/arcade-stg-master.json'],cwd=ROOT)
+        from approved_stg_refresh import historical_master
         current = parse_json((ROOT/'data/arcade-stg-master.json').read_bytes())
-        previous = parse_json(baseline)
+        previous = historical_master()
+        review=parse_json((ROOT/'data/stg-master-expansions/cv1000-skns-stv.json').read_bytes())
+        for correction in review['corrections']:
+            index=previous['rows'].index(correction['before'])
+            previous['rows'][index]=correction['after']
         self.assertEqual(current['version'],previous['version'])
         self.assertEqual(current['rows'][:len(previous['rows'])],previous['rows'])
+        self.assertEqual(current['rows'][len(previous['rows']):],review['rows'])
 
     def test_repeat_source_build_and_provenance_replay(self):
         for name in ['taito-gnet','sega-model2','sega-model2a']:

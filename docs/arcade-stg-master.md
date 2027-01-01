@@ -8,11 +8,11 @@ Generated from the [canonical structured master](../data/arcade-stg-master.json)
 
 | Measure | Count |
 |---|---:|
-| Hardware/release rows | 226 |
-| TATE | 205 |
-| YOKO | 21 |
-| Distinct canonical designs | 225 |
-| Distinct TATE designs | 204 |
+| Hardware/release rows | 235 |
+| TATE | 208 |
+| YOKO | 27 |
+| Distinct canonical designs | 234 |
+| Distinct TATE designs | 207 |
 
 ## TATE type legend
 
@@ -55,8 +55,10 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | CAVE | Nihon System | Dangun Feveron | Fever SOS | CAVE 68000 | TATE | T2 | — |
 | CAVE | AMI | Deathsmiles | — | CAVE CV1000 | YOKO | — | — |
 | CAVE | CAVE | Deathsmiles II | Makai no Merry Christmas | PC-based CAVE hardware | YOKO | — | — |
+| CAVE | AMI | Deathsmiles Mega Black Label | — | CAVE CV1000-D | YOKO | — | — |
 | CAVE | Atlus | DoDonPachi | — | CAVE 68000 | TATE | T2 | — |
 | CAVE | AMI | DoDonPachi DaiFukkatsu | DoDonPachi Resurrection | CAVE CV1000 | TATE | T2 | — |
+| CAVE | CAVE | DoDonPachi DaiFukkatsu Black Label | — | CAVE CV1000-D | TATE | T2 | — |
 | CAVE | AMI | DoDonPachi DaiOuJou | DDP DOJ | IGS PGM | TATE | T2 | — |
 | CAVE | CAVE | DoDonPachi SaiDaiOuJou | DDP SDOJ | CAVE CV1000-D | TATE | T2 | — |
 | CAVE | Atlus | DonPachi | — | CAVE 68000 | TATE | T2 | — |
@@ -65,6 +67,7 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | CAVE | AMI | Espgaluda II | — | CAVE CV1000-B | TATE | T2 | — |
 | CAVE | Atlus | Guwange | — | CAVE 68000 | TATE | T6 | — |
 | CAVE | AMI | Ibara | — | CAVE CV1000-B | TATE | T2 | — |
+| CAVE | AMI | Ibara Kuro Black Label | — | CAVE CV1000-B | TATE | T2 | — |
 | CAVE | AMI | Ketsui: Kizuna Jigoku Tachi | Ketsui | IGS PGM | TATE | T2 | — |
 | CAVE | AMI | Muchi Muchi Pork! | — | CAVE CV1000-B | TATE | T2 | — |
 | CAVE | AMI | Mushihimesama | — | CAVE CV1000-B | TATE | T2 | — |
@@ -101,6 +104,7 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | Jaleco | Jaleco | Exerion | — | Jaleco | TATE | T1 | — |
 | Jaleco | Jaleco | Game Tengoku | The Game Paradise | Mega System 32 | TATE | T2 | — |
 | Jaleco | Jaleco | Plus Alpha | — | Mega System 1 | TATE | T2 | — |
+| Kaneko | Kaneko | Cyvern: The Dragon Weapons | — | Kaneko Super Nova System | TATE | T2 | — |
 | Kaneko | Kaneko | Explosive Breaker | Bakuretsu Breaker | Kaneko | TATE | T2 | — |
 | Kaneko | Taito | Mission 660 | The Alphax Z | Kaneko | TATE | T2 | — |
 | Kaneko | Tehkan | Red Clash | — | Kaneko | TATE | T1 | — |
@@ -167,7 +171,7 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | Raizing | Eighting | Battle Garegga | — | Raizing | TATE | T2 | — |
 | Raizing | Eighting | Mahou Daisakusen | Sorcer Striker | Raizing | TATE | T2 | — |
 | Raizing | Eighting | Shippu Mahou Daisakusen | Kingdom Grandprix | Raizing | TATE | T2 | — |
-| Raizing | Data East | Soukyugurentai | Terra Diver | Sega ST-V | TATE | T2 | — |
+| Raizing | Data East | Soukyugurentai | Terra Diver | Sega ST-V | YOKO | — | — |
 | Raizing / Eighting | Capcom | Great Mahou Daisakusen | Dimahoo | CPS-2 | TATE | T2 | — |
 | Ryoto Electric | Ryoto | Attack UFO | — | Dedicated | TATE | T1 | — |
 | Sega | Sega | Astro Blaster | — | Sega | TATE | T1 | — |
@@ -199,6 +203,9 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | SNK | SNK | Satan of Saturn | — | SNK | TATE | T1 | — |
 | SNK | SNK | The Next Space | — | SNK | TATE | T2 | — |
 | SNK | SNK | World Wars | — | SNK | TATE | T2 | — |
+| Success | Success | Cotton 2 | — | Sega ST-V | YOKO | — | — |
+| Success | Success | Cotton Boomerang | — | Sega ST-V | YOKO | — | — |
+| Success | Success | Guardian Force | — | Sega ST-V | YOKO | — | — |
 | Success | Taito | Psyvariar Revision | — | Taito G-NET | TATE | T2 | — |
 | Success | Taito | Psyvariar: Medium Unit | — | Taito G-NET | TATE | T2 | — |
 | Sunsoft | Sun Electronics | Stratovox | Speak &amp; Rescue | Dedicated | TATE | T1 | — |
@@ -240,6 +247,7 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | Toaplan | Toaplan | Vimana | — | Toaplan | TATE | T2 | — |
 | Toaplan | Toaplan | Zero Wing | — | Toaplan | YOKO | — | — |
 | TOSE | SNK | Sasuke vs. Commander | — | SNK | TATE | T1 | — |
+| Treasure | Sega | Radiant Silvergun | — | Sega ST-V | YOKO | — | — |
 | Triangle Service | Triangle Service | Exzeal | Shooting Love 2007 | Sega NAOMI | TATE | T2 | — |
 | Triangle Service | Triangle Service | Trizeal | — | Sega NAOMI | TATE | T2 | — |
 | Triangle Service | Taito | XII Stag | — | Taito G-NET | TATE | T2 | — |
@@ -254,6 +262,7 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | Visco | Visco | Storm Blade | — | SSV | TATE | T2 | — |
 | Visco | Visco | Vasara | — | SSV | TATE | T2 | — |
 | Visco | Visco | Vasara 2 | — | SSV | TATE | T2 | — |
+| Warashi | Kaneko | Sengeki Striker | — | Kaneko Super Nova System | TATE | T2 | — |
 | Warashi | Warashi / Data East | Shienryu | — | Sega ST-V | TATE | T2 | — |
 | Warashi | Sega | Trigger Heart Exelica | — | Sega NAOMI | TATE | T2 | — |
 | Wood Place | Taito | Fire Battle | — | Wood Place | TATE | T2 | — |
@@ -269,6 +278,15 @@ YOKO rows have no TATE type. Rows are presented alphabetically by Developer, the
 | Grid Seeker | Taito F3 | 1992 | — |
 | Twin Cobra II | Taito F3 | 1995 | — |
 | Hyper Duel | Technosoft TEC442-A | 1993 | — |
+| Ibara Kuro Black Label | CAVE CV1000-B | 2006 | — |
+| DoDonPachi DaiFukkatsu Black Label | CAVE CV1000-D | 2010 | — |
+| Deathsmiles Mega Black Label | CAVE CV1000-D | 2008 | — |
+| Cyvern: The Dragon Weapons | Kaneko Super Nova System | 1998 | — |
+| Sengeki Striker | Kaneko Super Nova System | 1997 | — |
+| Radiant Silvergun | Sega ST-V | 1998 | — |
+| Cotton 2 | Sega ST-V | 1997 | — |
+| Cotton Boomerang | Sega ST-V | 1998 | — |
+| Guardian Force | Sega ST-V | 1998 | — |
 
 ## Maintenance
 

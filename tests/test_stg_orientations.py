@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import test_stg_collection as fixtures
+from approved_stg_refresh import historical_master
 from tools.common.database import ValidationError, canonical_json
 from tools.common.engine import ROOT, load_module
 from tools.common.archives import expanded_inventory
@@ -49,7 +50,7 @@ class STGOrientationTests(unittest.TestCase):
                 continue  # Legitimate future source updates are checked by provenance/union tests.
             if path == 'data/arcade-stg-master.json':
                 expansion = json.loads((ROOT/'data/stg-master-expansions/taito-f3-2026-11-05.json').read_bytes())
-                self.assertEqual(hashlib.sha256(canonical_json(self.matrix['rows'][:222])).hexdigest(), expansion['baseline_rows_sha256'])
+                self.assertEqual(hashlib.sha256(canonical_json(historical_master()['rows'][:222])).hexdigest(), expansion['baseline_rows_sha256'])
                 continue
             self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(), fingerprint, path)
 

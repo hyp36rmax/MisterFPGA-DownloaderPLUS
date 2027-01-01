@@ -1,0 +1,63 @@
+{
+  "cv1k": {
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/cave/cv1k.cpp",
+    "sha256": "8189fcecf28080e7d0c5df5ebf552ae279009990e59030d24a05f2d722fbc852",
+    "game_definitions": [
+      "GAME( 2004, mushisam,   0,        cv1k,   cv1k, cv1k_state, init_mushisam, ROT270, \"Cave (AMI license)\",   \"Mushihime-Sama (Japan, 2004/10/12.MASTER VER.)\",                                       MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2004, mushisama,  mushisam, cv1k,   cv1k, cv1k_state, init_ibara,    ROT270, \"Cave (AMI license)\",   \"Mushihime-Sama (Japan, 2004/10/12 MASTER VER.)\",                                       MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2004, mushisamb,  mushisam, cv1k,   cv1k, cv1k_state, init_mushisam, ROT270, \"Cave (AMI license)\",   \"Mushihime-Sama (Japan, 2004/10/12 MASTER VER)\",                                        MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2005, ibara,      0,        cv1k,   cv1ks,cv1k_state, init_ibara,    ROT270, \"Cave (AMI license)\",   \"Ibara (Japan, 2005/03/22 MASTER VER.., '06. 3. 7 ver.)\",                               MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2005, ibarao,     ibara,    cv1k,   cv1ks,cv1k_state, init_ibara,    ROT270, \"Cave (AMI license)\",   \"Ibara (Japan, 2005/03/22 MASTER VER..)\",                                               MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2006, ibarablk,   0,        cv1k,   cv1ks,cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Ibara Kuro Black Label (Japan, 2006/02/06. MASTER VER.)\",                              MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2006, ibarablka,  ibarablk, cv1k,   cv1ks,cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Ibara Kuro Black Label (Japan, 2006/02/06 MASTER VER.)\",                               MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2005, espgal2,    0,        cv1k,   cv1k, cv1k_state, init_espgal2,  ROT270, \"Cave (AMI license)\",   \"Espgaluda II (Japan, 2005/11/14.MASTER VER.)\",                                         MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2005, espgal2a,   espgal2,  cv1k,   cv1k, cv1k_state, init_espgal2,  ROT270, \"Cave (AMI license)\",   \"Espgaluda II (Japan, 2005/11/14 MASTER VER, newer CV1000-B PCB)\",                      MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2005, espgal2b,   espgal2,  cv1k,   cv1k, cv1k_state, init_espgal2,  ROT270, \"Cave (AMI license)\",   \"Espgaluda II (Japan, 2005/11/14 MASTER VER, original CV1000-B PCB)\",                   MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2006, pinkswts,   0,        cv1k,   cv1ks,cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Pink Sweets: Ibara Sorekara (Japan, 2006/04/06 MASTER VER....)\",                       MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2006, pinkswtsa,  pinkswts, cv1k,   cv1ks,cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Pink Sweets: Ibara Sorekara (Japan, 2006/04/06 MASTER VER...)\",                        MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2006, pinkswtsb,  pinkswts, cv1k,   cv1ks,cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Pink Sweets: Ibara Sorekara (Japan, 2006/04/06 MASTER VER.)\",                          MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2006, pinkswtsx,  pinkswts, cv1k,   cv1ks,cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Pink Sweets: Ibara Sorekara (Japan, 2006/xx/xx MASTER VER.)\",                          MACHINE_IMPERFECT_TIMING ) // defaults to freeplay, possibly bootlegged from show/dev version?",
+      "GAME( 2017, pinkswtssc, pinkswts, cv1k,   cv1ks,cv1k_state, init_pinkswts, ROT270, \"bootleg (Four Horsemen)\", \"Pink Sweets: Suicide Club (2017/10/31 SUICIDECLUB VER., bootleg)\",                  MACHINE_IMPERFECT_TIMING ) // dumped from bootleg with pre-patched hack",
+      "GAME( 2006, futari15,   0,        cv1k,   cv1k, cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Mushihime-Sama Futari Ver 1.5 (Japan, 2006/12/8.MASTER VER. 1.54.)\",                   MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2006, futari15a,  futari15, cv1k,   cv1k, cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Mushihime-Sama Futari Ver 1.5 (Japan, 2006/12/8 MASTER VER 1.54)\",                     MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2006, futari10,   futari15, cv1k,   cv1k, cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Mushihime-Sama Futari Ver 1.0 (Japan, 2006/10/23 MASTER VER.)\",                        MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2007, mmpork,     0,        cv1k,   cv1ks,cv1k_state, init_pinkswts, ROT270, \"Cave (AMI license)\",   \"Muchi Muchi Pork! (Japan, 2007/ 4/17 MASTER VER.)\",                                    MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2007, deathsml,   0,        cv1k,   cv1k, cv1k_state, init_deathsml, ROT0,   \"Cave (AMI license)\",   \"Deathsmiles (Japan, 2007/10/09 MASTER VER)\",                                           MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2008, dsmbl,      0,        cv1k_d, cv1k, cv1k_state, init_ddpdfk,   ROT0,   \"Cave (AMI license)\",   \"Deathsmiles MegaBlack Label (Japan, 2008/10/06 MEGABLACK LABEL VER)\",                  MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2008, ddpdfk,     0,        cv1k_d, cv1k, cv1k_state, init_ddpdfk,   ROT270, \"Cave (AMI license)\",   \"DoDonPachi Dai-Fukkatsu Ver 1.5 (Japan, 2008/06/23 MASTER VER 1.5)\",                   MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2008, ddpdfk10,   ddpdfk,   cv1k_d, cv1k, cv1k_state, init_ddpdfk,   ROT270, \"Cave (AMI license)\",   \"DoDonPachi Dai-Fukkatsu Ver 1.0 (Japan, 2008/05/16 MASTER VER)\",                       MACHINE_IMPERFECT_TIMING )",
+      "GAME( 2010, dfkbl,      0,        cv1k_d, cv1k, cv1k_state, init_ddpdfk,   ROT270, \"Cave\",                 \"DoDonPachi Dai-Fukkatsu Black Label (Japan, 2010/1/18 BLACK LABEL)\",                   MACHINE_IMPERFECT_TIMING )",
+      "//GAME( 2010, akatana,    0,        cv1k_d, cv1k, cv1k_state, init_ddpdfk,   ROT0,   \"Cave\",                 \"Akai Katana (Japan, 2010/ 8/13 MASTER VER.)\",                                          MACHINE_IMPERFECT_TIMING )",
+      "//GAME( 2012, ddpsdoj,    0,        cv1k_d, cv1k, cv1k_state, init_ddpdfk,   ROT270, \"Cave\",                 \"DoDonPachi SaiDaiOuJou (Japan, 2012/ 4/20)\",                                           MACHINE_IMPERFECT_TIMING )"
+    ]
+  },
+  "suprnova": {
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/kaneko/suprnova.cpp",
+    "sha256": "173df464a60182d1426cb025d88507a125278c77f5088b5d96bff111b7877331",
+    "game_definitions": [
+      "GAME( 1996, galpani4,    skns,     sknse, cyvern,   skns_state, init_galpani4,  ROT0,  \"Kaneko\", \"Gals Panic 4 (Europe)\",                          MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 1996, galpani4j,   galpani4, sknsj, cyvern,   skns_state, init_galpani4,  ROT0,  \"Kaneko\", \"Gals Panic 4 (Japan)\",                           MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 1996, galpani4a,   galpani4, sknsa, cyvern,   skns_state, init_galpani4,  ROT0,  \"Kaneko\", \"Gals Panic 4 (Asia)\",                            MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 1996, galpani4k,   galpani4, sknsk, cyvern,   skns_state, init_galpani4,  ROT0,  \"Kaneko\", \"Gals Panic 4 (Korea)\",                           MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 2000, galpaniex,   galpani4, sknsa, cyvern,   skns_state, init_galpani4,  ROT0,  \"Kaneko\", \"Gals Panic EX (Korea)\",                          MACHINE_IMPERFECT_GRAPHICS ) // copyright 2000, re-release for the Asian/Korean market?",
+      "GAME( 2000, galpanisu,   galpani4, sknsk, cyvern,   skns_state, init_galpani4,  ROT0,  \"Kaneko\", \"Gals Panic SU (Korea, Gals Panic 4 re-release)\", MACHINE_IMPERFECT_GRAPHICS ) // copyright 2000, re-release for the Asian/Korean market?",
+      "GAME( 2001, galpanidx,   galpani4, sknsa, cyvern,   skns_state, init_galpani4,  ROT0,  \"Kaneko\", \"Gals Panic DX (Asia)\",                           MACHINE_IMPERFECT_GRAPHICS ) // copyright 2001, re-release for the Asian market?",
+      "GAME( 1997, sengekis,    skns,     sknsa, skns,     skns_state, init_sengekis,  ROT90, \"Kaneko / Warashi\", \"Sengeki Striker (Asia)\", MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 1997, sengekisj,   sengekis, sknsj, skns,     skns_state, init_sengekij,  ROT90, \"Kaneko / Warashi\", \"Sengeki Striker (Japan)\", MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 1998, cyvern,      skns,     sknsu, cyvern,   skns_state, init_cyvern,    ROT90, \"Kaneko\", \"Cyvern - The Dragon Weapons (US)\", MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 1998, cyvernj,     cyvern,   sknsj, cyvern,   skns_state, init_cyvern,    ROT90, \"Kaneko\", \"Cyvern - The Dragon Weapons (Japan)\", MACHINE_IMPERFECT_GRAPHICS )"
+    ]
+  },
+  "stv": {
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/stv.cpp",
+    "sha256": "ec15df3a65c3d4d37821c4b9ff6ac43735f20d41975f8fa6dcf487b36ea34438",
+    "game_definitions": [
+      "GAME( 1997, cotton2,   stvbios, stv,      stv,      stv_state,   init_cotton2,    ROT0,   \"Success\",                      \"Cotton 2 (JUET 970902 V1.000)\", MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 1998, cottonbm,  stvbios, stv,      stv,      stv_state,   init_cottonbm,   ROT0,   \"Success\",                      \"Cotton Boomerang (JUET 980709 V1.000)\", MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 1998, grdforce,  stvbios, stv,      stv,      stv_state,   init_grdforce,   ROT0,   \"Success\",                      \"Guardian Force (JUET 980318 V0.105)\", MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )",
+      "GAME( 1998, rsgun,     stvbios, stv_5881, stv,      stv_state,   init_rsgun,      ROT0,   \"Treasure\",                     \"Radiant Silvergun (JUET 980523 V1.000)\", MACHINE_IMPERFECT_GRAPHICS | MACHINE_IMPERFECT_SOUND )",
+      "GAME( 1997, shienryu,  stvbios, shienryu, stv,      stv_state,   init_shienryu,   ROT270, \"Warashi\",                      \"Shienryu (JUET 961226 V1.000)\", MACHINE_IMPERFECT_GRAPHICS | MACHINE_IMPERFECT_SOUND )",
+      "GAME( 1996, sokyugrt,  stvbios, stv,      stv,      stv_state,   init_sokyugrt,   ROT0,   \"Raizing / Eighting\",           \"Soukyugurentai / Terra Diver (JUET 960821 V1.000)\", MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )"
+    ]
+  }
+}

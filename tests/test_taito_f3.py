@@ -46,7 +46,8 @@ class TaitoF3Tests(unittest.TestCase):
         import hashlib,json
         from tools.common.database import canonical_json
         from tools.common.stg_matrix import load_matrix
-        data=load_matrix()
+        from approved_stg_refresh import historical_master
+        data=historical_master()
         expansion=json.loads((ROOT/'data/stg-master-expansions/taito-f3-2026-11-05.json').read_bytes())
         self.assertEqual(hashlib.sha256(canonical_json(data['rows'][:222])).hexdigest(),expansion['baseline_rows_sha256'])
         self.assertEqual(expansion['status'],'approved')
@@ -101,7 +102,8 @@ class TaitoF3Tests(unittest.TestCase):
         expected={'Gekirindan':('TATE',1),'RayForce':('TATE',3),'Darius Gaiden':('YOKO',3),
                   'Grid Seeker':('TATE',2),'Twin Cobra II':('TATE',2)}
         for name,(_,orientations) in COLLECTIONS.items():
-            database,manifest=verify_collection(load_module(name)[0])
+            from approved_stg_refresh import historical_collection
+            database,manifest=historical_collection(name)
             rows=manifest['match_manifest']['matches']
             for row in rows:
                 title=row['canonical_title']

@@ -2,6 +2,7 @@ import copy
 import unittest
 
 from tools.common.database import ValidationError
+from approved_stg_refresh import historical_master
 from tools.common.stg_matrix import load_matrix, validate_matrix, matrix_counts
 
 
@@ -12,14 +13,14 @@ class STGMatrixTests(unittest.TestCase):
     def test_approved_baseline_counts_and_parent(self):
         counts = matrix_counts(self.data)
         self.assertEqual((counts['total_rows'], counts['distinct_designs'], counts['tate_rows'],
-                          counts['distinct_tate_designs'], counts['yoko_rows']), (226, 225, 205, 204, 21))
-        self.assertEqual(counts['tate_types'], {'T1': 35, 'T2': 147, 'T3': 7, 'T4': 8, 'T5': 3, 'T6': 5})
+                          counts['distinct_tate_designs'], counts['yoko_rows']), (235, 234, 208, 207, 27))
+        self.assertEqual(counts['tate_types'], {'T1': 35, 'T2': 150, 'T3': 7, 'T4': 8, 'T5': 3, 'T6': 5})
         self.assertEqual(counts['canonical_parent_rows'], 1)
 
     def test_approved_ssv_additions_preserve_original_220_rows(self):
         import hashlib
         from tools.common.database import canonical_json
-        self.assertEqual(hashlib.sha256(canonical_json(self.data['rows'][:220])).hexdigest(),
+        self.assertEqual(hashlib.sha256(canonical_json(historical_master()['rows'][:220])).hexdigest(),
                          '421928641c5bfdec05b7fc461d288309dbebb674964aeffe0d7e99bb9130830c')
         expected = [
             ('Ultra X Weapons', 'Banpresto / Tsuburaya Productions', 'Banpresto', ['Ultra Keibitai']),
@@ -46,7 +47,7 @@ class STGMatrixTests(unittest.TestCase):
                          ('IGS PGM2', 'TATE', 'T2', 'DoDonPachi DaiOuJou'))
         self.assertEqual(rows['DoDonPachi II: Bee Storm']['year'], 2001)
         self.assertIn('attribution', rows['DoDonPachi II: Bee Storm']['notes'])
-        self.assertTrue(all(r['year'] is None for title, r in rows.items() if title not in {'DoDonPachi II: Bee Storm','Darius Gaiden','Grid Seeker','Twin Cobra II','Hyper Duel'}))
+        self.assertTrue(all(r['year'] is None for title, r in rows.items() if title not in {'DoDonPachi II: Bee Storm','Darius Gaiden','Grid Seeker','Twin Cobra II','Hyper Duel','Ibara Kuro Black Label','DoDonPachi DaiFukkatsu Black Label','Deathsmiles Mega Black Label','Cyvern: The Dragon Weapons','Sengeki Striker','Radiant Silvergun','Cotton 2','Cotton Boomerang','Guardian Force'}))
 
     def test_invalid_orientation_type_and_missing_fields(self):
         for field, value in [('orientation', 'VERTICAL'), ('type', 'T7'), ('canonical_title', ''),

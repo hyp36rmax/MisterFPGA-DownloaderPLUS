@@ -21,6 +21,12 @@ class STGCollectionTests(unittest.TestCase):
         source_validation = patch('tools.common.public_distribution.validate_collection_source')
         source_validation.start()
         self.addCleanup(source_validation.stop)
+        asset_validation = patch('tools.common.stg_collection.validate_asset_collection_source')
+        asset_validation.start()
+        self.addCleanup(asset_validation.stop)
+        main_approval = patch('tools.common.stg_collection.approved_main_references',return_value={'test'})
+        main_approval.start()
+        self.addCleanup(main_approval.stop)
         self.config, _ = load_module('arcade-stg-tate')
         self.matrix = checked_matrix()
         self.sources = {}

@@ -1933,8 +1933,8 @@
         "Terra Diver"
       ],
       "hardware_system": "Sega ST-V",
-      "orientation": "TATE",
-      "type": "T2",
+      "orientation": "YOKO",
+      "type": null,
       "canonical_parent": null,
       "year": null,
       "notes": null
@@ -2853,6 +2853,114 @@
       "type": null,
       "canonical_parent": null,
       "year": 1993,
+      "notes": null
+    },
+    {
+      "developer": "CAVE",
+      "publisher": "AMI",
+      "canonical_title": "Ibara Kuro Black Label",
+      "alternate_titles": [],
+      "hardware_system": "CAVE CV1000-B",
+      "orientation": "TATE",
+      "type": "T2",
+      "canonical_parent": null,
+      "year": 2006,
+      "notes": null
+    },
+    {
+      "developer": "CAVE",
+      "publisher": "CAVE",
+      "canonical_title": "DoDonPachi DaiFukkatsu Black Label",
+      "alternate_titles": [],
+      "hardware_system": "CAVE CV1000-D",
+      "orientation": "TATE",
+      "type": "T2",
+      "canonical_parent": null,
+      "year": 2010,
+      "notes": null
+    },
+    {
+      "developer": "CAVE",
+      "publisher": "AMI",
+      "canonical_title": "Deathsmiles Mega Black Label",
+      "alternate_titles": [],
+      "hardware_system": "CAVE CV1000-D",
+      "orientation": "YOKO",
+      "type": null,
+      "canonical_parent": null,
+      "year": 2008,
+      "notes": null
+    },
+    {
+      "developer": "Kaneko",
+      "publisher": "Kaneko",
+      "canonical_title": "Cyvern: The Dragon Weapons",
+      "alternate_titles": [],
+      "hardware_system": "Kaneko Super Nova System",
+      "orientation": "TATE",
+      "type": "T2",
+      "canonical_parent": null,
+      "year": 1998,
+      "notes": null
+    },
+    {
+      "developer": "Warashi",
+      "publisher": "Kaneko",
+      "canonical_title": "Sengeki Striker",
+      "alternate_titles": [],
+      "hardware_system": "Kaneko Super Nova System",
+      "orientation": "TATE",
+      "type": "T2",
+      "canonical_parent": null,
+      "year": 1997,
+      "notes": null
+    },
+    {
+      "developer": "Treasure",
+      "publisher": "Sega",
+      "canonical_title": "Radiant Silvergun",
+      "alternate_titles": [],
+      "hardware_system": "Sega ST-V",
+      "orientation": "YOKO",
+      "type": null,
+      "canonical_parent": null,
+      "year": 1998,
+      "notes": null
+    },
+    {
+      "developer": "Success",
+      "publisher": "Success",
+      "canonical_title": "Cotton 2",
+      "alternate_titles": [],
+      "hardware_system": "Sega ST-V",
+      "orientation": "YOKO",
+      "type": null,
+      "canonical_parent": null,
+      "year": 1997,
+      "notes": null
+    },
+    {
+      "developer": "Success",
+      "publisher": "Success",
+      "canonical_title": "Cotton Boomerang",
+      "alternate_titles": [],
+      "hardware_system": "Sega ST-V",
+      "orientation": "YOKO",
+      "type": null,
+      "canonical_parent": null,
+      "year": 1998,
+      "notes": null
+    },
+    {
+      "developer": "Success",
+      "publisher": "Success",
+      "canonical_title": "Guardian Force",
+      "alternate_titles": [],
+      "hardware_system": "Sega ST-V",
+      "orientation": "YOKO",
+      "type": null,
+      "canonical_parent": null,
+      "year": 1998,
       "notes": null
     }
   ]

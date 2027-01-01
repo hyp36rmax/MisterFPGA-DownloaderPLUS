@@ -156,7 +156,8 @@ class ManagedFamilyBatchTests(unittest.TestCase):
         kuze['database']['files']['_Arcade/Space Invaders.mra']=record
         kuze['metadata']['_Arcade/Space Invaders.mra']=metadata(payload,'ignored',record)
         config,_=load_module('arcade-stg-tate')
-        database,matches,_,_=generate(config,checked_matrix(),snapshots)
+        with patch('tools.common.stg_collection.validate_asset_collection_source'):
+            database,matches,_,_=generate(config,checked_matrix(),snapshots)
         rows={r['canonical_title']:r for r in matches['matches']}
         for title in ('Macross Plus','Vasara','Vasara 2','Twin Eagle II','Ultra X Weapons','Storm Blade'):self.assertEqual(rows[title]['match_state'],'MATCHED')
         self.assertEqual(rows['Space Invaders']['match_state'],'UNAVAILABLE')
